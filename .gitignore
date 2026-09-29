@@ -1,0 +1,17 @@
+# Segredos
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Saidas geradas
+*.xlsx
