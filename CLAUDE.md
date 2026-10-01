@@ -18,11 +18,32 @@ versionada. Consequências práticas:
 1. **Editar arquivo aqui não altera a skill instalada.** Os arquivos sincronizados
    em `~/.claude/skills/synced/` também são cache somente-leitura: editá-los não
    muda nada.
-2. Para alterar uma skill de verdade, use a ferramenta de proposta de skill, com o
-   `SKILL.md` completo. O usuário aprova no cartão que aparece.
+2. Para alterar uma skill de verdade, há dois caminhos, conforme o que mudou:
+
+   | O que mudou | Caminho |
+   |---|---|
+   | Só o `SKILL.md` | Ferramenta de proposta de skill, com o `SKILL.md` completo. O usuário aprova no cartão que aparece |
+   | Qualquer arquivo em `references/`, `scripts/` ou `assets/` | ZIP da pasta inteira, gerado a partir da tag no `main`. O usuário apaga a skill em **Customize → Skills** e envia o ZIP em **+ → Create skill → Upload a skill** |
+
+   **A proposta de skill troca só o `SKILL.md`.** Verificado em 2026-10-01: a
+   `levantamento-requisitos` 2.0 foi aprovada pelo cartão e a instalação ficou com
+   o `SKILL.md` novo e os arquivos de apoio da versão 1. Enviar o ZIP por cima da
+   skill existente, sem apagar antes, tem histórico de não sobrescrever os
+   arquivos ([anthropics/claude-code#46836](https://github.com/anthropics/claude-code/issues/46836)).
+
+   Gerar o ZIP, depois do merge e da tag:
+
+   ```bash
+   cd skills && zip -qr -X ../<nome>.zip <nome> -x "*/__pycache__/*" "*.DS_Store"
+   ```
+
+   O ZIP é saída gerada: entrega-se ao usuário e não se versiona.
 3. Depois que ele aprovar, **traga a alteração para este repositório no mesmo
    turno**. Skill alterada e não versionada é exatamente o risco que este
    repositório existe para eliminar.
+4. **Confira a instalação.** Numa sessão seguinte, compare a pasta sincronizada
+   com a deste repositório (`diff -r`). A única diferença aceita é a de
+   formatação do frontmatter, que a plataforma reescreve entre aspas.
 
 ## Só skills próprias
 
