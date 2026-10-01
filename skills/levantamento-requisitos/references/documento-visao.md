@@ -4,6 +4,8 @@ Peça intermediária entre a entrevista e o backlog. Serve para o usuário corri
 
 Alvo: 2 a 4 páginas. Se passar disso, virou backlog com outro nome.
 
+Onde ele mora: `docs/prd.md` no repositório do projeto. Quando for entregue ao cliente, a cópia datada em PDF vai para a pasta `02 Definição` do projeto no Drive — a versão viva continua sendo a do repositório.
+
 ## Estrutura
 
 ```markdown
@@ -38,12 +40,18 @@ Um MVP definido só pelo que inclui não ajuda ninguém a dizer não depois.
 O que o produto deliberadamente NÃO faz, e com o que integra em vez de construir.
 Esta seção economiza mais dinheiro do que qualquer outra.
 
-### 8. Riscos e mitigação
+### 8. Métricas de sucesso e restrições de comportamento
+As metas da Ficha da Ideia, em número e prazo — é com elas que o projeto será
+medido depois de publicado. E os números que limitam a solução: usuários
+simultâneos, disponibilidade exigida, uso sem rede, dado pessoal tratado. Esta
+seção é a semente dos requisitos não funcionais e de segurança.
+
+### 9. Riscos e mitigação
 Riscos de produto, técnicos, legais e de adoção. Para cada um, a mitigação
 adotada. Quando há responsabilidade legal envolvida, deixe explícito onde a
 decisão continua sendo humana e de quem é.
 
-### 9. Premissas
+### 10. Premissas
 Tudo o que você assumiu sem confirmação do usuário. Numerada, para ele poder
 contestar item a item.
 ```
@@ -52,7 +60,7 @@ contestar item a item.
 
 **Seja explícito sobre o que não será feito.** A seção de fronteiras é a mais valiosa e a mais omitida. "Não desenvolveremos motor 3D nem meio de pagamento; integramos por API com o que o mercado já resolve" é uma frase que evita meses de discussão.
 
-**Separe premissa de decisão.** Se o usuário disse, é decisão. Se você deduziu, é premissa e vai para a seção 9. Misturar as duas faz o usuário aprovar por engano coisas que nunca falou.
+**Separe premissa de decisão.** Se o usuário disse, é decisão. Se você deduziu, é premissa e vai para a seção 10. Misturar as duas faz o usuário aprovar por engano coisas que nunca falou.
 
 **Não escreva requisito aqui.** A tentação é detalhar. Resista: o documento de visão existe para validar o *entendimento*, e detalhe demais faz o usuário aprovar no diagonal. Requisito é o próximo artefato.
 

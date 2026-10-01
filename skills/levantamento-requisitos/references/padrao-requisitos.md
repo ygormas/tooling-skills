@@ -2,21 +2,54 @@
 
 ## Anatomia de um requisito
 
-Cada requisito tem onze campos. Os cinco primeiros descrevem *o que é*; os três do meio descrevem *como se comporta*; os três últimos descrevem *quando construir*.
+Os campos centrais são doze. Os seis primeiros descrevem *o que é*; os três do meio descrevem *como se comporta*; os três últimos descrevem *quando construir*. Quatro campos complementares — `aplicaveis`, `fora_escopo`, `risco` e, no arquivo exportado, `issue` — estão em `schema-requisitos.md`.
 
 | Campo | O que é | Erro comum |
 |---|---|---|
-| `id` | `RF-001` em diante, sequencial e estável | Renumerar depois — quebra as dependências e as referências que o time já anotou |
+| `id` | `RF-001`, `RNF-001` ou `RS-001` em diante, sequencial por prefixo e estável | Renumerar depois — quebra as dependências, as Issues e as referências que já foram anotadas |
+| `tipo` | `funcional`, `nao-funcional` ou `seguranca` | Esconder um requisito de desempenho ou de segurança dentro da regra de um RF |
 | `modulo` | Módulo a que pertence | Criar módulo com um requisito só |
 | `fase` | Momento do ciclo de vida em que é usado | Marcar tudo como "Transversal" |
 | `titulo` | Nome curto, substantivo (`Diário de obra`, não `Permitir registrar diário`) | Título que já é a regra inteira |
 | `descricao` | Uma frase: o que faz e para quem | Repetir o título com mais palavras |
 | `ator` | Quem usa. Vira insumo do RBAC | "Usuário" genérico |
 | `regras` | 2–4 regras de negócio | Confundir com critério de aceite |
-| `criterios` | 2–3 critérios de aceite verificáveis | Escrever "deve funcionar bem" |
+| `criterios` | 2–3 critérios verificáveis, no formato Dado / Quando / Então | Escrever "deve funcionar bem" |
 | `prioridade` | MVP, V2 ou V3 | Marcar tudo como MVP |
 | `complexidade` | Baixa, Média ou Alta | Ignorar — é o que sustenta a conversa de orçamento |
 | `depende_de` | IDs de que depende | Deixar em branco quando há dependência real |
+
+## Os três tipos de requisito
+
+**Funcional (`RF`)** — o que o sistema faz para alguém. É a maior parte do backlog e o único tipo que entra na conta de 25% a 40% de MVP.
+
+**Não funcional (`RNF`)** — como o sistema precisa se comportar, medido em número. É o que decide a arquitetura: "500 usuários ao mesmo tempo" e "funciona sem internet" mudam a tecnologia; um RF raramente muda. Use as características da ISO/IEC 25010 como roteiro e cubra pelo menos:
+
+- **Desempenho:** tempo de resposta sob carga (p95, com volume declarado)
+- **Capacidade:** usuários simultâneos, volume de dados, crescimento em 12 meses
+- **Disponibilidade:** horário de uso, tolerância a parada, janela de manutenção
+- **Continuidade:** quanto dado pode ser perdido e em quanto tempo o sistema volta (RPO e RTO)
+- **Compatibilidade:** navegadores, dispositivos, sistemas com que integra
+- **Usabilidade e acessibilidade:** uso em campo, tela pequena, luva, sol forte, leitor de tela
+- **Operação degradada:** o que acontece sem rede ou sem energia, quando há uso em campo
+
+Um RNF sem número não é requisito, é desejo. *"O sistema deve ser rápido"* não se testa; *"com 200 usuários simultâneos, a agenda abre em menos de 2 s no p95"* se testa.
+
+**Segurança e privacidade (`RS`)** — os controles que o sistema precisa ter, ancorados no nível do OWASP ASVS do projeto (L1 ou L2; L2 sempre que houver dado de terceiro, dinheiro ou credencial). É a mesma âncora da skill `revisao-segura-codigo`: o que a revisão verifica no fim precisa ter sido exigido aqui. Cubra pelo menos:
+
+- Autenticação: política de senha, bloqueio por tentativas, recuperação de conta, segundo fator quando L2
+- Sessão: expiração por inatividade, encerramento em todos os dispositivos
+- Autorização: permissão por perfil verificada no servidor, isolamento entre clientes (multi-tenant)
+- Dados sensíveis: o que é cifrado em trânsito e em repouso, o que nunca vai para log
+- Arquivos: validação do tipo pelo conteúdo, limite de tamanho, armazenamento fora da raiz pública
+- Registro e alerta: eventos de segurança registrados com quem, o quê, quando e de onde
+- **Privacidade (LGPD):** base legal de cada dado pessoal, prazo de guarda, atendimento aos direitos do titular (acesso, correção, eliminação), comunicação de incidente à ANPD em até 3 dias úteis
+
+O inventário de dados pessoais vai no campo `dados_pessoais` do topo do arquivo. A LGPD exige essas medidas "desde a fase de concepção do produto ou do serviço" (art. 46, § 2º) — é aqui que isso acontece.
+
+Marque `risco: true` em todo requisito, de qualquer tipo, que toque login, permissão, upload, pagamento ou dado pessoal. Na construção, esses cards passam pela revisão segura focada.
+
+Use o campo `aplicaveis` para ligar um RF aos RNF e RS que valem para ele. Assim o card leva junto, para quem constrói, o número que precisa bater e o controle que precisa existir.
 
 ## Regra de negócio x critério de aceite
 
@@ -29,6 +62,8 @@ Se você não consegue imaginar alguém testando o critério com o produto na m�
 
 Critérios de aceite bons costumam ter: um número (tempo, volume, limite), um comportamento de exceção (o que acontece quando dá errado), ou um artefato observável (relatório gerado, notificação recebida, campo bloqueado).
 
+Escreva no formato **Dado / Quando / Então**, numa frase: *"Dado uma senha errada, quando o usuário tenta entrar, então vê mensagem genérica que não revela se o e-mail existe"*. O formato não é enfeite: na construção, cada critério vira um teste automatizado escrito **antes** do código — e um critério que não cabe nesse molde quase sempre ainda é regra. Pelo menos um critério de cada RF cobre o caminho de erro.
+
 ## Prioridade
 
 Três níveis. Resista à tentação de criar um quarto.
@@ -37,7 +72,7 @@ Três níveis. Resista à tentação de criar um quarto.
 - **V2** — aumenta valor, reduz esforço manual ou diferencia da concorrência, mas o cliente sobrevive um ciclo sem.
 - **V3** — depende de hardware, de escala, de integração pesada ou de uma base histórica que ainda não existe.
 
-Calibragem: um MVP saudável costuma ficar entre 25% e 40% do backlog total. Abaixo de 25%, provavelmente falta algo essencial e o produto não vai funcionar de ponta a ponta. Acima de 40%, a priorização não priorizou nada.
+Calibragem: um MVP saudável costuma ficar entre 25% e 40% dos requisitos funcionais. Abaixo de 25%, provavelmente falta algo essencial e o produto não vai funcionar de ponta a ponta. Acima de 40%, a priorização não priorizou nada.
 
 Ao classificar, verifique as **cadeias funcionais**: se RF-A depende de RF-B, os dois precisam estar na mesma fase ou B precisa vir antes. Um MVP que contém a tela mas não o fluxo que a alimenta entrega um repositório de arquivos, não um produto. Ao entregar, aponte explicitamente as duas ou três cadeias que não podem ser quebradas.
 
@@ -87,6 +122,16 @@ Antes de fechar o backlog, verifique se cada tema abaixo tem pelo menos um requi
 - Conciliação financeira e fechamento
 - Relatório final e arquivamento
 - Lições aprendidas e base histórica para o próximo ciclo
+
+**Não funcionais** (ver *Os três tipos de requisito*)
+- Desempenho e capacidade com número
+- Disponibilidade e continuidade (RPO e RTO)
+- Compatibilidade e operação degradada
+
+**Segurança e privacidade**
+- Requisitos do nível ASVS do projeto: autenticação, sessão, autorização, dados sensíveis, arquivos, registro
+- Inventário de dados pessoais com base legal e prazo de guarda
+- Direitos do titular e comunicação de incidente
 
 **Transversais frequentemente esquecidos**
 - Gestão de mudança de escopo com impacto em custo e prazo

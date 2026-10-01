@@ -24,6 +24,7 @@ O padrão: o usuário descreve com riqueza o que ele mesmo executa, e omite o qu
 ```json
 {
   "id": "RF-107",
+  "tipo": "funcional",
   "modulo": "M09 · Segurança do Trabalho (SST)",
   "fase": "Montagem",
   "titulo": "Bloqueio automático de acesso por não conformidade",
@@ -35,16 +36,20 @@ O padrão: o usuário descreve com riqueza o que ele mesmo executa, e omite o qu
     "O bloqueio é aplicado inclusive em dispositivos offline na próxima sincronização"
   ],
   "criterios": [
-    "Tentativa de check-in de pessoa bloqueada exibe o motivo ao controlador de acesso",
-    "Toda liberação excepcional aparece em relatório específico de exceções"
+    "Dado uma pessoa com documento vencido, quando tenta o check-in, então o acesso é recusado e o controlador vê o motivo",
+    "Dado uma liberação excepcional aprovada, quando o relatório de exceções é aberto, então ela aparece com aprovador, prazo e justificativa"
   ],
   "prioridade": "MVP",
   "complexidade": "Alta",
-  "depende_de": "RF-106"
+  "depende_de": "RF-106",
+  "aplicaveis": ["RNF-004", "RS-002"],
+  "risco": true
 }
 ```
 
-Repare em três coisas. O ator inclui "Sistema", porque o gatilho é automático. A terceira regra antecipa uma decisão de arquitetura sem prescrevê-la. E o segundo critério transforma a exceção — a liberação manual — em algo auditável, que é justamente o que protege o cliente numa fiscalização.
+Repare em quatro coisas. O ator inclui "Sistema", porque o gatilho é automático. A terceira regra antecipa uma decisão de arquitetura sem prescrevê-la. O segundo critério transforma a exceção — a liberação manual — em algo auditável, que é justamente o que protege o cliente numa fiscalização. E o requisito leva `risco: true` e aponta os RNF e RS que valem para ele (operação offline e trilha de auditoria, no caso), porque mexe com acesso de pessoas a uma área de risco.
+
+Na versão 1 da skill este requisito não tinha `tipo`, `aplicaveis` nem `risco`, e os critérios não seguiam o formato Dado / Quando / Então. O arquivo antigo continua aceito — o tipo é inferido pelo prefixo, com aviso —, mas são os campos novos que deixam a Issue completa para quem vai construir.
 
 ## A cadeia que não podia ser quebrada
 

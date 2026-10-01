@@ -4,7 +4,9 @@ O objetivo desta etapa não é coletar funcionalidades. É entender a operação
 
 ## Antes de perguntar qualquer coisa
 
-Leia tudo o que o usuário já entregou: notas, documentos, listas preliminares, prints, conversas anteriores. Perguntar o que já está escrito queima a paciência dele e a sua credibilidade.
+**Procure a Ficha da Ideia.** No processo de projetos, toda ideia aprovada no portão G1 tem uma — documento Google na pasta do projeto no Drive (`Projetos/<ID> <Nome>/`), com problema, quem sofre, como é resolvido hoje, meta de sucesso, restrições, trilha e o dado que o sistema trata. O que estiver lá **não se pergunta de novo**: parta dela, confirme em uma linha e vá direto ao que ela deixou em aberto. Se não houver ficha, siga normalmente — e registre a trilha (P, M ou G) e o nível ASVS como premissas.
+
+Leia também tudo o que o usuário já entregou: notas, documentos, listas preliminares, prints, conversas anteriores. Perguntar o que já está escrito queima a paciência dele e a sua credibilidade.
 
 Depois de ler, monte mentalmente uma primeira hipótese: qual é o ciclo de vida da operação, quais são os módulos prováveis, quem são os atores. Você vai usar essa hipótese para fazer perguntas específicas em vez de genéricas. Uma pergunta específica que erra ("entendi que a aprovação passa pelo diretor — é isso?") gera mais informação do que uma pergunta genérica que acerta ("como funciona a aprovação?").
 
@@ -28,6 +30,12 @@ Não faça todas. Escolha as que a leitura deixou em aberto, e prefira apresent�
 - O que já existe e vai continuar existindo? Nunca reescreva o que o mercado já resolve — integre.
 - Alguém usa isso em campo, sem sinal? Se sim, operação offline deixa de ser detalhe e vira arquitetura.
 - Que dado sensível circula por aqui? Documento pessoal, saúde, localização de pessoa e dado financeiro mudam o desenho e o risco.
+
+**Comportamento e números** — viram os requisitos não funcionais
+- Quantas pessoas usam ao mesmo tempo no pico, e quanto isso cresce em um ano?
+- O que acontece com a operação se o sistema ficar fora do ar por uma hora? E por um dia? A resposta define disponibilidade e recuperação.
+- Quanto dado pode ser perdido sem prejuízo real: nenhum, uma hora, um dia?
+- Em que aparelho e em que condição o sistema é usado: escritório, celular em campo, tablet sob sol, rede ruim?
 
 **Risco**
 - Se o sistema falhar, quem responde? A resposta define disclaimers, trilha de auditoria e onde a decisão precisa continuar sendo humana.

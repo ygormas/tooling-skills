@@ -28,7 +28,7 @@ Três skills versionadas.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
-| `levantamento-requisitos` | Levantamento de requisitos funcionais do zero: entrevista de descoberta, PRD e backlog com regras de negócio, critérios de aceite e corte de MVP. Entrega planilha priorizável mais resumo | 7 |
+| `levantamento-requisitos` | Levantamento de requisitos do zero: entrevista a partir da Ficha da Ideia, PRD e backlog com requisitos funcionais, não funcionais e de segurança, critérios Dado/Quando/Então e corte de MVP. Entrega planilha priorizável e resumo e, no G2, cria o backlog nas Issues do GitHub com escopo congelado | 9 |
 | `cenografia-briefing` | Briefing de abertura de projeto cenográfico: classifica porte, identifica gatilho de risco estrutural e decide o pacote documental que o projeto exige | 5 |
 | `revisao-segura-codigo` | Revisão segura de código com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
 

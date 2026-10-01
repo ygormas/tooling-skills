@@ -3,6 +3,26 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 2026-10-01
+
+### Alterado
+- `levantamento-requisitos` alinhada ao processo de projetos e ao `STANDARDS.md` v2.0:
+  parte da Ficha da Ideia, cobre requisitos não funcionais (`RNF`) e de segurança e
+  privacidade (`RS`, ancorados no nível ASVS e na LGPD), critérios no formato
+  Dado / Quando / Então e o campo `risco`.
+- `gerar_planilha.py`: nova coluna Tipo (as colunas do usuário passam a ser M e N),
+  dependências entre os três prefixos e colunas Issue e Situação quando a planilha
+  é gerada a partir das Issues. **Incompatível** com fórmulas ou macros externas
+  que apontem para as colunas antigas.
+
+### Adicionado
+- `scripts/backlog_github.py`: valida o backlog (cadeias de prioridade, ciclos,
+  referências), cria etiquetas, marcos e uma Issue por requisito de forma
+  idempotente, grava o escopo congelado e exporta as Issues de volta para o
+  schema da skill.
+- `references/github-issues.md`: importação no G2, formato da Issue, mudança de
+  escopo e retrato por release.
+
 ## [1.0.0] - 2026-09-29
 
 ### Adicionado
