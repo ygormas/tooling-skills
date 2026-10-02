@@ -3,6 +3,18 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] - 2026-10-01
+
+### Adicionado
+- `concepcao-ideia` — Fase 1 do processo de projetos, até o portão G1: entrevista
+  pela conversa, por formulário Google para o cliente ou por material de reunião;
+  ID no `Portfólio de projetos` e pasta no Drive; trilha e nível ASVS; os quatro
+  riscos, pesquisa leve de soluções existentes, estimativa de esforço, custo mensal
+  e faixa de preço; Ficha da Ideia e parecer do G1 criados já completos na decisão.
+- `concepcao-ideia/scripts/criar_formulario.gs` — Apps Script que cria o formulário
+  "Conte sua ideia" e a planilha de respostas, com aviso de privacidade (LGPD) e
+  desfazer em caso de falha.
+
 ## [2.0.0] - 2026-10-01
 
 ### Alterado
