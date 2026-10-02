@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.1] - 2026-10-02
+
+### Corrigido
+- `concepcao-ideia`: retira a orientação de criar a ficha no início quando houver
+  conector de Google Docs. Verificado que o conector do Docs não lê nem edita
+  documento criado pelo conector do Drive; a ficha e o parecer continuam nascendo
+  completos na decisão do G1.
+
 ## [2.1.0] - 2026-10-01
 
 ### Adicionado

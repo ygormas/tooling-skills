@@ -113,8 +113,8 @@ sequência só:
 4. Leia de volta a linha do portfólio e confira os dois documentos com
    `read_file_content`.
 
-Os documentos nascem uma vez, já completos, porque o conector cria mas não edita
-documentos Google (`references/drive.md`).
+Os documentos nascem uma vez, já completos: o conector do Drive cria mas não edita
+documentos Google, e o do Docs não alcança o que o Drive criou (`references/drive.md`).
 
 ### 6. Depois do G1
 

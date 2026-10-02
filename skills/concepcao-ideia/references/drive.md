@@ -110,8 +110,12 @@ interno.
 
 ## Por que tudo nasce no fim
 
-O conector do Drive cria documentos mas não os edita, e não há conector de Google
-Docs instalado. Por isso:
+O conector do Drive cria documentos Google mas não os edita, e o conector do
+Google Docs não alcança documento criado pelo Drive. Verificado em 2026-10-02: com
+os dois conectores ligados, o do Docs respondeu "Permission denied" ao ler e ao
+editar uma ficha recém-criada pelo Drive, na mesma conta. Cada conector tem a sua
+própria autorização, e a do Docs só cobre documentos abertos ou criados por ele; e
+ele não cria documentos. Por isso:
 
 - A **planilha** (portfólio) é o único registro que muda durante o caminho: o
   conector do Sheets edita no lugar.
@@ -120,8 +124,9 @@ Docs instalado. Por isso:
 - Uma revisão posterior vira arquivo novo (`Ficha da Ideia — revisão 2`), e o
   anterior fica como histórico. Nunca mande para a lixeira um documento do projeto.
 
-Se um conector de Google Docs aparecer na sessão, a ficha pode ser criada no início
-e completada no lugar. Verifique os conectores antes de decidir.
+Não crie a ficha no início para completar depois, mesmo que o conector do Docs esteja
+ligado: a edição vai falhar e deixar uma ficha incompleta. Se um dia isso mudar,
+teste num documento descartável antes de mudar o fluxo.
 
 ## Armadilhas já vistas
 
