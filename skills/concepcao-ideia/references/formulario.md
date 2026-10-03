@@ -43,9 +43,14 @@ script e siga pela conversa ou pelo material de reunião enquanto isso.
 1. Pegue o ID da planilha em `'Formulário'!B5`.
 2. `get_values` em `'Respostas'!A:Z`. A primeira linha são os títulos.
 3. Filtre as linhas cuja coluna `Código do projeto` é o ID. Mais de uma resposta
-   para o mesmo ID: use a mais recente (a primeira coluna, de data e hora, que o
-   Google chama de `Carimbo de data/hora`) e diga ao usuário que havia outras.
+   para o mesmo ID: use a **última linha** e diga ao usuário que havia outras. O
+   Forms sempre acrescenta no fim, então a ordem das linhas é a ordem de chegada.
 4. Nenhuma resposta para o ID: diga isso e pergunte se o cliente já respondeu.
+
+A coluna A é a data e hora da resposta. Localize-a pela posição, não pelo título:
+o título e o formato dependem da localidade da conta que criou a planilha. Na planilha
+atual, o título é `Timestamp` e a data vem como `10/2/2026 15:56:59`, mês antes do
+dia. Não use essa coluna para ordenar.
 
 ## Do formulário para o roteiro
 
@@ -70,14 +75,27 @@ início do título (`1.`, `2.`…), não pelo texto inteiro.
 | 11 | 10 · verba |
 | 12 | 11 · dado tratado |
 | 13 | 12 · regra legal |
-| — | 13 · origem: sempre `cliente` |
+| — | 13 · origem: vem da coluna C do portfólio, nunca do formulário |
 | 14 | 14 · usuários e volume |
 | 15 | 15 · o que já foi tentado |
 | 16 | complemento: links e observações |
 
 Depois de montar a ficha, siga como numa entrevista: devolva a síntese ao usuário,
-marque premissas e lacunas, e pergunte o que o formulário deixou vago. A pergunta 12
-("Não sei") e a 7 sem número são as lacunas mais comuns.
+marque premissas e lacunas, e pergunte o que o formulário deixou vago. As lacunas mais
+comuns:
+
+- **Pergunta 7 sem número.** Ofereça dois ou três indicadores e deixe o dono escolher.
+- **Pergunta 12 com "Não sei".** Pergunte com exemplos ("vai guardar nome e telefone
+  de cliente?").
+- **Pergunta 12 com quase tudo marcado.** Não classifique a trilha em cima disso.
+  Pergunte de onde vem cada tipo de dado e em qual versão entra (MVP, depois ou fora):
+  quem marca tudo costuma estar descrevendo o produto inteiro, não o MVP.
+- **Pergunta 2 genérica** ("acontece todo dia"). Peça uma ocorrência concreta e
+  recente, ou um número de tempo perdido.
+
+O formulário também serve para ideia própria ou de produto, quando o dono prefere
+responder por escrito. Nesse caso, a origem continua sendo a do portfólio, e
+"Empresa" e "Telefone" podem ficar em branco.
 
 ## Cuidados com dado pessoal
 

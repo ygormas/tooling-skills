@@ -17,7 +17,7 @@ alguém. Boa parte das ideias deveria parar aqui, e parar aqui é barato.
 ## Lugar no processo de projetos
 
 Etapas **1 (captura da ideia)** e **2 (avaliação)** do processo do usuário, que
-terminam no **G1**. O padrão é o `STANDARDS.md` 2.1 do repositório `ygormas/index`
+terminam no **G1**. O padrão é o `STANDARDS.md` 2.2 do repositório `ygormas/index`
 (§17 Drive, §18 processo). A etapa seguinte é a skill `levantamento-requisitos`, que
 lê a Ficha da Ideia.
 
@@ -128,9 +128,18 @@ documentos Google, e o do Docs não alcança o que o Drive criou (`references/dr
    `index`.
 4. Liberar o repositório para o app do Claude.
 
-Em seguida, o Claude monta o `CLAUDE.md` do repositório, com trilha, nível ASVS e
-link da pasta no Drive, mas sem dado pessoal do cliente. Anota o link do repositório
-na coluna J do portfólio. A etapa seguinte é a `levantamento-requisitos`.
+Quando o usuário disser que terminou, anexe o repositório à sessão (com acesso de
+escrita) e confira antes de escrever: privado, descrição, topics e as duas regras
+ativas. Então, por PR:
+
+1. No repositório novo: `README.md` nas seções do padrão, `CLAUDE.md` com trilha,
+   nível ASVS, link da pasta no Drive, metas e decisões do G1 (sem dado pessoal do
+   cliente), `LICENSE` conforme o bucket, `CHANGELOG.md` e `.gitignore`.
+2. No `index`: a linha nova no mapa do `README.md`, com a mesma descrição do
+   repositório.
+
+Anote o link do repositório na coluna J do portfólio. A etapa seguinte é a
+`levantamento-requisitos`.
 
 **Cliente:** ofereça o `Retorno ao cliente`, com o entendimento, a faixa de
 investimento e as premissas. O usuário revisa e envia; o Claude nunca envia nada ao

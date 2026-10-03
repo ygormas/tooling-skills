@@ -3,6 +3,29 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.2] - 2026-10-03
+
+Correções do primeiro uso real da `concepcao-ideia`, na ideia 2026-001 (#5, #6).
+
+### Corrigido
+- `concepcao-ideia`: a linha nova do portfólio passa a ser escrita com `update_values`
+  na primeira linha vazia. O `append_values` inseria uma linha sem lista suspensa e
+  sem o formato de data e de texto.
+- `concepcao-ideia`: a resposta mais recente do formulário passa a ser a última linha
+  da planilha, e a coluna de data é localizada pela posição. O título vinha como
+  `Timestamp`, e a data, com o mês antes do dia.
+- `concepcao-ideia`: a origem da ideia vem sempre do portfólio, não do formulário, que
+  também pode ser usado para ideia própria.
+- `concepcao-ideia`: o `SKILL.md` aponta o `STANDARDS.md` 2.2.
+
+### Adicionado
+- `concepcao-ideia`: lacunas comuns do formulário (pergunta 12 com quase tudo
+  marcado, pergunta 2 genérica); armadilhas das planilhas (`PASTE_FORMAT` não copia a
+  lista suspensa, fórmula com ponto e vírgula em planilha `pt_BR`, aba `Untitled` em
+  planilha criada por CSV); numeração das premissas na ficha; planilha de medição
+  quando a meta do G1 depende de anotação; depois do G1, conferir o repositório,
+  montar a estrutura inicial e registrar a linha no mapa do `index`.
+
 ## [2.1.1] - 2026-10-02
 
 ### Corrigido

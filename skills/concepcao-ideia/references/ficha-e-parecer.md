@@ -40,6 +40,9 @@ Estrutura, nesta ordem (seção sem conteúdo leva "Não informado"):
 Escreva com as palavras do dono. Dado pessoal do cliente (nome, e-mail, telefone)
 entra só no cabeçalho, como contato; nunca vai para o repositório depois.
 
+As premissas são numeradas para serem contestadas uma a uma. Como `<ol>` não está na
+lista de elementos, escreva um `<p>` por premissa, começando por `1.`, `2.`…
+
 ## Classificação: trilha e nível ASVS
 
 Responda de cima para baixo; o primeiro "sim" define a trilha (`STANDARDS.md` §18.2):
@@ -156,6 +159,11 @@ Feche o parecer na conversa com a recomendação e peça a decisão. Três saíd
 
 Ideia arquivada com motivo vira aprendizado; ideia esquecida vira retrabalho. Nunca
 arquive sem motivo escrito.
+
+**Seguir com meta que depende de anotação:** se a meta do G1 não se mede sozinha (tempo
+gasto, hora de início, retrabalho), crie também a planilha `Medição — <ID>` em
+`02 Definição`, com uma linha por dia e as médias comparadas com a meta. Medir só
+depois de construir não deixa ponto de partida para comparar.
 
 Uma ideia em "ajustar" que volta ao G1 ganha uma nova ficha, `Ficha da Ideia —
 revisão 2`, e um novo parecer. Os anteriores ficam como histórico.

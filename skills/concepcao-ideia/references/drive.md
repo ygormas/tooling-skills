@@ -74,7 +74,11 @@ situação têm lista suspensa: escreva exatamente um dos valores.
 | J · Repositório | link, quando existir |
 | K · Atualizado | data `AAAA-MM-DD` |
 
-- **Nova linha:** `append_values` em `'Portfólio'!A:K`.
+- **Nova linha:** **não use `append_values`.** Ele insere uma linha nova acima das
+  que já estão formatadas, e a linha inserida nasce sem lista suspensa e sem o formato
+  de data e de texto. Em vez disso: leia `'Portfólio'!A:A`, a primeira linha vazia é o
+  número de linhas lidas mais um, e escreva com `update_values` em
+  `'Portfólio'!A<n>:K<n>`. Essa linha já tem o formato e as listas.
 - **Atualizar uma linha:** leia `'Portfólio'!A:K`, ache a linha pelo ID na coluna A,
   e escreva com `update_values` só as células que mudam, mais a coluna K. Releia a
   aba logo antes de escrever; outra sessão pode ter acrescentado linhas.
@@ -130,9 +134,16 @@ teste num documento descartável antes de mudar o fluxo.
 
 ## Armadilhas já vistas
 
-- **Nome de aba localizado:** planilha nova criada pelo conector nasce com a aba
-  `Página1`, não `Sheet1`. Leia `sheets.properties` antes de escrever numa planilha
-  nova.
+- **Nome de aba imprevisível:** planilha nova criada vazia pelo conector nasce com a
+  aba `Página1`; criada por upload de CSV, nasce com `Untitled`. Nunca `Sheet1`. Leia
+  `sheets.properties` antes de escrever numa planilha nova.
+- **`append_values` perde formato e validação:** ver "Nova linha" acima. Se uma linha
+  já entrou assim, copie da linha de baixo com `update_spreadsheet` e `copyPaste`, em
+  **duas** chamadas: `PASTE_FORMAT` e depois `PASTE_DATA_VALIDATION`. O
+  `PASTE_FORMAT` sozinho não leva a lista suspensa.
+- **Fórmula em planilha `pt_BR` usa ponto e vírgula:** `=IF(A2="";0;B2)`. Com
+  vírgula, a célula vira `#ERROR!`. Os nomes das funções continuam em inglês. Leia
+  `properties.locale` antes de escrever fórmula.
 - **Chamadas em paralelo:** renomear uma aba e escrever nela na mesma rodada falha,
   porque a escrita pode chegar antes da renomeação. Faça em sequência.
 - **Busca no Drive** usa `title`, não `name`.
