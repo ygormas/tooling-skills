@@ -3,6 +3,18 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.2.0] - 2026-10-03
+
+### Adicionado
+- `arquitetura-tecnica` — etapa 6 do processo de projetos, antes do portão G2. Parte
+  do PRD, dos RNF e dos RS; percorre os doze temas da bateria, separando decisão de
+  mão única de mão dupla; recomenda e registra cada decisão em ADR; executa na sessão
+  as provas técnicas possíveis e entrega roteiro para as que exigem o computador do
+  dono; escreve o modelo de ameaças STRIDE do fluxo crítico (curto na trilha M,
+  completo na G), os diagramas em Mermaid e o custo mensal com fonte de preço; e
+  devolve ao backlog os requisitos que a arquitetura revelar. Segue o `STANDARDS.md`
+  2.4.
+
 ## [2.1.2] - 2026-10-03
 
 Correções do primeiro uso real da `concepcao-ideia`, na ideia 2026-001 (#5, #6).

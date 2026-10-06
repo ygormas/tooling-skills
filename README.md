@@ -24,11 +24,12 @@ Uso próprio de Ygor Moretti. São instrumentos de trabalho, não produto — ai
 
 ## Estado atual
 
-Quatro skills versionadas.
+Cinco skills versionadas.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
 | `levantamento-requisitos` | Levantamento de requisitos do zero: entrevista a partir da Ficha da Ideia, PRD e backlog com requisitos funcionais, não funcionais e de segurança, critérios Dado/Quando/Então e corte de MVP. Entrega planilha priorizável e resumo e, no G2, cria o backlog nas Issues do GitHub com escopo congelado | 9 |
+| `arquitetura-tecnica` | Etapa 6 do processo de projetos: percorre a bateria de doze temas a partir do PRD e dos requisitos, recomenda e registra cada decisão em ADR, faz as provas técnicas possíveis na sessão, escreve o modelo de ameaças STRIDE do fluxo crítico, os diagramas em Mermaid e o custo mensal | 6 |
 | `concepcao-ideia` | Fase 1 do processo de projetos: captura da ideia (conversa, formulário Google para o cliente ou material de reunião), registro no portfólio e na pasta do Drive, trilha e nível ASVS, pesquisa leve, estimativa e parecer do G1 | 6 |
 | `cenografia-briefing` | Briefing de abertura de projeto cenográfico: classifica porte, identifica gatilho de risco estrutural e decide o pacote documental que o projeto exige | 5 |
 | `revisao-segura-codigo` | Revisão segura de código com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
