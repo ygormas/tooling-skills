@@ -1,8 +1,9 @@
 # Schema do arquivo de requisitos
 
 Arquivo JSON, UTF-8. É o **arquivo de trabalho** da skill até o portão G2: dele saem
-a planilha de priorização e, depois da aprovação, as Issues e o escopo congelado.
-Depois do G2 ele não é mais editado — o backlog vivo passa a ser as Issues.
+a planilha de priorização e, depois da aprovação, os slices no Linear e o escopo
+congelado. Depois do G2 ele não é mais editado — o trabalho vivo passa a ser os
+slices no Linear (`STANDARDS.md` §13).
 
 Os nomes de campo continuam em português por compatibilidade com os arquivos da
 versão 1. Arquivo da versão 1 (sem `tipo`) continua aceito: o tipo é inferido pelo
@@ -87,8 +88,9 @@ prefixo do ID, com aviso.
 | `fora_escopo` | não | O que o requisito deliberadamente não faz |
 | `risco` | quando aplicável | `true` quando toca login, permissão, upload, pagamento ou dado pessoal — vira `risk:security` e exige revisão segura |
 
-Campos que só aparecem no arquivo **exportado** das Issues: `issue` (número) e
-`situacao` (`aberta`, `pronta`, `fechada`, `descartada`).
+Campos que só aparecem no arquivo **exportado** das Issues, em repositório legado
+sem projeto no Linear: `issue` (número) e `situacao` (`aberta`, `pronta`,
+`fechada`, `descartada`).
 
 ## Validação
 
@@ -123,4 +125,6 @@ Issues, ganha também as colunas Issue e Situação.
 
 ## Importação, escopo congelado e exportação
 
-Ver `references/github-issues.md`.
+Em projeto com Linear, o corte dos slices e o escopo congelado estão na etapa 6 do
+`SKILL.md`. A importação e a exportação das Issues valem só para repositório
+legado: ver `references/github-issues.md`.

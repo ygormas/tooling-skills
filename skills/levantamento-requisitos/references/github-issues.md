@@ -1,5 +1,9 @@
 # Backlog nas Issues do GitHub
 
+> **Legado.** Desde o `STANDARDS.md` 3.0 o trabalho vivo mora no Linear, e na 3.1
+> o Linear passou a ser o registro de ações de toda frente. Este arquivo vale só
+> para repositório antigo sem projeto no Linear. Não use em projeto novo.
+
 Regra do `STANDARDS.md` v2.0, §13: **o backlog vivo mora nas Issues do repositório
 do projeto.** O arquivo JSON da skill é o veículo até o G2 e, depois, o registro
 congelado do que foi aprovado. Não existe uma segunda lista viva.

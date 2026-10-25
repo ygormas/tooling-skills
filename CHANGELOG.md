@@ -3,6 +3,18 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.4.0] - 2026-10-25
+
+Segue o `STANDARDS.md` 3.1: toda frente no Linear, com portão de entrada e limite de 3 frentes próprias ativas.
+
+### Alterado
+- `concepcao-ideia`:
+  - novo passo 1, o portão de entrada (capacidade, custo de atraso, valor), com triagem: o que não é software vira projeto leve no Linear e não passa pelo G1;
+  - na decisão de seguir, cria o projeto `<Nome> (<ID>)` no Linear com links da ficha, do parecer e da pasta, e o card do repositório;
+  - ao arquivar, o projeto no Linear vai para `Canceled` com motivo;
+  - a descrição passa a disparar para qualquer frente nova, não só software.
+- `levantamento-requisitos`: o schema e o padrão de requisitos deixam de citar as Issues como trabalho vivo; `github-issues.md` marcado como legado.
+
 ## [2.3.0] - 2026-10-07
 
 Segue o `STANDARDS.md` 3.0: requisitos em arquivo, trabalho no Linear, slices e laço de construção.

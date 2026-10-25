@@ -1,6 +1,6 @@
 ---
 name: concepcao-ideia
-description: Conduz a Fase 1 do processo de projetos de software — captura da ideia e avaliação até o portão G1. Entrevista o dono da ideia (na conversa, por formulário Google enviado ao cliente ou a partir de transcrição, notas, e-mail ou áudio de reunião), registra a ideia com ID no portfólio e pasta no Drive, classifica a trilha (P, M ou G) e o nível ASVS, faz pesquisa leve de soluções existentes, estima esforço, custo mensal e faixa de preço, e escreve a Ficha da Ideia e o parecer do G1 com a recomendação de seguir, ajustar ou arquivar. Use sempre que o usuário disser que teve uma ideia, que um cliente quer um sistema ou app, que quer avaliar se vale a pena fazer algo, registrar ou abrir um projeto novo, mandar o formulário para um cliente, ler as respostas do formulário, ou passar uma ideia pelo G1. Vale mesmo que ele não use a palavra "ideia" — descrever um problema e perguntar "dá para fazer um sistema para isso?" é o gatilho. Vem antes da levantamento-requisitos, que só entra depois do G1.
+description: Porta de entrada de toda frente nova. Aplica o portão (capacidade, custo de atraso, valor) e o limite de frentes ativas; o que não é software vira projeto leve no Linear. Para software, conduz a Fase 1 até o G1 — entrevista (conversa, formulário do cliente ou material de reunião), ID no portfólio e pasta no Drive, trilha e nível ASVS, pesquisa de soluções existentes, estimativa e faixa de preço, Ficha da Ideia, parecer e projeto no Linear. Use quando o usuário tiver uma ideia, um cliente quiser um sistema, ele quiser avaliar se vale fazer algo, abrir um projeto ou começar qualquer frente nova (obra, estudo, projeto de cliente, compromisso pessoal), mesmo sem dizer "ideia". Vem antes da levantamento-requisitos.
 ---
 
 # Concepção da ideia
@@ -17,8 +17,8 @@ alguém. Boa parte das ideias deveria parar aqui, e parar aqui é barato.
 ## Lugar no processo de projetos
 
 Etapas **1 (captura da ideia)** e **2 (avaliação)** do processo do usuário, que
-terminam no **G1**. O padrão é o `STANDARDS.md` 3.0 do repositório `ygormas/index`
-(§17 Drive, §18 processo, §19.5 ferramental). A etapa seguinte é a skill `levantamento-requisitos`, que
+terminam no **G1**. O padrão é o `STANDARDS.md` 3.1 do repositório `ygormas/index`
+(§13 Linear, §17 Drive, §18 processo, §18.3 portão de entrada, §19.5 ferramental). A etapa seguinte é a skill `levantamento-requisitos`, que
 lê a Ficha da Ideia.
 
 | Entra | Sai |
@@ -27,6 +27,7 @@ lê a Ficha da Ideia.
 | | Pasta `Projetos/<ID> <Nome>` com as subpastas |
 | | `Ficha da Ideia` (Google Doc) na pasta do projeto |
 | | `Parecer G1 — <ID>` em `01 Concepção` |
+| | Projeto `<Nome> (<ID>)` no Linear, na decisão de seguir |
 | Ideia de cliente, se o usuário pedir | `Retorno ao cliente — <ID>` em `Comercial` |
 
 Tudo mora no Drive pessoal. Nada desta fase vai para o GitHub: o repositório só nasce
@@ -58,8 +59,38 @@ Localize, pelo nome, a pasta `Projetos`, o `Portfólio de projetos` e os `Parâm
 do processo` (`references/drive.md`). Se faltar algum, recrie com a estrutura de lá e
 diga o que criou. Se os conectores do Google Drive ou do Google Sheets não estiverem
 na sessão, pare e diga qual conector ligar: sem eles, a ideia não fica registrada.
+O conector do Linear também é necessário: sem ele, o portão e o projeto ficam
+sem registro.
 
-### 1. Registrar a ideia
+### 1. Passar pelo portão de entrada
+
+Toda frente nova passa por aqui antes de qualquer registro (`STANDARDS.md` §18.3).
+Peça as três respostas, por escrito:
+
+| Pergunta | O que se registra |
+|---|---|
+| Capacidade | Cabe no limite de 3 frentes próprias ativas? Se não, qual frente sai ou pausa? |
+| Custo de atraso | O que se perde se esperar 3 meses? |
+| Valor | Que resultado ela entrega, e para quem? |
+
+Antes de perguntar, liste os projetos do Linear com status `In Progress` e diga
+quantas frentes próprias estão ativas. Compromisso de cliente ou de renda não
+conta no limite.
+
+Com as respostas, faça a triagem:
+
+- **Sem as três respostas, ou sem capacidade e sem frente para pausar:** crie um
+  card de entrada no projeto `Pessoal` com o que foi dito e pare. A frente não vira
+  projeto.
+- **Não é software:** crie um projeto leve no Linear, só com o nome, status
+  `Backlog` e as três respostas na descrição. Se houver arquivos, aponte a pasta
+  `Frentes/<Nome>` no Drive. Pare aqui: sem ID, portfólio nem G1.
+- **É software:** siga para o registro.
+
+Posicione-se: se a frente nova empurra outra para pausa, diga qual e pergunte se é
+essa a troca que o usuário quer.
+
+### 2. Registrar a ideia
 
 Assim que houver nome provisório, origem e dono da ideia, reserve o ID:
 
@@ -70,7 +101,7 @@ Assim que houver nome provisório, origem e dono da ideia, reserve o ID:
 Toda ideia é registrada, inclusive as que vão ser arquivadas no G1: o portfólio é o
 histórico do que foi avaliado.
 
-### 2. Capturar
+### 3. Capturar
 
 Escolha o caminho pelo que o usuário trouxe (`references/entrevista.md`):
 
@@ -84,13 +115,13 @@ Escolha o caminho pelo que o usuário trouxe (`references/entrevista.md`):
 Os caminhos se somam. Devolva a síntese no formato da ficha, com o que o dono disse,
 as premissas e as perguntas pendentes, e só siga quando o usuário confirmar.
 
-### 3. Classificar
+### 4. Classificar
 
 Trilha pelas quatro perguntas do processo e nível ASVS pela regra de dado de
 terceiro, dinheiro ou credencial (`references/ficha-e-parecer.md`). Diga qual
 pergunta decidiu. Atualize a coluna E do portfólio.
 
-### 4. Avaliar
+### 5. Avaliar
 
 Monte o parecer na conversa (`references/ficha-e-parecer.md`):
 
@@ -116,7 +147,7 @@ Monte o parecer na conversa (`references/ficha-e-parecer.md`):
    sempre, registre a resposta na ficha e reflita na faixa de preço.
 7. **Recomendação** na primeira frase, com o motivo.
 
-### 5. Decidir no G1
+### 6. Decidir no G1
 
 A decisão é do usuário. Peça explicitamente: seguir, ajustar ou arquivar. Então, numa
 sequência só:
@@ -130,7 +161,7 @@ sequência só:
 Os documentos nascem uma vez, já completos: o conector do Drive cria mas não edita
 documentos Google, e o do Docs não alcança o que o Drive criou (`references/drive.md`).
 
-### 6. Depois do G1
+### 7. Depois do G1
 
 **Seguir:** diga exatamente o que o usuário faz à mão, nesta ordem
 (`STANDARDS.md` §16):
@@ -155,6 +186,16 @@ ativas. Então, por PR:
 Anote o link do repositório na coluna J do portfólio. A etapa seguinte é a
 `levantamento-requisitos`.
 
+Na mesma resposta em que dá as instruções do repositório, crie o projeto no
+Linear:
+
+- nome `<Nome> (<ID>)`, no time da conta, com você como responsável;
+- status `Planned`, ou `In Progress` se o usuário confirmar que a frente entra no
+  limite de ativas agora;
+- resumo de uma linha, problema e metas de 90 dias na descrição;
+- links da Ficha da Ideia, do parecer e da pasta;
+- um card para criar o repositório, com os passos manuais acima.
+
 **Cliente:** ofereça o `Retorno ao cliente`, com o entendimento, a faixa de
 investimento e as premissas. O usuário revisa e envia; o Claude nunca envia nada ao
 cliente.
@@ -163,7 +204,8 @@ cliente.
 e ganha uma ficha de revisão no próximo G1.
 
 **Arquivar:** confirme o motivo escrito na ficha. Se veio de formulário, lembre o
-prazo de guarda das respostas do cliente.
+prazo de guarda das respostas do cliente. Se já existir projeto no Linear, mude o
+status para `Canceled` com o motivo numa atualização do projeto.
 
 ## Como conversar durante o processo
 
@@ -195,3 +237,6 @@ decide. Link, retorno e qualquer mensagem ao cliente passam por ele.
 - A ideia foi arquivada sem motivo escrito.
 - O parecer não diz quem é o dono do domínio, nem qual é o diferencial.
 - Projeto de cliente sem a resposta sobre quem paga o ferramental.
+- A frente entrou sem as três respostas do portão, ou passou do limite de ativas
+  sem dizer qual frente pausou.
+- Decisão de seguir sem projeto criado no Linear.

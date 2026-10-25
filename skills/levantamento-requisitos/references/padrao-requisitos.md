@@ -6,7 +6,7 @@ Os campos centrais são doze. Os seis primeiros descrevem *o que é*; os três d
 
 | Campo | O que é | Erro comum |
 |---|---|---|
-| `id` | `RF-001`, `RNF-001` ou `RS-001` em diante, sequencial por prefixo e estável | Renumerar depois — quebra as dependências, as Issues e as referências que já foram anotadas |
+| `id` | `RF-001`, `RNF-001` ou `RS-001` em diante, sequencial por prefixo e estável | Renumerar depois — quebra as dependências, os slices no Linear e as referências que já foram anotadas |
 | `tipo` | `funcional`, `nao-funcional` ou `seguranca` | Esconder um requisito de desempenho ou de segurança dentro da regra de um RF |
 | `modulo` | Módulo a que pertence | Criar módulo com um requisito só |
 | `fase` | Momento do ciclo de vida em que é usado | Marcar tudo como "Transversal" |
