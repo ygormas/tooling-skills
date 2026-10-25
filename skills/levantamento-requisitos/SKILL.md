@@ -1,39 +1,40 @@
 ---
 name: levantamento-requisitos
-description: Conduz o levantamento de requisitos de um software do zero — entrevista de descoberta a partir da Ficha da Ideia, documento de visão (PRD) e backlog com requisitos funcionais, não funcionais e de segurança e privacidade (LGPD), regras de negócio, critérios de aceite Dado/Quando/Então e corte de MVP. Entrega planilha xlsx priorizável e resumo em Markdown e, depois da aprovação do escopo, cria o backlog nas Issues do GitHub com escopo congelado. Use sempre que o usuário mencionar requisitos, backlog, escopo de sistema, PRD, documento de visão, especificação, levantamento, priorização de MVP, importar backlog para o GitHub, mudança de escopo, ou quando ele trouxer notas, ideias ou um rascunho de produto e quiser transformar isso em algo que dê para construir, orçar ou apresentar a investidor. Vale mesmo que ele não use a palavra "requisito" — descrever uma operação e pedir ajuda para "montar um sistema que faça isso" é o gatilho.
+description: Conduz o levantamento de requisitos de um software do zero — entrevista de descoberta a partir da Ficha da Ideia, documento de visão (PRD) e backlog com requisitos funcionais, não funcionais e de segurança e privacidade (LGPD), regras de negócio, critérios de aceite Dado/Quando/Então e corte de MVP. Entrega planilha xlsx priorizável e resumo em Markdown e, depois da aprovação do escopo, corta os slices de construção e os cria no Linear, com escopo congelado. Use sempre que o usuário mencionar requisitos, backlog, escopo de sistema, PRD, documento de visão, especificação, levantamento, priorização de MVP, cortar slices, criar o backlog no Linear, mudança de escopo, ou quando ele trouxer notas, ideias ou um rascunho de produto e quiser transformar isso em algo que dê para construir, orçar ou apresentar a investidor. Vale mesmo que ele não use a palavra "requisito" — descrever uma operação e pedir ajuda para "montar um sistema que faça isso" é o gatilho.
 ---
 
 # Levantamento de requisitos
 
-Transforma a descrição de uma operação em artefatos encadeados: entendimento validado, documento de visão, backlog priorizado e, depois da aprovação, o backlog vivo nas Issues do GitHub. Serve para construir, para orçar e para captar investimento.
+Transforma a descrição de uma operação em artefatos encadeados: entendimento validado, documento de visão, backlog priorizado e, depois da aprovação, os slices de construção no Linear. Serve para construir, para orçar e para captar investimento.
 
 O valor desta skill não está em transcrever o que o usuário pediu. Está em **deduzir o que ele não pediu**. Quem descreve o próprio trabalho descreve o caminho feliz e a parte que executa pessoalmente — e omite o que outra pessoa faz, o que só acontece quando dá errado, como o sistema precisa se comportar sob carga e o que ele precisa ter para ser seguro. Boa parte do backlog final vem daí.
 
 ## Lugar no processo de projetos
 
-Esta skill cobre as **etapas 3 (visão do produto) e 5 (backlog)** do processo de projetos do usuário, e a criação do backlog nas Issues no **portão G2**. O padrão que ela segue é o `STANDARDS.md` v2.0 do repositório `ygormas/index` (§13 backlog, §17 Drive, §18 processo).
+Esta skill cobre as **etapas 3 (visão do produto) e 5 (backlog)** do processo de projetos do usuário, e o corte dos slices no **portão G2**. O padrão que ela segue é o `STANDARDS.md` 3.0 do repositório `ygormas/index` (§13 requisitos e Linear, §17 Drive, §18 processo, §19 construção).
 
 | Entra | Sai |
 |---|---|
 | Ficha da Ideia (Drive, pasta do projeto), notas, rascunhos | `docs/prd.md` no repositório do projeto |
-| Trilha do projeto (P, M ou G) e nível ASVS (L1 ou L2) | `requisitos.json` validado — arquivo de trabalho até o G2 |
+| Trilha do projeto (P, M ou G) e nível ASVS (L1 ou L2) | `docs/backlog/requisitos.json` validado — arquivo de trabalho até o G2 |
 | | Planilha de priorização — cópia datada para `02 Definição` no Drive |
 | | Resumo em Markdown |
-| Aprovação do escopo (G2) | Issues, etiquetas e marcos no repositório + `docs/baseline/scope-v1.json` |
+| Lista de volta da `arquitetura-tecnica` | Requisitos alterados e novos incorporados antes do G2 |
+| Aprovação do escopo (G2) | Slices no Linear (um card por slice) + `docs/baseline/scope-v1.json` com os slices |
 
-Depois do G2 o backlog vivo são **as Issues**. O arquivo JSON não é mais editado: vira registro do que foi aprovado.
+Depois do G2 o trabalho vivo são **os slices no Linear**. Os requisitos continuam no arquivo: o `scope-v1.json` é o registro do que foi aprovado e não é mais editado.
 
 ## Arquivos desta skill
 
-- `scripts/backlog_github.py` (versão 2.0.0) — valida, importa para as Issues, exporta de volta
+- `scripts/backlog_github.py` (versão 2.0.0) — valida o arquivo. Importar e exportar para as Issues só vale em repositório legado sem projeto no Linear
 - `scripts/gerar_planilha.py` — gera a planilha a partir do JSON (de trabalho ou exportado)
-- `references/` — entrevista, documento de visão, padrão de requisitos, schema, Issues, exemplo calibrado
+- `references/` — entrevista, documento de visão, padrão de requisitos, schema, Issues (legado), exemplo calibrado
 
 A cópia versionada e completa fica em `ygormas/tooling-skills`, em `skills/levantamento-requisitos/`. **Se algum desses arquivos faltar na pasta instalada da skill, ou se `backlog_github.py` não declarar `VERSAO = "2.0.0"`, anexe esse repositório à sessão e use os arquivos de lá.** Não reescreva os scripts de memória.
 
 ## Fluxo
 
-Seis etapas. Não pule para as últimas, mesmo quando o usuário chegar com material aparentemente completo — material completo costuma estar completo em um eixo só.
+Sete etapas. Não pule para as últimas, mesmo quando o usuário chegar com material aparentemente completo — material completo costuma estar completo em um eixo só.
 
 ### 1. Entender antes de perguntar
 
@@ -88,30 +89,73 @@ A planilha sai com cinco abas — Leia-me, Backlog, Resumo, Módulos, Perfis —
 
 Diga explicitamente que é um documento de trabalho e o que você espera de volta. Quando ele devolver a planilha repriorizada, atualize o JSON e valide de novo.
 
-### 5. Criar o backlog nas Issues — só no portão G2
+### 5. Incorporar a volta da arquitetura
 
-Só depois de o usuário aprovar o escopo, e com o repositório do projeto anexado à sessão. Leia `references/github-issues.md` antes.
+A `arquitetura-tecnica` devolve uma lista de requisitos alterados e novos. Antes do G2:
 
-```bash
-# simulação: mostra o que será criado e uma Issue de amostra
-python scripts/backlog_github.py importar requisitos.json --repo ygormas/<repo>
-# depois de o usuário ver a simulação e confirmar
-python scripts/backlog_github.py importar requisitos.json --repo ygormas/<repo> \
-       --aplicar --baseline docs/baseline/scope-v1.json
-```
+1. aplique cada um no `requisitos.json`, com o próximo ID livre de cada prefixo, sem renumerar nada;
+2. registre como premissa as decisões do dono que vieram da arquitetura;
+3. valide de novo e regenere a planilha.
 
-Cada requisito vira uma Issue `RF-012 · Título`, com o marcador `<!-- req-id: RF-012 -->`, etiquetas de tipo, módulo, tamanho e risco, e o marco `MVP`, `V2` ou `V3` como prioridade. A importação é idempotente: repetir não duplica nem altera o que já existe.
+A lista costuma estar no corpo do PR de arquitetura ou num documento de mudanças no projeto.
 
-Em seguida, suba o `scope-v1.json` por **PR próprio** no repositório do projeto e diga ao usuário o que é manual: o quadro do GitHub Projects, se ele quiser, com as automações nativas — o Claude não acessa o Projects.
+### 6. Cortar os slices e criar no Linear — só no portão G2
 
-Sem acesso à API do GitHub na sessão, pare na etapa 4 e diga que a importação precisa de uma sessão com o repositório anexado.
+Só depois de o usuário aprovar o escopo e a arquitetura.
 
-### 6. Depois do G2
+**O que é um slice:**
 
-- **Mudança de escopo** entra como Issue `type:scope-change`, com impacto em prazo e custo. Aprovada, vira requisito novo com o próximo ID. Requisito descartado é fechado como *not planned*, nunca apagado nem renumerado.
+- uma fatia vertical que entrega algo verificável de ponta a ponta;
+- cobre de 3 a 8 requisitos;
+- cabe numa sessão de construção;
+- é a unidade do laço de construção (`STANDARDS.md` §19.2).
+
+**Regras de corte:**
+
+- O primeiro slice é a fundação (`M00`): configuração, cofre e instalação. Os outros dependem dele.
+- Respeite as cadeias do resumo. Um slice não pode depender de um que vem depois dele.
+- Requisito de segurança de gravação vai no mesmo slice do RF que grava. Nenhuma gravação entra sem as suas proteções.
+- RNF de comportamento (tempo, capacidade, compatibilidade) entra como critério de aceite do slice onde se verifica. Só vira slice próprio quando exige trabalho próprio.
+- Marque como `manual` o slice com complexidade alta, integração nova ou requisito de segurança de gravação.
+- Numere `S01`, `S02`… na ordem de construção. O marco do slice é o do requisito de maior prioridade que ele cobre.
+
+**Entrega do corte:**
+
+1. Mostre ao usuário a tabela do corte antes de criar: slice, requisitos, depende de, marco, `manual`.
+2. Com a confirmação, crie um card por slice pelo conector do Linear:
+   - no time da conta, no projeto do produto e no marco certo;
+   - título `S04 · Geração às 7h e painel`;
+   - corpo em seções: **Objetivo** (uma frase) · **Requisitos cobertos** · **Critérios de aceite** (os Dado/Quando/Então dos requisitos cobertos) · **Depende de** · **Fora do slice**;
+   - status `Backlog`.
+3. Registre a dependência como relação "bloqueado por" quando o conector permitir. Se não permitir, ela fica só na seção **Depende de**.
+4. Grave `docs/baseline/scope-v1.json`, que é o `requisitos.json` aprovado mais a chave `slices`:
+
+   ```json
+   "slices": [
+     {"id": "S04", "titulo": "Geração às 7h e painel", "marco": "MVP",
+      "requisitos": ["RF-003", "RF-026", "RNF-001"], "depende_de": ["S01", "S03"],
+      "manual": false, "linear": "PRO-14"}
+   ]
+   ```
+
+5. Suba o baseline e o `docs/backlog/requisitos.json` por **PR próprio** no repositório do projeto.
+6. Diga ao usuário o que é manual:
+   - ligar a integração do Linear com o GitHub;
+   - desligar o Issues no repositório.
+
+Sem o conector do Linear na sessão, pare no passo 1 e entregue a tabela do corte. Em repositório legado sem projeto no Linear, siga `references/github-issues.md`.
+
+### 7. Depois do G2
+
+- **Mudança de escopo:**
+  - entra como card `evolução` no Linear, com o impacto em prazo e custo;
+  - mudou escopo, dado pessoal ou perfil de usuário, passa pelo mini-G2;
+  - aprovada, vira requisito novo no `docs/backlog/requisitos.json`, com o próximo ID, e card de slice novo;
+  - o `scope-v1.json` não muda; um `scope-v2.json` só nasce em nova aprovação formal;
+  - requisito descartado fica no arquivo com a situação `descartado` e o motivo, nunca apagado nem renumerado.
 - **Retrato do backlog** a cada release, no portão G4:
-  `python scripts/backlog_github.py exportar docs/snapshots/backlog-vX.Y.Z.json --repo ygormas/<repo> --base docs/baseline/scope-v1.json`
-- **Planilha atualizada** para o cliente ou para priorizar a V2: exporte e rode o `gerar_planilha.py` sobre o arquivo exportado — ele ganha as colunas Issue e Situação.
+  - grave `docs/snapshots/backlog-vX.Y.Z.json`, que é o baseline mais a situação de cada slice lida no Linear (Backlog, Todo, In Progress, In Review, Done, Canceled);
+  - para a planilha, rode o `gerar_planilha.py` sobre o arquivo de trabalho.
 
 ## Resumo em Markdown
 
@@ -154,7 +198,7 @@ incluindo os avisos de validação que ficaram justificados.
 
 **Marque a fronteira entre o que ele disse e o que você deduziu.** Premissa assumida vai declarada como premissa. Isso permite que ele conteste item a item em vez de aprovar no diagonal.
 
-**Não feche o backlog sozinho e não importe sem confirmação.** A planilha é documento de trabalho; a importação para as Issues só acontece com o escopo aprovado e depois de o usuário ver a simulação.
+**Não feche o backlog sozinho e não crie slices sem confirmação.** A planilha é documento de trabalho; os slices só vão para o Linear com o escopo aprovado e depois de o usuário ver a tabela do corte.
 
 ## Sinais de que o resultado ficou fraco
 
@@ -166,6 +210,8 @@ incluindo os avisos de validação que ficaram justificados.
 - Mais de 40% dos RF estão no MVP.
 - Cada módulo tem exatamente o mesmo tamanho — sinal de preenchimento mecânico, não de análise.
 - Os requisitos usam vocabulário de produto onde o usuário usa vocabulário do ofício dele.
+- Um slice cobre um requisito só, ou mais de oito; ou depende de um slice que vem depois dele.
+- Um slice com gravação não traz os requisitos de segurança dessa gravação.
 
 ## Arquivos de referência
 
@@ -173,5 +219,5 @@ incluindo os avisos de validação que ficaram justificados.
 - `references/documento-visao.md` — estrutura do PRD
 - `references/padrao-requisitos.md` — anatomia, os três tipos, priorização e checklist de cobertura
 - `references/schema-requisitos.md` — schema JSON, validação e geração da planilha
-- `references/github-issues.md` — importação para as Issues, escopo congelado, mudança de escopo e exportação
+- `references/github-issues.md` — legado: importação para as Issues em repositório sem projeto no Linear
 - `references/exemplo-calibrado.md` — caso completo com números de referência

@@ -3,6 +3,25 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.3.0] - 2026-10-07
+
+Segue o `STANDARDS.md` 3.0: requisitos em arquivo, trabalho no Linear, slices e laço de construção.
+
+### Alterado
+- `levantamento-requisitos`:
+  - nova etapa 5 incorpora a volta da `arquitetura-tecnica` antes do G2;
+  - no G2, a etapa 6 corta os slices (fatias verticais de 3 a 8 requisitos, fundação primeiro, segurança de gravação junto do RF que grava, `manual` quando cabe) e os cria no Linear;
+  - o `scope-v1.json` ganha a chave `slices`;
+  - mudança de escopo vira card `evolução` com mini-G2;
+  - a importação para as Issues fica como legado.
+- `arquitetura-tecnica`:
+  - stack escolhida num pool (TypeScript padrão, Python por critério, Go por exceção), com matriz requisito por requisito para sair do padrão;
+  - perfil de arquitetura por trilha;
+  - gatilho de migração na opção mais barata;
+  - regras do perfil em `docs/arquitetura/` para o agente de construção ler;
+  - volta ao backlog depois do G2 como card `evolução`.
+- `concepcao-ideia`: o parecer do G1 ganha diferencial, dono do domínio, custo de construir e, em projeto de cliente, quem paga o ferramental; a pesquisa inclui projetos de código aberto como a alternativa "usar pronto".
+
 ## [2.2.0] - 2026-10-03
 
 ### Adicionado

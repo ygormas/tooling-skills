@@ -24,8 +24,8 @@ O valor desta skill está em três coisas:
 ## Lugar no processo de projetos
 
 Etapa **6 (arquitetura)** da Fase 2, que termina no **G2 — Pode construir?**. O padrão
-é o `STANDARDS.md` 2.4 do repositório `ygormas/index` (§13 arquitetura e ADR, §18.2
-trilhas). A etapa anterior é a `levantamento-requisitos`; a seguinte, a fundação
+é o `STANDARDS.md` 3.0 do repositório `ygormas/index` (§13 arquitetura e ADR, §18.2
+trilhas, §19.1 stack e perfil por trilha). A etapa anterior é a `levantamento-requisitos`; a seguinte, a fundação
 técnica com o repositório-modelo.
 
 O que se entrega depende da trilha do projeto:
@@ -62,8 +62,9 @@ Anexe o repositório do projeto à sessão e leia, nesta ordem:
 1. `CLAUDE.md`: trilha, nível ASVS e as **decisões que não se revisitam sem o dono**.
    Elas entram como restrição, não como tema aberto.
 2. `docs/prd.md`: fronteiras, métricas, restrições de comportamento, riscos.
-3. O backlog: `requisitos.json` de trabalho (antes do G2) ou as Issues (depois). Os
-   RNF e os RS são o insumo principal.
+3. O backlog: `docs/backlog/requisitos.json` de trabalho (antes do G2) ou o
+   `docs/baseline/scope-v1.json` e os slices no Linear (depois). Os RNF e os RS são
+   o insumo principal.
 4. No Drive, o `Parecer G1` do projeto: a estimativa de horas e de custo mensal que
    esta etapa vai confirmar ou corrigir.
 
@@ -97,6 +98,35 @@ Use os pontos de partida que o mercado consolidou (monolito modular, banco
 relacional, serviço gerenciado antes de servidor próprio, login por provedor pronto)
 como padrão a ser contrariado só com motivo. Prefira tecnologia popular e bem
 documentada: o Claude gera código melhor nela e o dono revisa com mais segurança.
+
+**A stack sai de um pool** (`STANDARDS.md` §19.1):
+
+| Stack | Nível | Quando |
+|---|---|---|
+| TypeScript/Node, com React | Padrão | Produto web, SaaS, app com muita integração |
+| Python/Django | Por critério | Dados, IA, automação, back-office com muito cadastro |
+| Go | Exceção, com ADR | CLI, worker, orquestrador, binário único |
+
+Para sair do padrão:
+
+- monte a matriz requisito por requisito, com as três stacks lado a lado e a origem
+  de cada linha (RNF, RS, restrição do PRD);
+- prove o que decide;
+- registre no ADR da stack.
+
+Abrir uma stack que ainda não tem kit no repositório-modelo é custo do projeto e
+entra na estimativa. O front-end é React em qualquer caso.
+
+**O perfil de arquitetura segue a trilha:**
+
+| Trilha | Perfil |
+|---|---|
+| P | Pastas por funcionalidade |
+| M | Portas e adaptadores nas fronteiras externas, casos de uso em fatias verticais, regra de dependência verificada no pipeline |
+| G | Monólito modular com camadas limpas por módulo e testes de arquitetura |
+
+Na escolha entre opções, prefira a mais barata que atende os RNF e escreva no ADR o
+**gatilho de migração**: o que, medido como, leva à opção mais robusta.
 
 ### 3. Provar o que depende de fato
 
@@ -136,6 +166,9 @@ questão):
 2. `docs/threat-model.md`, curto ou completo conforme a trilha.
 3. `docs/architecture.md`, só na trilha G.
 4. No `CLAUDE.md` do projeto: a stack decidida e, quando já se souber, como rodar.
+5. Em `docs/arquitetura/`, as regras do perfil da trilha que o agente de construção
+   lê (`STANDARDS.md` §19.1). Use as do repositório-modelo quando existirem e acrescente
+   as que os ADRs criaram. Cada regra aponta o ADR de onde veio.
 
 No corpo do PR, a lista do que voltar ao backlog (passo 7) e as provas que ficaram
 para o dono executar.
@@ -145,7 +178,8 @@ para o dono executar.
 A arquitetura quase sempre revela requisito novo: um RS de guarda de credencial, um
 RNF de cópia de segurança, um RF técnico da fundação (`M00`). Liste cada um com tipo,
 módulo e motivo. Antes do G2, eles entram no `requisitos.json` pela
-`levantamento-requisitos`; depois do G2, viram Issue `type:scope-change`.
+`levantamento-requisitos`; depois do G2, viram card `evolução` no Linear, com o
+mini-G2 (`STANDARDS.md` §19.4).
 
 ### 8. Aceite
 
@@ -182,3 +216,6 @@ para o dono executar fica `proposta` até a prova voltar.
 - Uma prova foi dada como feita sem resultado registrado.
 - Nenhum requisito voltou ao backlog.
 - Microsserviço, fila ou cache sem um RNF que os peça.
+- A stack saiu do padrão do pool sem a matriz requisito por requisito no ADR.
+- Nenhuma regra nova em `docs/arquitetura/`: as decisões ficaram só no ADR, onde o
+  agente de construção não as lê.

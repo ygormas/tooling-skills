@@ -17,8 +17,8 @@ alguém. Boa parte das ideias deveria parar aqui, e parar aqui é barato.
 ## Lugar no processo de projetos
 
 Etapas **1 (captura da ideia)** e **2 (avaliação)** do processo do usuário, que
-terminam no **G1**. O padrão é o `STANDARDS.md` 2.2 do repositório `ygormas/index`
-(§17 Drive, §18 processo). A etapa seguinte é a skill `levantamento-requisitos`, que
+terminam no **G1**. O padrão é o `STANDARDS.md` 3.0 do repositório `ygormas/index`
+(§17 Drive, §18 processo, §19.5 ferramental). A etapa seguinte é a skill `levantamento-requisitos`, que
 lê a Ficha da Ideia.
 
 | Entra | Sai |
@@ -97,10 +97,24 @@ Monte o parecer na conversa (`references/ficha-e-parecer.md`):
 1. **Os quatro riscos** (valor, usabilidade, viabilidade técnica, viabilidade do
    negócio), cada um com leitura e situação.
 2. **Soluções existentes:** pesquisa leve na web, com fontes abertas e conclusão
-   entre construir, integrar ou comprar.
-3. **Estimativa:** horas por bloco com faixa larga, custo mensal recorrente e, para
-   cliente, a faixa de preço calculada com os parâmetros comerciais.
-4. **Recomendação** na primeira frase, com o motivo.
+   entre construir, integrar ou comprar. Inclua também os projetos de código aberto
+   que fazem algo parecido: são a alternativa "usar pronto".
+3. **Diferencial:** em uma frase, a dor que esta ideia resolve melhor que as
+   soluções encontradas. Mercado cheio de aplicativo parecido sem diferencial
+   escrito é risco de valor alto.
+4. **Dono do domínio:** quem conhece o ofício e vai validar o que for construído
+   (o próprio dono, o cliente, alguém da equipe dele). Sem essa pessoa, o risco de
+   usabilidade fica alto e a validação funcional não tem quem a faça.
+5. **Estimativa:**
+   - horas por bloco, com faixa larga;
+   - custo mensal recorrente;
+   - **custo de construir:** assinatura do Claude, minutos do Actions, contas de
+     loja de aplicativos;
+   - para cliente, a faixa de preço calculada com os parâmetros comerciais.
+6. **Ferramental, em projeto de cliente:** quem paga a ferramenta de construção e a
+   infraestrutura. É decidido projeto a projeto (`STANDARDS.md` §19.5): pergunte
+   sempre, registre a resposta na ficha e reflita na faixa de preço.
+7. **Recomendação** na primeira frase, com o motivo.
 
 ### 5. Decidir no G1
 
@@ -179,3 +193,5 @@ decide. Link, retorno e qualquer mensagem ao cliente passam por ele.
 - A pergunta sobre o dado tratado ficou "não sei", e a trilha foi classificada assim
   mesmo.
 - A ideia foi arquivada sem motivo escrito.
+- O parecer não diz quem é o dono do domínio, nem qual é o diferencial.
+- Projeto de cliente sem a resposta sobre quem paga o ferramental.
