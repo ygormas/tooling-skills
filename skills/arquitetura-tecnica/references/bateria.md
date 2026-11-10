@@ -139,7 +139,7 @@ Antes de gastar tempo num tema, classifique a decisão:
 - **Pergunta:** quem mantém daqui a um ano? A tecnologia é conhecida?
 - **Ponto de partida:** tecnologia popular, bem documentada, com versão de suporte
   longo.
-- **O que decide:** quem constrói (o dono com o Claude) e o tempo de vida esperado.
+- **O que decide:** quem constrói (o dono com a IA) e o tempo de vida esperado.
 - **Vira ADR:** dentro do ADR da stack.
 - **Atenção:** registre como atualizar dependências e quem é avisado de falha de
   segurança (Dependabot, na trilha M e G).

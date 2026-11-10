@@ -1,0 +1,68 @@
+# Instruções para agentes neste repositório
+
+Arquivo canônico, lido por qualquer IA (`STANDARDS.md` §20). O `CLAUDE.md` importa
+este arquivo e acrescenta só o que é específico do Claude.
+
+## Contexto
+
+| | |
+|---|---|
+| Bucket | `tooling-` — instrumentos de trabalho |
+| Tipo | `type-skill` |
+| Dono | Ygor Moretti (`ygormas`) |
+| Licença | sem licença — todos os direitos reservados |
+| Padrão vigente | `STANDARDS.md` do repositório `index` |
+
+## Este repositório é a fonte das skills
+
+As skills seguem o formato aberto Agent Skills: uma pasta com `SKILL.md` (`name` e
+`description` no frontmatter) e, quando preciso, `references/`, `scripts/` e
+`assets/`. A mesma pasta é instalada em cada IA; a instalação é cópia, e a verdade
+está aqui.
+
+1. **Editar arquivo aqui não altera nenhuma instalação.** Depois do merge e da tag,
+   cada plataforma é atualizada pelo caminho dela (`PLATAFORMAS.md`).
+2. **Skill alterada numa plataforma e não versionada aqui é o risco que este
+   repositório existe para eliminar.** Traga a alteração no mesmo turno.
+3. **Confira a instalação** numa sessão seguinte, comparando a pasta instalada com
+   a deste repositório.
+
+## Só skills próprias
+
+Skill redistribuída pela plataforma (da Anthropic, da OpenAI, do Google) nunca
+entra aqui.
+
+## revisao-segura-codigo tem duas versões, de propósito
+
+- A de `tooling-security-checklist` lê `checklist/items.csv` — é a fonte da
+  verdade dos itens.
+- A daqui embute os itens no próprio `SKILL.md` — funciona sem o repositório do
+  checklist na sessão.
+
+Quando `checklist/items.csv` mudar, a versão daqui e todas as instalações precisam
+ser atualizadas juntas.
+
+## Ao escrever ou alterar uma skill
+
+- A `description` decide quando a skill dispara. Mantenha gatilhos explícitos e, no
+  máximo, 1.024 caracteres.
+- `references/` é lido durante a execução; não repita no `SKILL.md` o que está lá.
+- Não coloque dado de cliente real em exemplo. Use caso inventado.
+- **Escreva para qualquer IA:**
+  - peça a capacidade ("ferramenta que cria card no Linear"), não o nome da
+    ferramenta de uma plataforma; os nomes ficam em `PLATAFORMAS.md`;
+  - não use caminho do ambiente de uma plataforma (`/mnt/skills/...`,
+    `~/.claude/...`) sem dizer o que fazer fora dela;
+  - chame quem executa de "agente" ou "IA", não pelo nome do produto;
+  - toda skill do processo traz a seção "Plataforma e origem do registro".
+
+## Commits
+
+Conventional Commits, tipo em inglês, descrição em português. Commit feito por IA
+termina com o trailer `Origem: <ia>`, além da coautoria que a ferramenta grava.
+
+```
+feat(cenografia): acrescenta skill do cenotecnico
+fix(requisitos): corrige schema do backlog no gerar_planilha
+docs(readme): registra divergencia da versao instalada
+```

@@ -119,6 +119,10 @@ O recálculo é obrigatório — a planilha sai com fórmulas sem valor em cache
 `"total_errors": 0` e que os totais do Resumo batem com os do script. O caminho do
 `recalc.py` pode variar; procure-o na pasta de skills da sessão se não estiver ali.
 
+O `recalc.py` só existe no Claude. Em outra plataforma, a planilha recalcula quando o
+dono a abre: confira os totais do Resumo contra os do script e avise que ela saiu sem
+recálculo.
+
 A planilha tem as colunas M (prioridade final, com lista suspensa) e N
 (observações) reservadas ao usuário. Gerada a partir de um arquivo exportado das
 Issues, ganha também as colunas Issue e Situação.

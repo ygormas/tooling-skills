@@ -31,7 +31,7 @@ está vazia. Se já houver link, o formulário existe: não rode de novo.
 2. Leia `'Formulário'!B4` em `Parâmetros do processo`. Troque `ID_DO_PROJETO` pelo
    ID (`2026-003`). O resultado é o link do cliente.
 3. Entregue o link ao usuário com uma mensagem curta que ele possa encaminhar. **O
-   Claude não envia nada ao cliente.**
+   agente não envia nada ao cliente.**
 4. Diga ao usuário que a ideia fica aguardando a resposta do cliente, e que basta voltar
    a esta skill quando o cliente responder.
 

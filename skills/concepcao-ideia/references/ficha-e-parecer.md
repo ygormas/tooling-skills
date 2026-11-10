@@ -108,7 +108,7 @@ Concorrente que resolve 80% do problema muda o G1. Diga isso na primeira frase.
 Ordem de grandeza, não orçamento. Três partes:
 
 **1. Esforço em horas, por blocos.** Liste os blocos a partir da ficha e estime cada
-um em horas mínimas e máximas de trabalho do usuário com o Claude:
+um em horas mínimas e máximas de trabalho do usuário com a IA:
 
 | Bloco | Sempre? | Exemplo do que entra |
 |---|---|---|
@@ -170,7 +170,7 @@ revisão 2`, e um novo parecer. Os anteriores ficam como histórico.
 
 ## Retorno ao cliente
 
-Só para origem cliente, só quando o usuário pedir, e **nunca enviado pelo Claude**: o
+Só para origem cliente, só quando o usuário pedir, e **nunca enviado pela IA**: o
 usuário revisa e envia. Documento curto, em `Comercial`:
 
 ```html

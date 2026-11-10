@@ -3,6 +3,22 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.5.0] - 2026-11-10
+
+Segue o `STANDARDS.md` 3.2: operação em mais de uma IA e origem do registro.
+
+### Adicionado
+- `AGENTS.md`: instruções canônicas para qualquer IA. O `CLAUDE.md` passa a importá-lo e guarda só a instalação na conta Claude.
+- `PLATAFORMAS.md`: identificadores de origem, onde cada IA instala as skills, capacidades que as skills pedem e a sondagem de uma plataforma nova.
+- Seção "Plataforma e origem do registro" em `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` e `revisao-segura-codigo`.
+
+### Alterado
+- As quatro skills do processo chamam quem executa de "agente" ou "IA" e leem `AGENTS.md` (ou `CLAUDE.md`, enquanto durar a migração).
+- `concepcao-ideia`: a skill de Google Workspace e a ferramenta de leitura do Drive deixam de ser citadas pelo nome do Claude.
+- `levantamento-requisitos`: o recálculo da planilha diz o que fazer fora do Claude.
+- `revisao-segura-codigo`: a seção sobre código do Claude vale para código gerado por qualquer IA; o laudo registra executor e revisor.
+- `README.md`: o repositório é a fonte das skills, não só o backup; a linha da `levantamento-requisitos` deixa de citar as Issues.
+
 ## [2.4.0] - 2026-10-25
 
 Segue o `STANDARDS.md` 3.1: toda frente no Linear, com portão de entrada e limite de 3 frentes próprias ativas.

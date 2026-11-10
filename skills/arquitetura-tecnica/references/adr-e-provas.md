@@ -66,7 +66,7 @@ escrita; não renumere para encaixar.
 Prova é qualquer verificação que transforma "acho que" em "verifiquei que". Toda
 decisão que depende de um fato verificável passa por uma.
 
-### O que o Claude prova na sessão
+### O que o agente prova na sessão
 
 | Prova | Como |
 |---|---|
