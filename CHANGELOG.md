@@ -12,6 +12,11 @@ Segue o `STANDARDS.md` 3.2: operação em mais de uma IA e origem do registro.
 - `PLATAFORMAS.md`: identificadores de origem, onde cada IA instala as skills, capacidades que as skills pedem e a sondagem de uma plataforma nova.
 - Seção "Plataforma e origem do registro" em `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` e `revisao-segura-codigo`.
 
+### Corrigido
+- `arquitetura-tecnica`: a `description` versionada tinha 1.044 bytes, acima do limite de 1.024, e a instalada na conta Claude estava resumida, sem os gatilhos. Nova descrição, com os gatilhos, abaixo de 900 bytes. O corpo e as referências instaladas eram iguais aos versionados.
+
+- A coluna de origem nas planilhas chama-se `Origem do registro`: o portfólio já tem uma coluna `Origem`, que diz se a ideia é própria, de produto ou de cliente.
+
 ### Alterado
 - As quatro skills do processo chamam quem executa de "agente" ou "IA" e leem `AGENTS.md` (ou `CLAUDE.md`, enquanto durar a migração).
 - `concepcao-ideia`: a skill de Google Workspace e a ferramenta de leitura do Drive deixam de ser citadas pelo nome do Claude.

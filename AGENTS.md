@@ -44,8 +44,9 @@ ser atualizadas juntas.
 
 ## Ao escrever ou alterar uma skill
 
-- A `description` decide quando a skill dispara. Mantenha gatilhos explícitos e, no
-  máximo, 1.024 caracteres.
+- A `description` decide quando a skill dispara. Mantenha gatilhos explícitos e
+  fique abaixo de 900 bytes: o limite das plataformas é 1.024, e cada letra
+  acentuada conta dois.
 - `references/` é lido durante a execução; não repita no `SKILL.md` o que está lá.
 - Não coloque dado de cliente real em exemplo. Use caso inventado.
 - **Escreva para qualquer IA:**
