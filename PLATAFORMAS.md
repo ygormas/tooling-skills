@@ -5,7 +5,8 @@ esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
 
 - **Atualizado:** 2026-11-14
 - **Estado:** Claude verificado em uso. Codex Desktop sondado em 2026-11-14, só em
-  leitura; escrita no Linear verificada no mesmo dia (PRO-99). Gemini a sondar.
+  leitura; escrita no Linear verificada no mesmo dia (PRO-99); skills da `v2.6.0`
+  instaladas e conferidas por hash. Gemini a sondar.
 
 ## Identificadores de origem
 
@@ -21,7 +22,8 @@ esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
 | Plataforma | Skills | Instruções do repositório | Como atualizar |
 |---|---|---|---|
 | Claude | Skills da conta | `CLAUDE.md`, que importa o `AGENTS.md` | Cartão de proposta ou ZIP (`CLAUDE.md`) |
-| Codex e app desktop do ChatGPT | Pasta da skill, com `SKILL.md` | `AGENTS.md` | Copiar a pasta a partir da tag |
+| Codex Desktop | `$HOME/.agents/skills/<skill>/` | `AGENTS.md` | Copiar a pasta a partir da tag, desligar cópias de pacotes com o mesmo nome e conferir o hash |
+| ChatGPT web | Não executa etapas do processo (sem skills) | — | — |
 | ChatGPT web e mobile | Skill dentro de um plugin | — | Reempacotar o plugin |
 | Gemini CLI | `.agents/skills/` (workspace) ou `~/.agents/skills/` (usuário) | `GEMINI.md`, que aponta o `AGENTS.md` | Copiar a pasta a partir da tag |
 
@@ -51,7 +53,7 @@ em leitura.
 | Verificação | Resultado |
 |---|---|
 | As cinco skills próprias instaladas e carregáveis | Sim, 5 de 5 |
-| Skills idênticas à tag `v2.5.0` | Não: só a `cenografia-briefing` confere. A `levantamento-requisitos` é a v2.4.0; a `revisao-segura-codigo` é a versão de 29/09 da conta Claude; `concepcao-ideia` e `arquitetura-tecnica` são cópias anteriores da conta Claude. Nenhuma das quatro tem a seção de origem do registro |
+| Skills idênticas à tag | Sim, após reinstalação em 14/11: as cinco skills da `v2.6.0` em `$HOME/.agents/skills/`, conferidas arquivo por arquivo contra os ZIPs e por hash do `SKILL.md`. Antes, quatro das cinco vinham de um pacote antigo da conta Claude |
 | `concepcao-ideia` dispara sem ser chamada (Codex Desktop) | Sim. Aplicou o portão e parou o registro formal por faltar Drive, Sheets e Linear na conversa, sem simular |
 | `levantamento-requisitos` dispara sem ser chamada (Codex Desktop) | Sim. IDs `RF-001` e `RS-001`, critérios Dado/Quando/Então, perguntas antes de fechar regra e pendências listadas. Desvio: regras numeradas à parte (`RN-01`), quando o padrão as põe dentro de cada RF; não gerou `requisitos.json` nem planilha porque não foi pedido |
 | `arquitetura-tecnica` dispara sem ser chamada (Codex Desktop) | Sim. Recomendação provisória de TypeScript, adiando a decisão formal até haver PRD e requisitos não funcionais, como a skill manda |
@@ -67,7 +69,16 @@ executar uma etapa, confira se a conversa tem os três.
 
 Escrita no Linear verificada no card PRO-99: card criado no projeto Pessoal com `origem:chatgpt`, comentário com prefixo e passagem para Canceled. O autor no Linear aparece como Ygor Moretti, o que confirma que a origem só se distingue pela etiqueta.
 
-O Codex carrega as skills de `~/.codex/plugins/cache/claude-cowork/anthropic-skills/1.0.0/skills/`, um pacote antigo vindo da conta Claude, e não dos ZIPs da tag. Correção: instalar as pastas da tag em `$HOME/.agents/skills/` (pasta de usuário do Codex) e desligar as cópias do pacote com `[[skills.config]]` no `~/.codex/config.toml`. Duas skills com o mesmo nome não se fundem: as duas aparecem, e o Codex pode escolher a antiga.
+O Codex carregava as skills de `~/.codex/plugins/cache/claude-cowork/anthropic-skills/1.0.0/skills/`, um pacote antigo vindo da conta Claude, e não dos ZIPs da tag. Correção aplicada em 14/11: as cinco skills da tag instaladas em `$HOME/.agents/skills/` e as cinco cópias do plugin desligadas no `~/.codex/config.toml`, uma entrada por caminho:
+
+```toml
+[[skills.config]]
+path = 'C:\Users\ygorm\.codex\plugins\cache\claude-cowork\anthropic-skills\1.0.0\skills\concepcao-ideia\SKILL.md'
+enabled = false
+# idem para levantamento-requisitos, arquitetura-tecnica, revisao-segura-codigo e cenografia-briefing
+```
+
+Não desligue pelo `name`: as duas cópias têm o mesmo nome e as duas seriam desligadas. Não desligue o plugin inteiro: ele traz skills que o Codex usa, como a `pdf`. Os caminhos têm a versão do plugin (`1.0.0`); quando o plugin for atualizado, liste as skills de novo e refaça as entradas, ou as cópias antigas voltam a ficar ativas.
 
 Validador e planilha da `levantamento-requisitos` rodaram no Windows (0 erros, planilha com 6 requisitos e 39 fórmulas), com duas ressalvas:
 - o console do Windows (cp1252) derrubava o validador ao imprimir "→"; corrigido na 2.6.0, os scripts passam a forçar UTF-8;
