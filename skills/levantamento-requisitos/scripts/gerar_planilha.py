@@ -23,6 +23,11 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+# Console do Windows (cp1252) não imprime "→" nem acentos sem isto.
+for _fluxo in (sys.stdout, sys.stderr):
+    if hasattr(_fluxo, "reconfigure"):
+        _fluxo.reconfigure(encoding="utf-8", errors="replace")
+
 FONT = "Arial"
 AZUL = "1F3864"
 AZUL_CLARO = "D9E2F3"

@@ -3,6 +3,16 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.6.0] - 2026-11-14
+
+### Adicionado
+- `instrucoes/operacao-linear.md`: instruções para ChatGPT, Codex e Gemini consultarem e atualizarem o Linear seguindo o processo, com marca de origem, limites, rotina de atualização, passagem de bastão, revisão cruzada e registro de tempo.
+- `PLATAFORMAS.md` aponta as instruções de operação.
+- `PLATAFORMAS.md`: resultado da sondagem do Codex Desktop (leitura, escrita no Linear, disparo das skills, integridade e scripts no Windows).
+
+### Corrigido
+- `levantamento-requisitos`: `backlog_github.py` e `gerar_planilha.py` forçam UTF-8 na saída. No console do Windows (cp1252), o validador caía ao imprimir "→" numa dependência circular.
+
 ## [2.5.0] - 2026-11-10
 
 Segue o `STANDARDS.md` 3.2: operação em mais de uma IA e origem do registro.

@@ -36,6 +36,11 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+# Console do Windows (cp1252) não imprime "→" nem acentos sem isto.
+for _fluxo in (sys.stdout, sys.stderr):
+    if hasattr(_fluxo, "reconfigure"):
+        _fluxo.reconfigure(encoding="utf-8", errors="replace")
+
 VERSAO = "2.0.0"
 
 PRIORIDADES = ["MVP", "V2", "V3"]
