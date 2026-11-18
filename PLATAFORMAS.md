@@ -3,10 +3,10 @@
 Como as skills deste repositório rodam em cada IA. As skills pedem **capacidades**;
 esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
 
-- **Atualizado:** 2026-11-14
-- **Estado:** Claude verificado em uso. Codex Desktop sondado em 2026-11-14, só em
-  leitura; escrita no Linear verificada no mesmo dia (PRO-99); skills da `v2.6.0`
-  instaladas e conferidas por hash. Gemini a sondar.
+- **Atualizado:** 2026-11-17
+- **Estado:** em uso, Claude (executa) e Codex Desktop (revisa), ambos verificados.
+  Gemini fora de uso por decisão do dono em 2026-11-17: integrá-lo exigiria custo
+  adicional ou desenvolvimento. As colunas do Gemini ficam como referência, sem sondagem.
 
 ## Identificadores de origem
 
@@ -35,13 +35,13 @@ consultadas em 2026-11-10.
 
 | Capacidade | Usada por | Claude | ChatGPT / Codex | Gemini |
 |---|---|---|---|---|
-| Listar e criar projeto, card, etiqueta e comentário no Linear | `concepcao-ideia`, `levantamento-requisitos` | Conector do Linear | Leitura e escrita verificadas (PRO-99: card, etiqueta, comentário, Canceled) | a sondar |
-| Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | a sondar |
-| Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | a sondar |
-| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura verificada; PR exposto, não testado | a sondar |
-| Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | a sondar |
+| Listar e criar projeto, card, etiqueta e comentário no Linear | `concepcao-ideia`, `levantamento-requisitos` | Conector do Linear | Leitura e escrita verificadas (PRO-99: card, etiqueta, comentário, Canceled) | fora de uso |
+| Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | fora de uso |
+| Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
+| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura verificada; PR exposto, não testado | fora de uso |
+| Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | fora de uso |
 | Recalcular planilha `.xlsx` | `levantamento-requisitos` | `recalc.py` da skill `xlsx` | não há; conferir totais | não há; conferir totais |
-| Pesquisar na web | `concepcao-ideia`, `arquitetura-tecnica` | Busca da sessão | não testado | a sondar |
+| Pesquisar na web | `concepcao-ideia`, `arquitetura-tecnica` | Busca da sessão | não testado | fora de uso |
 
 ## Resultado das sondagens
 
