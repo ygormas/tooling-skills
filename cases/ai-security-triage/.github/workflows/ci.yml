@@ -1,0 +1,82 @@
+# Pipeline de verificação. Toda ação fixada por SHA. O código vulnerável de lab/ é
+# de propósito e fica fora da barreira do Semgrep; o gitleaks só o ignora no arquivo
+# da chave inventada (.gitleaks.toml).
+name: ci
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  segredos:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Instalar gitleaks 8.30.1 (com verificação do SHA-256)
+        run: |
+          curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz gitleaks
+      - name: Varrer o histórico
+        run: ./gitleaks git . --no-banner --redact --config .gitleaks.toml --exit-code 1 --log-opts="HEAD"
+
+  verificacao:
+    name: Tipos e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run tipos
+      - run: npm test
+      - name: Dependências do próprio agente sem vulnerabilidade
+        run: npm audit --audit-level=low
+
+  semgrep:
+    name: Semgrep CE
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check semgrep==1.183.0
+      - name: Varrer o código do agente
+        run: >
+          semgrep scan --metrics=off --json --output semgrep.json
+          --config p/default --config p/typescript --config p/github-actions
+          --exclude node_modules --exclude lab || true
+      - name: Publicar os achados como anotações e falhar se houver algum
+        run: |
+          jq -r '.results[] | "::error file=\(.path),line=\(.start.line)::[\(.check_id)] \(.extra.message | gsub("\n"; " "))"' semgrep.json
+          test "$(jq '.results | length' semgrep.json)" -eq 0
+
+  ci:
+    name: ci
+    if: ${{ always() && !cancelled() }}
+    needs: [segredos, verificacao, semgrep]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Todos os jobs passaram
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          printf '%s' "$NEEDS" > needs.json
+          if grep -E '"result": "(failure|cancelled)"' needs.json; then
+            echo "Uma verificação falhou." && exit 1
+          fi

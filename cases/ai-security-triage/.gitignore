@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+*.log
+# Saídas das varreduras: entram no repositório só as do laboratório, de propósito.
+/achados.json
+/triagem.json
+/relatorios/

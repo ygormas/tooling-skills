@@ -1,0 +1,9 @@
+# Configuração do gitleaks deste repositório: as regras padrão, mais uma exceção.
+# lab/app-exemplo/src/config.js tem uma chave INVENTADA, plantada de propósito para o
+# laboratório medir a triagem. Nenhum outro caminho tem exceção.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave inventada do laboratório"
+paths = ['''^lab/app-exemplo/src/config\.js$''']

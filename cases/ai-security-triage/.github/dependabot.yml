@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Só o agente. lab/app-exemplo é vulnerável de propósito e fica de fora.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
