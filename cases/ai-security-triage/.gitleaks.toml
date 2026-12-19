@@ -1,9 +1,10 @@
-# Configuração do gitleaks deste repositório: as regras padrão, mais uma exceção.
-# lab/app-exemplo/src/config.js tem uma chave INVENTADA, plantada de propósito para o
-# laboratório medir a triagem. Nenhum outro caminho tem exceção.
+# gitleaks config for this repository: the default rules, plus one exception.
+# lab/sample-app/src/config.js holds a MADE-UP key, planted on purpose so the lab
+# can measure the triage. lab/app-exemplo is the same file under its first (Portuguese)
+# name, still in git history. No other path is exempt.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Chave inventada do laboratório"
-paths = ['''^lab/app-exemplo/src/config\.js$''']
+description = "Made-up lab key"
+paths = ['''^lab/sample-app/src/config\.js$''', '''^lab/app-exemplo/src/config\.js$''']

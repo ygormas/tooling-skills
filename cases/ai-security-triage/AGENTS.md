@@ -1,28 +1,28 @@
-# Instruções para agentes neste repositório
+# Instructions for agents in this repository
 
 | | |
 |---|---|
-| Bucket | `tooling-` — instrumento de trabalho |
-| Tipo | `type-skill` (agente, skill e ferramentas de apoio) |
-| Dono | Ygor Moretti (`ygormas`) |
-| Visibilidade | **público**: é a vitrine de um case de IA aplicada à segurança |
-| Licença | sem licença — todos os direitos reservados |
-| Padrão vigente | `STANDARDS.md` do repositório `index` |
+| Bucket | `tooling-` (work instrument) |
+| Type | `type-skill` (agent, skill and support tools) |
+| Owner | Ygor Moretti (`ygormas`) |
+| Visibility | **public**: showcase for a case study on AI applied to security |
+| License | none: all rights reserved |
+| Standard | `STANDARDS.md` in the `index` repository |
+| Language | **English** for everything in this repository: code, docs, commits' descriptions and PRs. Owner decision of 2026-12-19, overriding STANDARDS §2 here only |
 
-## Regras deste repositório
+## Rules
 
-1. **É público.** Nada de dado real: nome de cliente, de pessoa, e-mail, valor,
-   link privado. Exemplo e teste só com dado inventado.
-2. **`lab/` é vulnerável de propósito.** Não corrija o código de `lab/app-exemplo`;
-   ele é o objeto da medição. Mudança no laboratório exige gabarito novo, escrito
-   antes de rodar a triagem.
-3. **As travas não se afrouxam para passar uma triagem.** Mudança em
-   `src/triagem/validar.ts` vem com teste e explicação no PR.
-4. **Resultado publicado é reproduzível.** `lab/resultados/` muda junto, e o teste
-   `src/laboratorio.test.ts` confere os números.
-5. **Rode `npm run verificar` antes do PR.**
+1. **This repository is public.** No real data: no client or person names, emails,
+   amounts or private links. Examples and tests use made-up data only.
+2. **`lab/` is vulnerable on purpose.** Do not fix `lab/sample-app`; it is what the
+   measurement measures. Any lab change requires a new answer key, written before the
+   triage is run.
+3. **Guardrails are never loosened to make a triage pass.** Changes to
+   `src/triage/validate.ts` come with tests and an explanation in the PR.
+4. **Published results are reproducible.** `lab/results/` changes together, and
+   `src/lab.test.ts` checks the numbers.
+5. **Run `npm run check` before opening a PR.**
 
 ## Commits
 
-Conventional Commits, tipo em inglês, descrição em português. Commit feito por IA
-termina com o trailer `Origem: <ia>`.
+Conventional Commits. AI-authored commits end with the trailer `Origin: <ai>`.

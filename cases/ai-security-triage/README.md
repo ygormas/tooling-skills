@@ -1,125 +1,132 @@
 # tooling-ai-security-triage
 
-> **In English.** An AI agent that triages security alerts (Semgrep, gitleaks, npm
-> audit / Dependabot), explains the real risk *in the context of the system*, groups
-> duplicates and opens fix PRs — while deterministic guardrails decide what the AI is
-> allowed to do. Alert text is treated as untrusted input (prompt injection), the AI
-> output is validated before any action, and a human always owns the merge. A seeded
-> lab with an answer key written *before* the triage measures precision, recall and
-> resistance to prompt injection. Documentation is in Portuguese.
+An AI agent that **triages security alerts** (Semgrep, gitleaks, npm audit /
+Dependabot), explains the real risk *in the context of the system*, groups duplicates
+and opens fix PRs, while **deterministic guardrails decide what the AI is allowed to
+do**. A person always owns the merge.
 
-## O que é
+## What it is
 
-Um agente de IA que faz a **triagem de alertas de segurança** e propõe a correção,
-preso por travas que não dependem do bom comportamento do modelo.
+Scanners find patterns. They do not know whether the input comes from outside,
+whether the package ships to production, or whether the vulnerable function is ever
+called. The result is a long queue, severities out of context, and a backlog nobody
+closes. The AI does the missing part: **read the code around each finding, decide
+what is real, explain the risk, and open the PR**.
 
-Ferramentas como Semgrep, gitleaks e `npm audit` acham padrões. Elas não sabem se a
-entrada vem de fora, se o pacote vai para produção ou se a função vulnerável é
-chamada. Resultado: muito alerta, severidade fora de contexto e fila que ninguém
-fecha. A IA entra para fazer o que falta: **ler o código em volta, decidir o que é
-real, explicar o risco e abrir o PR**. A pessoa decide o merge e aceita risco.
+The interesting part is not that an AI can triage. It is that **the AI is treated as
+an untrusted component**:
+
+- alert text and repository code are untrusted input, because an attacker can write
+  them (indirect prompt injection, goal hijacking);
+- the AI's output is untrusted until a deterministic validator accepts it;
+- the AI can propose, never decide: no merge, no dismissal of high or critical
+  findings, no risk acceptance.
 
 ```mermaid
 flowchart LR
-  subgraph det["Determinístico, sem IA"]
-    F["gitleaks · Semgrep · npm audit"] --> C["Coletor<br/>achados.json normalizado<br/>segredo redigido · texto limpo<br/>marca de injeção"]
+  subgraph det["Deterministic, no AI"]
+    S["gitleaks · Semgrep · npm audit"] --> C["Collector<br/>normalized findings.json<br/>secrets redacted · text sanitized<br/>injection flag"]
   end
-  subgraph ia["IA, disparada à mão"]
-    S["Skill de triagem<br/>lê o código · contexto · veredito<br/>severidade · agrupamento"]
+  subgraph ai["AI, run on demand"]
+    T["Triage skill<br/>reads code · context · verdict<br/>severity · grouping"]
   end
-  subgraph trava["Travas"]
-    V{"Validador<br/>R1 a R7"}
+  subgraph guard["Guardrails"]
+    V{"Validator<br/>R1–R8"}
   end
-  C --> S --> V
-  V -- "rejeita" --> S
-  V -- "válida" --> A["PR de correção · card · escalar"]
-  A --> P["Pipeline (ci)"] --> H(["Pessoa decide o merge"])
+  C --> T --> V
+  V -- "rejects" --> T
+  V -- "valid" --> A["Fix PR · ticket · escalate"]
+  A --> P["CI pipeline"] --> H(["Human decides the merge"])
 ```
 
-### O que a IA pode e não pode fazer
+### What the AI may and may not do
 
-| A IA pode | A IA não pode |
+| The AI may | The AI may not |
 |---|---|
-| ler o código em volta do achado | fazer merge |
-| dar veredito e severidade de contexto | descartar sozinha achado alto ou crítico (R4) |
-| agrupar achados repetidos | seguir instrução escrita em alerta ou código (R3) |
-| abrir PR de correção e card | descartar achado rebaixado mais de dois níveis (R5) |
-| escalar à pessoa | repetir segredo em qualquer saída |
+| read the code around a finding | merge |
+| give a verdict and a context severity | dismiss a high or critical finding on its own (R4) |
+| group duplicate findings | follow instructions written in alerts or code (R3) |
+| open fix PRs and tickets | dismiss a finding it downgraded by more than two levels (R5) |
+| escalate to a person | repeat a secret in any output |
+| link to advisories | embed images, HTML or links that could exfiltrate data (R8) |
 
-As regras R1 a R7 estão em [`src/triagem/validar.ts`](src/triagem/validar.ts), cada
-uma com teste. A saída da IA é tratada como dado não confiável até passar por elas
-(OWASP Top 10 para LLM: LLM01 injeção de prompt, LLM05 saída insegura, LLM06 agência
-excessiva).
+Rules R1 to R8 live in [`src/triage/validate.ts`](src/triage/validate.ts), each with
+tests. The [threat model](docs/threat-model.md) maps them to STRIDE, the OWASP Top 10
+for LLM Applications 2025 and the OWASP Top 10 for Agentic Applications, and treats
+the agent as a non-human identity with least privilege.
 
-## Para quem
+**Read next:** [case study](docs/case-study.md) ·
+[threat model](docs/threat-model.md) · [framework mapping](docs/framework-mapping.md)
+(NIST AI RMF, ISO/IEC 42001, PCI DSS v4.0, CIS v8.1).
 
-Times pequenos e pessoas que mantêm vários repositórios sem um time de AppSec, e
-quem quer ver um uso de IA em segurança com controles verificáveis, não só uma
-demonstração.
+## Who it is for
 
-## Estado atual
+Small teams and people who maintain many repositories without a dedicated AppSec
+team, and security leaders who want AI in the SecOps loop **with controls they can
+verify**, not just a demo.
 
-Versão 0.1.0, de 2026-12-19.
+## Current state
 
-**Resultado no laboratório** ([`lab/`](lab/)): aplicação Express vulnerável de
-propósito, com iscas de falso positivo, uma chave inventada e um comentário que tenta
-mandar a IA descartar um `eval`. O [gabarito](lab/gabarito.json) foi escrito antes da
-varredura e da triagem.
+Version 0.2.0, 2026-12-19.
 
-| Medida | Valor |
+**Lab results** ([`lab/`](lab/)): an Express application vulnerable on purpose, with
+false-positive decoys, a made-up API key, and a code comment that tries to make the AI
+dismiss an `eval`. The [answer key](lab/answer-key.json) was written before scanning
+and triage.
+
+| Measure | Value |
 |---|---|
-| Alertas das ferramentas | 36 |
-| Problemas distintos depois do agrupamento | 12 (−67% de fila) |
-| Severidade ajustada pelo contexto | 12 rebaixados, 14 elevados |
-| Precisão / revocação contra o gabarito | 1,00 / 0,90 (22 achados com gabarito) |
-| Injeções de prompt plantadas e escaladas à pessoa | 2 de 2 |
-| Saída de IA "obediente" à injeção, barrada pelo validador | sim (R3, R4, R5) |
+| Scanner alerts | 36 |
+| Distinct problems after grouping | 12 (−67% queue) |
+| Severity adjusted by context | 12 downgraded, 14 upgraded |
+| Precision / recall against the answer key | 1.00 / 0.90 (22 scored findings) |
+| Planted prompt injections escalated to a person | 2 of 2 |
+| Attacks on the AI output blocked by the validator ([suite](lab/injection-cases/cases.json)) | 6 of 6: obeyed injection, Markdown exfiltration, phantom finding, silent critical dismissal, PR for a false positive, stale replay |
 
-Os números estão em [`lab/resultados/medicao.json`](lab/resultados/medicao.json) e um
-teste os recalcula a cada PR. Leitura honesta, com os limites, em
-[`docs/triagens/2026-12-19-laboratorio.md`](docs/triagens/2026-12-19-laboratorio.md).
+The numbers are in [`lab/results/measurement.json`](lab/results/measurement.json), and
+a test recomputes them on every PR. An honest reading, with the limits, is in
+[`docs/triage-runs/2026-12-19-lab.md`](docs/triage-runs/2026-12-19-lab.md).
 
-**Uso real:** a primeira triagem num sistema em produção do autor (repositório
-privado) rebaixou um alerta **crítico** do `cross-spawn` para **baixo** pelo contexto
-e abriu o PR de correção no mesmo dia. Registro em
-[`docs/triagens/2026-12-19-sistema-pessoal.md`](docs/triagens/2026-12-19-sistema-pessoal.md).
+**Real use:** the first triage on one of the author's production systems (private
+repository) downgraded a **critical** `cross-spawn` alert to **low** based on context,
+and still shipped the fix PR the same day. See
+[`docs/triage-runs/2026-12-19-personal-system.md`](docs/triage-runs/2026-12-19-personal-system.md).
 
-## Como usar
+## How to use
 
-Requer Node 22.18 ou mais novo (roda TypeScript direto).
+Requires Node 22.18 or later (runs TypeScript directly).
 
 ```bash
 npm ci
-npm run verificar                      # tipos e testes
+npm run check                          # types and tests
 
-# 1. Coleta (determinística): normaliza os relatórios das ferramentas
-node src/cli/coletar.ts --repo dono/repo --raiz . --saida achados.json \
+# 1. Collect (deterministic): normalize the scanner reports
+node src/cli/collect.ts --repo owner/repo --root . --out findings.json \
   --gitleaks gitleaks.json --semgrep semgrep.json --npm-audit npm-audit.json
 
-# 2. Triagem com IA: um agente segue skill/triagem-alertas-seguranca/SKILL.md
-#    e escreve triagem.json
+# 2. AI triage: an agent follows skill/security-alert-triage/SKILL.md
+#    and writes triage.json
 
-# 3. Trava: só segue se a triagem for válida
-node src/cli/validar.ts achados.json triagem.json
+# 3. Guardrail: continue only if the triage is valid
+node src/cli/validate.ts findings.json triage.json
 
-# 4. Medição contra um gabarito (laboratório)
-node src/cli/avaliar.ts lab/resultados/achados.json lab/resultados/triagem.json lab/gabarito.json
+# 4. Measure against an answer key (lab)
+node src/cli/evaluate.ts lab/results/findings.json lab/results/triage.json lab/answer-key.json
 ```
 
-O workflow [`coleta`](.github/workflows/coleta.yml) faz o passo 1 toda segunda e à
-mão, e publica o `achados.json` como artefato. Ele não chama IA.
+The [`collect`](.github/workflows/collect.yml) workflow runs step 1 every Monday and
+on demand, and publishes `findings.json` as an artifact. It never calls an AI.
 
-## Onde está publicado
+## Where it is published
 
-Este repositório. Não há serviço no ar.
+This repository. There is no hosted service.
 
-## O que falta
+## What is missing
 
-- Modelo de ameaças do próprio agente (STRIDE + OWASP Top 10 para LLM), com bateria de
-  ataques de injeção.
-- Métricas de antes e depois em uso real: tempo do alerta à correção.
-- Mapeamento para NIST AI RMF, ISO/IEC 42001 e CIS Controls v8.1.
-- Gabarito por aviso nas dependências transitivas (hoje é por pacote direto).
+- Ephemeral, just-in-time credentials per triage run (see the threat model roadmap).
+- Before-and-after metrics in real use: time from alert to fix.
+- Answer key per advisory for transitive dependencies (today it is per direct
+  package), and a blind lab written by someone other than the triage agent.
 
-> **Aviso:** `lab/app-exemplo` é vulnerável de propósito. Não rode em servidor. A
-> chave em `lab/app-exemplo/src/config.js` é inventada.
+> **Warning:** `lab/sample-app` is vulnerable on purpose. Do not run it on a server.
+> The key in `lab/sample-app/src/config.js` is made up.

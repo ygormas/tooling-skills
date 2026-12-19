@@ -1,6 +1,6 @@
-# Pipeline de verificação. Toda ação fixada por SHA. O código vulnerável de lab/ é
-# de propósito e fica fora da barreira do Semgrep; o gitleaks só o ignora no arquivo
-# da chave inventada (.gitleaks.toml).
+# Verification pipeline. Every action pinned by SHA. The code in lab/ is vulnerable
+# on purpose and stays out of the Semgrep gate; gitleaks only skips the file with the
+# made-up key (.gitleaks.toml).
 name: ci
 
 on:
@@ -24,16 +24,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Instalar gitleaks 8.30.1 (com verificação do SHA-256)
+      - name: Install gitleaks 8.30.1 (SHA-256 verified)
         run: |
           curl -sSfL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz" | sha256sum -c -
           tar xzf gitleaks.tgz gitleaks
-      - name: Varrer o histórico
+      - name: Scan the history
         run: ./gitleaks git . --no-banner --redact --config .gitleaks.toml --exit-code 1 --log-opts="HEAD"
 
   verificacao:
-    name: Tipos e testes
+    name: Types and tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,9 +42,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run tipos
+      - run: npm run types
       - run: npm test
-      - name: Dependências do próprio agente sem vulnerabilidade
+      - name: No vulnerable dependencies in the agent itself
         run: npm audit --audit-level=low
 
   semgrep:
@@ -56,12 +56,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --disable-pip-version-check semgrep==1.183.0
-      - name: Varrer o código do agente
+      - name: Scan the agent code
         run: >
           semgrep scan --metrics=off --json --output semgrep.json
           --config p/default --config p/typescript --config p/github-actions
           --exclude node_modules --exclude lab || true
-      - name: Publicar os achados como anotações e falhar se houver algum
+      - name: Publish findings as annotations and fail on any
         run: |
           jq -r '.results[] | "::error file=\(.path),line=\(.start.line)::[\(.check_id)] \(.extra.message | gsub("\n"; " "))"' semgrep.json
           test "$(jq '.results | length' semgrep.json)" -eq 0
@@ -72,11 +72,11 @@ jobs:
     needs: [segredos, verificacao, semgrep]
     runs-on: ubuntu-latest
     steps:
-      - name: Todos os jobs passaram
+      - name: All jobs passed
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: |
           printf '%s' "$NEEDS" > needs.json
           if grep -E '"result": "(failure|cancelled)"' needs.json; then
-            echo "Uma verificação falhou." && exit 1
+            echo "A check failed." && exit 1
           fi

@@ -1,0 +1,14 @@
+{
+  "name": "vulnerable-sample-app",
+  "private": true,
+  "version": "0.0.0",
+  "description": "LAB application, vulnerable on purpose. Never run it on a server.",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.20"
+  },
+  "devDependencies": {
+    "minimist": "1.2.5"
+  }
+}

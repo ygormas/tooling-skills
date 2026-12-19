@@ -3,7 +3,7 @@ coverage/
 dist/
 .DS_Store
 *.log
-# Saídas das varreduras: entram no repositório só as do laboratório, de propósito.
-/achados.json
-/triagem.json
-/relatorios/
+# Scan outputs: only the lab ones are committed, on purpose.
+/findings.json
+/triage.json
+/reports/
