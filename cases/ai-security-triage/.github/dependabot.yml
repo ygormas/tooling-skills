@@ -1,11 +1,16 @@
 version: 2
 updates:
   # Só o agente. lab/app-exemplo é vulnerável de propósito e fica de fora.
+  # cooldown: espera 7 dias por versão nova, contra pacote malicioso recém-publicado.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
