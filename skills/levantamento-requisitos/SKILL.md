@@ -122,14 +122,17 @@ Só depois de o usuário aprovar o escopo e a arquitetura.
 - RNF de comportamento (tempo, capacidade, compatibilidade) entra como critério de aceite do slice onde se verifica. Só vira slice próprio quando exige trabalho próprio.
 - Marque como `manual` o slice com complexidade alta, integração nova ou requisito de segurança de gravação.
 - Numere `S01`, `S02`… na ordem de construção. O marco do slice é o do requisito de maior prioridade que ele cobre.
+- **Preparação primeiro.** Se o código existente dificulta um slice, o preparo (reorganizar, extrair, renomear) vira slice próprio, antes dele e sem funcionalidade nova. Primeiro deixe a mudança fácil, depois faça a mudança fácil.
+- **Mudança ampla em três tempos.** Uma mudança mecânica que atinge o código inteiro (renomear uma coluna, trocar o tipo de um campo usado em toda parte) não cabe numa fatia vertical sem quebrar o pipeline. Corte em três slices: **expandir** (a forma nova entra ao lado da antiga, nada quebra), **migrar** (os usos passam para a forma nova em lotes, um slice por lote se for grande, cada um bloqueado pelo expandir) e **contrair** (a forma antiga sai, bloqueado por todos os lotes). O pipeline fica verde em cada um. Acontece mais no Fluxo 2, com o produto em produção.
+- **Onde testar.** Para cada slice, defina a interface pública em que o comportamento é verificado (a rota da API, a tela, o comando, a função de entrada do módulo), uma ou duas no máximo. Prefira uma que já existe; quanto mais alta, melhor. O teste vale nela, nunca no interior do código. Na dúvida, proponha e confirme com o usuário no passo 1 da entrega.
 
 **Entrega do corte:**
 
-1. Mostre ao usuário a tabela do corte antes de criar: slice, requisitos, depende de, marco, `manual`.
+1. Mostre ao usuário a tabela do corte antes de criar: slice, requisitos, depende de, marco, `manual`, onde testar.
 2. Com a confirmação, crie um card por slice pelo conector do Linear:
    - no time da conta, no projeto do produto e no marco certo;
    - título `S04 · Geração às 7h e painel`;
-   - corpo em seções: **Objetivo** (uma frase) · **Requisitos cobertos** · **Critérios de aceite** (os Dado/Quando/Então dos requisitos cobertos) · **Depende de** · **Fora do slice**;
+   - corpo em seções: **Objetivo** (uma frase) · **Requisitos cobertos** · **Critérios de aceite** (os Dado/Quando/Então dos requisitos cobertos) · **Onde testar** (a interface pública combinada, com uma linha sobre o que o teste ali pega) · **Depende de** · **Fora do slice**;
    - status `Backlog`.
 3. Registre a dependência como relação "bloqueado por" quando o conector permitir. Se não permitir, ela fica só na seção **Depende de**.
 4. Grave `docs/baseline/scope-v1.json`, que é o `requisitos.json` aprovado mais a chave `slices`:
@@ -138,6 +141,7 @@ Só depois de o usuário aprovar o escopo e a arquitetura.
    "slices": [
      {"id": "S04", "titulo": "Geração às 7h e painel", "marco": "MVP",
       "requisitos": ["RF-003", "RF-026", "RNF-001"], "depende_de": ["S01", "S03"],
+      "onde_testar": "rota GET /briefing e painel inicial",
       "manual": false, "linear": "PRO-14"}
    ]
    ```
@@ -234,6 +238,8 @@ Esta skill roda em qualquer IA que leia o formato Agent Skills (`STANDARDS.md` �
 - Os requisitos usam vocabulário de produto onde o usuário usa vocabulário do ofício dele.
 - Um slice cobre um requisito só, ou mais de oito; ou depende de um slice que vem depois dele.
 - Um slice com gravação não traz os requisitos de segurança dessa gravação.
+- Um slice não diz onde testar, ou aponta para o interior do código em vez de uma interface pública.
+- Uma mudança que atinge o código inteiro foi cortada como fatia vertical única, em vez de expandir, migrar e contrair.
 
 ## Arquivos de referência
 

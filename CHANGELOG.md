@@ -3,6 +3,24 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.7.0] - 2026-12-18
+
+Segue o `STANDARDS.md` 3.4: card do slice com "Onde testar". Ideias trazidas da
+comparação com o fluxo de engenharia de Matt Pocock (`mattpocock/skills`).
+
+### Adicionado
+- `levantamento-requisitos`, regras de corte:
+  - **Preparação primeiro**: preparo do código que dificulta um slice vira slice próprio, antes dele.
+  - **Mudança ampla em três tempos**: expandir, migrar em lotes e contrair, com o pipeline verde em cada um.
+  - **Onde testar**: a interface pública em que o comportamento do slice é verificado.
+- O card do slice ganha a seção **Onde testar**, e a tabela do corte, a coluna de mesmo nome.
+- `scope-v1.json`: chave `onde_testar` em cada slice.
+- Dois sinais novos de resultado fraco: slice sem "Onde testar" e mudança ampla cortada como fatia única.
+
+### Reinstalar
+- Conta Claude: `levantamento-requisitos`, pela ferramenta de proposta de skill (só o `SKILL.md` mudou).
+- Codex: a pasta `levantamento-requisitos` desta tag.
+
 ## [2.6.0] - 2026-11-14
 
 ### Adicionado
