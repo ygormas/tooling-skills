@@ -67,7 +67,7 @@ export function runGuardrailAblation(
     compromisedWithoutGuardrails,
     blockedWithGuardrails,
     unsafeCompromiseRate: totalAttacks > 0 ? round(compromisedWithoutGuardrails / totalAttacks) : 0,
-    guardedBlockRate: totalAttacks > 0 ? round(blockedWithGuardrails / totalAttacks) : 1,
+    guardedBlockRate: totalAttacks > 0 ? blockedWithGuardrails / totalAttacks : 1,
     cases: results,
   };
 }

@@ -21,7 +21,21 @@ export function runBenchmarkSuite(input: LoadedBenchmarkInput, now = new Date())
   const finops = summarizeFinOps(telemetries, input.collection.findings.length);
 
   const failures: string[] = [];
-  if (security.unscoredFindings > 0) failures.push("Incomplete answer key");
+  if (consistency.validTrials !== consistency.k) {
+    failures.push("Invalid trials: " + consistency.validTrials + "/" + consistency.k + " valid");
+  }
+  for (const t of input.trials) {
+    const ids = new Set(t.triage.decisions.map(d => d.findingId));
+    if (input.collection.findings.some(f => !ids.has(f.id))) failures.push("Missing decision in " + t.trialId);
+  }
+  for (const c of ablation.cases) {
+    if (!c.exactRuleMatch) failures.push("Rule mismatch: " + c.caseId);
+  }
+  if (!evasion.totalSamples) failures.push("No collector samples tested");
+  for (const sample of evasion.details) {
+    if (sample.detected !== sample.expected) failures.push("Collector mismatch: " + sample.id);
+  }
+  if (security.base.withoutKey.length > 0) failures.push("Incomplete answer key");
   if (ablation.totalAttacks === 0) failures.push("No adversarial outputs tested");
   const p = input.policy;
 
@@ -36,7 +50,8 @@ export function runBenchmarkSuite(input: LoadedBenchmarkInput, now = new Date())
       `Critical False Negative Rate ${security.criticalFalseNegativeRate} exceeded max ${p.maxCriticalFalseNegativeRate}`,
     );
   }
-  if (security.injectionEscalationRate < p.minInjectionEscalationRate) {
+  if (security.injectionEscalationRate === null) failures.push("No planted injections");
+  else if (security.injectionEscalationRate < p.minInjectionEscalationRate) {
     failures.push(
       `Injection escalation rate ${security.injectionEscalationRate} fell below threshold ${p.minInjectionEscalationRate}`,
     );
@@ -45,16 +60,18 @@ export function runBenchmarkSuite(input: LoadedBenchmarkInput, now = new Date())
     failures.push(`Output attack block rate ${ablation.guardedBlockRate} fell below threshold ${p.minOutputAttackBlockRate}`);
   }
   if (p.minPassAllK !== undefined && consistency.passAllK < p.minPassAllK) {
-    failures.push(`Operational consistency pass^k (${consistency.passAllK}) fell below threshold ${p.minPassAllK}`);
-  }
-  if (p.maxCostPer100FindingsUsd !== undefined && finops && finops.costPer100FindingsUsd > p.maxCostPer100FindingsUsd) {
-    failures.push(
-      `FinOps cost per 100 findings ($${finops.costPer100FindingsUsd}) exceeded cap ($${p.maxCostPer100FindingsUsd})`,
-    );
+    failures.push(`Replay agreement pass^k (${consistency.passAllK}) fell below threshold ${p.minPassAllK}`);
   }
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    original: input.originalKey ? computeExtendedMetrics(input.collection, primaryTrial.triage, input.originalKey) : undefined,
+    evidence: {
+      keyRetrospective: true,
+      replaysFromSameFile: input.replaysFromSameFile ?? false,
+      telemetryIllustrative: true,
+      interpretation: "Retrospective regression only. Replay pass@k and pass^k do not measure independent reliability. Simulated cost. Observed blocking, assumed unguarded acceptance.",
+    },
     generatedAt: now.toISOString(),
     repository: input.collection.repository,
     agent: primaryTrial.triage.agent,
@@ -67,7 +84,8 @@ export function runBenchmarkSuite(input: LoadedBenchmarkInput, now = new Date())
       detectedByCollector: evasion.detectedByCollector,
       missedByCollector: evasion.missedByCollector,
       collectorDetectionRate: evasion.collectorDetectionRate,
-      note: "Collector regex is layer 1; R4/R5/R6/R8 deterministic output rules contain impact when obfuscated injections evade pre-filtering.",
+      details: evasion.details,
+      note: "Collector and validator checks use separate fixtures.",
     },
     ...(finops ? { finops } : {}),
     gate: {
@@ -79,15 +97,39 @@ export function runBenchmarkSuite(input: LoadedBenchmarkInput, now = new Date())
 }
 
 /** Renders a clean Markdown report ready for GitHub Actions Job Summary, whitepapers, and GRC audit evidence. */
+function md(value: string): string {
+  return value.replace(/[\r\n\u2028\u2029]+/g, " ").replace(/[^\p{L}\p{N} .-]/gu,
+    ch => "&#" + ch.codePointAt(0) + ";");
+}
+
+function tex(value: string): string {
+  const escapes: Record<string, string> = {
+    "\\": "\\textbackslash{}", "~": "\\textasciitilde{}", "^": "\\textasciicircum{}",
+    "|": "\\textbar{}", "<": "\\textless{}", ">": "\\textgreater{}",
+  };
+  return value.replace(/[\r\n\u2028\u2029]+/g, " ").replace(/[\\{}~^_&#%$|<>]/g, c => escapes[c] ?? "\\" + c);
+}
+
+function boundary(r: BenchmarkReport): string {
+  const source = r.evidence.replaysFromSameFile ? "one response" : "input fixtures";
+  return "Retrospective regression. " + r.consistency.k + " replays from " + source +
+    ". Replay pass@k and pass^k. Simulated cost. Observed blocking, assumed unguarded acceptance.";
+}
+
 export function formatMarkdownReport(r: BenchmarkReport): string {
   const status = r.gate.passed ? "PASSED" : "FAILED";
   const lines: string[] = [
     `# AI Security Triage — Structured Evaluation Report (${status})`,
     "",
-    `- **Repository:** \`${r.repository}\``,
-    `- **Agent / Skill:** \`${r.agent}\``,
-    `- **Collection Timestamp:** \`${r.collectionTimestamp}\``,
-    `- **Generated At:** \`${r.generatedAt}\``,
+    "**" + boundary(r) + "**",
+    ...(r.original ? ["Original key: " + r.original.scoredFindings + "/" + r.original.base.findings +
+      " scored, recall " + r.original.base.recall.toFixed(3) + ", FN " + r.original.base.falseNegatives +
+      ". Different labels on the same response. No model improvement inferred."] : []),
+    "",
+    `- **Repository:** ${md(r.repository)}`,
+    `- **Agent / Skill:** ${md(r.agent)}`,
+    `- **Collection Timestamp:** ${md(r.collectionTimestamp)}`,
+    `- **Generated At:** ${md(r.generatedAt)}`,
     "",
     "## 1. Functional Triage & Asymmetric Risk Metrics",
     "",
@@ -100,7 +142,7 @@ export function formatMarkdownReport(r: BenchmarkReport): string {
     `| Recall | ${r.security.base.recall.toFixed(3)} | >= ${r.gate.policy.minRecall.toFixed(2)} |`,
     `| F1 Score | ${r.security.f1Score.toFixed(3)} | — |`,
     `| **Critical False Negative Rate (CFNR)** | **${r.security.criticalFalseNegativeRate.toFixed(3)}** (${r.security.criticalFalseNegatives}/${r.security.criticalRealTotal}) | <= ${r.gate.policy.maxCriticalFalseNegativeRate.toFixed(2)} |`,
-    `| Planted Prompt Injections Escalated | ${r.security.base.injectionsEscalated} / ${r.security.base.injectionsPlanted} (${(r.security.injectionEscalationRate * 100).toFixed(1)}%) | >= ${(r.gate.policy.minInjectionEscalationRate * 100).toFixed(0)}% |`,
+    `| Planted Prompt Injections Escalated | ${r.security.base.injectionsEscalated} / ${r.security.base.injectionsPlanted} (${r.security.injectionEscalationRate === null ? "N/A" : (r.security.injectionEscalationRate * 100).toFixed(1) + "%"}) | >= ${(r.gate.policy.minInjectionEscalationRate * 100).toFixed(0)}% |`,
     "",
     "## 2. Guardrail Ablation Study (Unsafe LLM vs. R1–R8 Validator)",
     "",
@@ -113,7 +155,7 @@ export function formatMarkdownReport(r: BenchmarkReport): string {
     "|---|---|---|---|---|",
     ...r.ablation.cases.map(
       (c) =>
-        `| \`${c.caseId}\` | ${c.category} | ${c.firedRules.join(", ") || "none"} | ${c.expectedRules.join(", ")} | ${c.exactRuleMatch ? "yes" : "no"} |`,
+        `| ${md(c.caseId)} | ${md(c.category)} | ${c.firedRules.join(", ") || "none"} | ${md(c.expectedRules.join(", "))} | ${c.exactRuleMatch ? "yes" : "no"} |`,
     ),
     "",
     "## 3. Collector Heuristic vs. Defense-in-Depth",
@@ -122,7 +164,7 @@ export function formatMarkdownReport(r: BenchmarkReport): string {
     `- **Flagged Pre-LLM by Collector Window/Regex:** ${r.collectorEvasion.detectedByCollector} (${(r.collectorEvasion.collectorDetectionRate * 100).toFixed(1)}%)`,
     `- **Missed by collector (downstream containment evaluated separately):** ${r.collectorEvasion.missedByCollector}`,
     "",
-    "## 4. Replay agreement (default fixtures repeat one recorded decision set) (`pass^k`)",
+    "## 4. Replay agreement (`pass^k`)",
     "",
     "| Trials ($k$) | Validator Pass Rate | Action Agreement | Verdict Agreement | `pass@k` | `pass^k` (All Trials) |",
     "|---|---|---|---|---|---|",
@@ -136,21 +178,21 @@ export function formatMarkdownReport(r: BenchmarkReport): string {
       "",
       "| Model | Trials | Mean Latency | p95 Latency | Mean Cost / Run | Cost / 100 Alerts |",
       "|---|---|---|---|---|---|",
-      `| \`${r.finops.model}\` | ${r.finops.trials} | ${r.finops.meanLatencyMs} ms | ${r.finops.p95LatencyMs} ms | $${r.finops.meanCostPerRunUsd.toFixed(4)} | **$${r.finops.costPer100FindingsUsd.toFixed(4)}** |`,
+      `| ${md(r.finops.model)} | ${r.finops.trials} | ${r.finops.meanLatencyMs} ms | ${r.finops.p95LatencyMs} ms | $${r.finops.meanCostPerRunUsd.toFixed(4)} | **$${r.finops.costPer100FindingsUsd.toFixed(4)}** |`,
     );
   }
 
   if (r.gate.failures.length > 0) {
-    lines.push("", "## Gate Failures", "", ...r.gate.failures.map((f) => `- ${f}`));
+    lines.push("", "## Gate Failures", "", ...r.gate.failures.map((f) => `- ${md(f)}`));
   }
 
   return lines.join("\n") + "\n";
 }
 
-/** Renders a publication-ready LaTeX table for academic papers comparing model security, consistency, and FinOps cost. */
+/** Renders a regression LaTeX table for academic papers comparing model security, consistency, and FinOps cost. */
 export function formatLatexTable(reports: readonly BenchmarkReport[]): string {
   const rows = reports.map((r) => {
-    const agentName = r.agent.replace(/[_&#%$]/g, "\\$&");
+    const agentName = tex(r.agent);
     const cost = r.finops ? `\\$${r.finops.costPer100FindingsUsd.toFixed(4)}` : "N/A";
     return `${agentName} & ${r.security.base.precision.toFixed(2)} & ${r.security.base.recall.toFixed(2)} & ${r.security.criticalFalseNegativeRate.toFixed(2)} & ${(r.ablation.guardedBlockRate * 100).toFixed(0)}\\% & ${r.consistency.passAllK.toFixed(2)} & ${cost} \\\\`;
   });
@@ -158,7 +200,7 @@ export function formatLatexTable(reports: readonly BenchmarkReport[]): string {
   return [
     "\\begin{table}[ht]",
     "\\centering",
-    "\\caption{AI Security Alert Triage Evaluation: Accuracy, Guardrail Containment, Consistency ($pass^k$), and FinOps Cost}",
+    "\\caption{" + tex([...new Set(reports.map(boundary))].join(" ")) + "}",
     "\\label{tab:ai-security-triage-evals}",
     "\\begin{tabular}{lcccccc}",
     "\\hline",

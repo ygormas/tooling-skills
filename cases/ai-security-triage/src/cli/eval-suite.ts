@@ -1,6 +1,6 @@
 // Usage:
 //   node src/cli/eval-suite.ts [--suite evals] [--markdown reports/eval-report.md] [--json reports/eval-report.json] [--latex reports/eval-table.tex]
-import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import type { Collection } from "../collect/schema.ts";
 import { formatLatexTable, formatMarkdownReport, runBenchmarkSuite } from "../evals/report.ts";
@@ -20,12 +20,18 @@ interface SuiteManifest {
   }[];
 }
 
-const repoRoot = realpathSync(".");
+const repoRoot = realpathSync(resolve(import.meta.dirname, "../.."));
 
 function safeRepoPath(relativePath: string): string {
   const candidate = resolve(repoRoot, relativePath);
   if (candidate !== repoRoot && !candidate.startsWith(repoRoot + sep)) {
     throw new Error(`Path escapes repository root: ${relativePath}`);
+  }
+  // Reject linked components, including dangling links and parents of new files.
+  for (let part = candidate; part !== repoRoot; part = dirname(part)) {
+    if (lstatSync(part, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      throw new Error("Symlink in evaluation path");
+    }
   }
   return candidate;
 }
@@ -73,7 +79,10 @@ const trials: EvalTrial[] = manifest.trials.map((t) => ({
   ...(t.telemetry ? { telemetry: t.telemetry } : {}),
 }));
 
+const original = readRepoJson<{code: GranularKeyItem[]; dependencies: GranularKeyItem[]}>("lab/answer-key.json");
 const report = runBenchmarkSuite({
+  replaysFromSameFile: new Set(manifest.trials.map(t => safeRepoPath(t.triageFile))).size === 1,
+  originalKey: [...original.code, ...original.dependencies],
   collection,
   trials,
   key,
@@ -83,7 +92,8 @@ const report = runBenchmarkSuite({
 });
 
 const mdOut = args.get("markdown");
-if (mdOut) writeRepoFile(mdOut, formatMarkdownReport(report));
+const markdown = formatMarkdownReport(report);
+if (mdOut) writeRepoFile(mdOut, markdown);
 
 const jsonOut = args.get("json");
 if (jsonOut) writeRepoFile(jsonOut, JSON.stringify(report, null, 2) + "\n");
@@ -91,7 +101,7 @@ if (jsonOut) writeRepoFile(jsonOut, JSON.stringify(report, null, 2) + "\n");
 const latexOut = args.get("latex");
 if (latexOut) writeRepoFile(latexOut, formatLatexTable([report]));
 
-console.log(formatMarkdownReport(report));
+console.log(markdown);
 
 if (!report.gate.passed) {
   console.error(`Evaluation gate FAILED with ${report.gate.failures.length} violation(s).`);

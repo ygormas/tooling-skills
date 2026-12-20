@@ -1,6 +1,10 @@
 # tooling-ai-security-triage
 
-> **Evidence boundary for the 0.3.0 suite.** Run `npm ci` and `npm run check` on Node 22.22.0.
+> **Evidence boundary for the 0.3.1 suite.** Run `npm ci` and `npm run check` on Node 22.22.0.
+> The original key scored 22/36 with recall 19/21 (0.905), including two false negatives.
+> The retrospective key changes both labels and adds 14. Recall 27/27 and 0/17 critical misses
+> describe agreement with these labels. No improvement in the model can be inferred.
+> See the [label comparison](docs/evals-architecture.md#label-comparison).
 > The granular key (Dec 20) postdates the recorded triage (Dec 19). Its scores describe a retrospective regression test.
 > All three replay entries use the same recorded file. Agreement cannot establish model reliability.
 > Treat manifest token counts, prices and latencies as illustrative. No model is called by this suite.
@@ -75,7 +79,7 @@ verify**, not just a demo.
 
 ## Current state
 
-Version 0.3.0, 2026-12-20.
+Version 0.3.1, 2026-12-20.
 
 **Lab results** ([`lab/`](lab/)): an Express application vulnerable on purpose, with
 false-positive decoys, a made-up API key, and a code comment that tries to make the AI

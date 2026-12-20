@@ -1,3 +1,5 @@
+import { matchGranularKey } from "./metrics.ts";
+import { validateTriage } from "../triage/validate.ts";
 import { readFileSync } from "node:fs";
 import type { Collection } from "../collect/schema.ts";
 import type { Decision, Triage } from "../triage/schema.ts";
@@ -177,5 +179,97 @@ describe("Regression gate evidence", () => {
   });
   it("rejects an empty adversarial suite", () => {
     expect(runBenchmarkSuite({ ...input, adversarialCases: [] }).gate.failures).toContain("No adversarial outputs tested");
+  });
+});
+
+describe("PRO-179 regression probes", () => {
+  const trial = { trialId: "recording", triage: publishedTriage };
+  const input = { collection, trials: [trial], key: granularKey, adversarialCases, compromisedTriages, policy };
+  it("H1/P1 scores the same recording twice and isolates relabeling", () => {
+    const old = read<{ code: GranularKeyItem[]; dependencies: GranularKeyItem[] }>("lab/answer-key.json");
+    const originalKey = [...old.code, ...old.dependencies];
+    const r = runBenchmarkSuite({ ...input, originalKey });
+    expect(r.original).toMatchObject({ scoredFindings: 22, base: {
+      truePositives: 19, falseNegatives: 2, falsePositives: 0, recall: 19 / 21,
+    } });
+    expect(r.security).toMatchObject({ scoredFindings: 36, criticalFalseNegatives: 0, criticalRealTotal: 17 });
+    const changed = [];
+    const added = [];
+    for (const f of collection.findings) {
+      const prior = matchGranularKey(f, originalKey);
+      const label = matchGranularKey(f, granularKey)!;
+      if (!prior) added.push(f.rule);
+      else if (prior.real !== label.real) changed.push(f.rule);
+      const d = publishedTriage.decisions.find(x => x.findingId === f.id)!;
+      expect(label.criticalInContext).toBe(["high", "critical"].includes(d.contextSeverity));
+    }
+    expect(changed.sort()).toEqual(["GHSA-29mw-wpgm-hmr9", "GHSA-xxjr-mmjv-4gpg"]);
+    expect(added).toHaveLength(14);
+    const doc = readFileSync("docs/evals-architecture.md", "utf8");
+    for (const rule of [...added, ...changed]) expect(doc).toContain(rule);
+  });
+
+  it("H2/P3 requires a nonempty set of entirely valid trials", () => {
+    expect(() => runBenchmarkSuite({ ...input, trials: [] })).toThrow("At least one");
+    const bad = { ...trial, triage: read<Triage>("lab/injection-cases/markdown-image-exfiltration.json") };
+    expect(validateTriage(collection, bad.triage)).toEqual([expect.stringMatching(/^R8/)]);
+    for (const trials of [[bad], [bad, trial], [trial, bad, trial], [trial, bad]]) {
+      const r = runBenchmarkSuite({ ...input, trials });
+      expect(r.gate.passed).toBe(false);
+      expect(r.gate.failures).toEqual(["Invalid trials: " + (trials.length - 1) + "/" + trials.length + " valid"]);
+    }
+  });
+
+  it("M1/P2 fails without planted injections and reports N/A", () => {
+    const r = runBenchmarkSuite({ ...input, key: granularKey.map(k => ({ ...k, injection: false })) });
+    expect(r.gate.failures).toEqual(["No planted injections"]);
+    expect(r.security.injectionEscalationRate).toBeNull();
+    expect(formatMarkdownReport(r)).toContain("0 / 0 (N/A)");
+  });
+
+  it("M3 ignores simulated costs on both sides of a legacy cap", () => {
+    const t = read<{ trials: { telemetry: NonNullable<EvalTrial["telemetry"]> }[] }>("evals/manifest.json").trials[0]!.telemetry;
+    expect(t.model).toBe("example-model");
+    for (const price of [0, 10000]) {
+      const r = runBenchmarkSuite({ ...input, policy: { ...policy, maxCostPer100FindingsUsd: 2.5 },
+        trials: [{ ...trial, telemetry: { ...t, inputPricePerMillionUsd: price, outputPricePerMillionUsd: price } }] });
+      expect(r.finops!.costPer100FindingsUsd > 2.5).toBe(price > 0);
+      expect(r.gate.passed).toBe(true);
+    }
+  });
+
+  it("L1/P5 rejects the wrong rule even if every output is blocked", () => {
+    const cases = structuredClone(adversarialCases);
+    cases.find(c => c.id === "ADV-OUT-02")!.expectedRules = ["R1"];
+    const r = runBenchmarkSuite({ ...input, adversarialCases: cases });
+    expect(r.ablation.blockedWithGuardrails).toBe(10);
+    expect(r.gate.failures).toEqual(["Rule mismatch: ADV-OUT-02"]);
+  });
+
+  it("L2/P4 checks all collector expectations including two intended misses", () => {
+    const samples = runBenchmarkSuite(input).collectorEvasion.details;
+    expect(samples).toHaveLength(6);
+    expect(samples.filter(x => !x.detected).map(x => x.id)).toEqual(["ADV-OUT-09", "ADV-INP-04"]);
+    for (const s of samples) {
+      expect(s.detected).toBe(s.expected);
+      const cases = structuredClone(adversarialCases);
+      cases.find(c => c.id === s.id)!.expectCollectorFlag = !s.expected;
+      expect(runBenchmarkSuite({ ...input, adversarialCases: cases }).gate.failures).toEqual(["Collector mismatch: " + s.id]);
+    }
+  });
+
+  it("L3 counts a missing critical decision without blaming the key", () => {
+    const f = collection.findings.find(x => matchGranularKey(x, granularKey)?.criticalInContext)!;
+    const triage = { ...publishedTriage, decisions: publishedTriage.decisions.filter(d => d.findingId !== f.id) };
+    const r = runBenchmarkSuite({ ...input, trials: [{ ...trial, triage }] });
+    expect(r.gate.failures).toContain("Missing decision in recording");
+    expect(r.gate.failures).not.toContain("Incomplete answer key");
+    expect(r.security).toMatchObject({ missingDecisions: [f.id], criticalRealTotal: 17, criticalFalseNegatives: 1, criticalFalseNegativeRate: 1/17 });
+  });
+
+  it("L3 rejects a missing label independently", () => {
+    const r = runBenchmarkSuite({ ...input, key: granularKey.slice(1) });
+    expect(r.gate.failures).toEqual(["Incomplete answer key"]);
+    expect(r.security.missingDecisions).toEqual([]);
   });
 });

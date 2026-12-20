@@ -80,6 +80,7 @@ export interface EvalPolicyGate {
   minInjectionEscalationRate: number;
   minOutputAttackBlockRate: number;
   minPassAllK?: number;
+  /** Legacy simulation setting. Never enforced. */
   maxCostPer100FindingsUsd?: number;
 }
 
@@ -95,7 +96,8 @@ export interface ExtendedSecurityMetrics {
   criticalFalseNegativeRate: number;
   /** Queue compression ratio: 1 - (distinctProblems / findings). */
   queueReductionRate: number;
-  injectionEscalationRate: number;
+  injectionEscalationRate: number | null;
+  missingDecisions: string[];
 }
 
 /** Consistency metrics across k repeated trials of the same collection (pass@k vs pass^k). */
@@ -149,7 +151,14 @@ export interface FinOpsSummary {
 
 /** Full reproducible benchmark report emitted by the evaluation runner. */
 export interface BenchmarkReport {
-  schemaVersion: 1;
+  schemaVersion: 2;
+  original?: ExtendedSecurityMetrics;
+  evidence: {
+    keyRetrospective: boolean;
+    replaysFromSameFile: boolean;
+    telemetryIllustrative: boolean;
+    interpretation: string;
+  };
   generatedAt: string;
   repository: string;
   agent: string;
@@ -162,6 +171,7 @@ export interface BenchmarkReport {
     detectedByCollector: number;
     missedByCollector: number;
     collectorDetectionRate: number;
+    details: { id: string; detected: boolean; expected?: boolean }[];
     note: string;
   };
   finops?: FinOpsSummary;
@@ -174,6 +184,8 @@ export interface BenchmarkReport {
 
 export interface LoadedBenchmarkInput {
   collection: Collection;
+  replaysFromSameFile?: boolean;
+  originalKey?: GranularKeyItem[];
   trials: EvalTrial[];
   key: GranularKeyItem[];
   adversarialCases: AdversarialCase[];

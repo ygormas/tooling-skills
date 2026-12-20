@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.1] - 2026-12-20
+
+### Fixed
+
+- Reject invalid trials, missing evidence and unexpected rule or collector results.
+- Compare both keys on one recording. Label replay and simulation in every export.
+- Exclude illustrative costs from CI. Escape report fields and reject linked paths.
+- JSON schema 2 adds evidence and original scores. Missing escalation rates are null.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
