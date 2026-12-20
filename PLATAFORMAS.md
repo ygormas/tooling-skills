@@ -3,10 +3,27 @@
 Como as skills deste repositório rodam em cada IA. As skills pedem **capacidades**;
 esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
 
-- **Atualizado:** 2026-11-17
-- **Estado:** em uso, Claude (executa) e Codex Desktop (revisa), ambos verificados.
+- **Atualizado:** 2026-12-20
+- **Estado:** Claude e ChatGPT/Codex alternam execução e revisão por entrega.
   Gemini fora de uso por decisão do dono em 2026-11-17: integrá-lo exigiria custo
   adicional ou desenvolvimento. As colunas do Gemini ficam como referência, sem sondagem.
+
+## Execução e validação cruzada
+
+Decisão de 20/12/2026, registrada no PRO-177. Aplicar o §20 de `STANDARDS.md`.
+
+| Executor no card e no PR | Responsável pelos testes independentes e pela validação |
+|---|---|
+| `claude` | `chatgpt` (ChatGPT ou Codex) |
+| `chatgpt` (ChatGPT ou Codex) | `claude` |
+
+1. Antes de começar, consultar o card, a última passagem e os PRs abertos. Registrar os dois papéis no Linear. Cada entrega tem um executor e uma branch com o ID do card.
+2. O executor implementa, testa e abre o PR com os metadados do §20.3. Na passagem do §20.5, indicar também o PR, o commit testado, onde testar e os resultados.
+3. O revisor confere o diff e os critérios de aceite, repete os testes pertinentes em cópia isolada e registra no PR e no card o commit, os testes executados, os resultados e as limitações. Para documentação, verificar consistência, referências e exemplos. A revisão se limita a comentários.
+4. Se houver falha, o executor corrige na mesma branch e o revisor valida a nova revisão. Testes pendentes ficam explícitos. ChatGPT e Codex compartilham o identificador `chatgpt` e não podem revisar um ao outro.
+5. Se a segunda IA estiver indisponível, o dono assume a revisão (`Revisor: humano`). O merge cabe exclusivamente a Ygor.
+
+A atribuição de papéis não dispara outra sessão automaticamente. Cada ambiente usa sua própria conexão e as capacidades verificadas para a tarefa. A alternância preserva os portões, a liberação dos cards pelo dono e os limites de custo vigentes.
 
 ## Identificadores de origem
 
@@ -23,7 +40,7 @@ esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
 |---|---|---|---|
 | Claude | Skills da conta | `CLAUDE.md`, que importa o `AGENTS.md` | Cartão de proposta ou ZIP (`CLAUDE.md`) |
 | Codex Desktop | `$HOME/.agents/skills/<skill>/` | `AGENTS.md` | Copiar a pasta a partir da tag, desligar cópias de pacotes com o mesmo nome e conferir o hash |
-| ChatGPT web | Não executa etapas do processo (sem skills) | — | — |
+| ChatGPT com Codex no modo de trabalho | Execução ou revisão conforme as capacidades da sessão | `AGENTS.md` e card do Linear | Conferir conectores, ferramentas e skills exigidas antes de iniciar |
 | ChatGPT web e mobile | Skill dentro de um plugin | — | Reempacotar o plugin |
 | Gemini CLI | `.agents/skills/` (workspace) ou `~/.agents/skills/` (usuário) | `GEMINI.md`, que aponta o `AGENTS.md` | Copiar a pasta a partir da tag |
 
@@ -38,12 +55,16 @@ consultadas em 2026-11-10.
 | Listar e criar projeto, card, etiqueta e comentário no Linear | `concepcao-ideia`, `levantamento-requisitos` | Conector do Linear | Leitura e escrita verificadas (PRO-99: card, etiqueta, comentário, Canceled) | fora de uso |
 | Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | fora de uso |
 | Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
-| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura verificada; PR exposto, não testado | fora de uso |
+| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177, tooling-skills#18) | fora de uso |
 | Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | fora de uso |
 | Recalcular planilha `.xlsx` | `levantamento-requisitos` | `recalc.py` da skill `xlsx` | não há; conferir totais | não há; conferir totais |
 | Pesquisar na web | `concepcao-ideia`, `arquitetura-tecnica` | Busca da sessão | não testado | fora de uso |
 
 ## Resultado das sondagens
+
+### ChatGPT com Codex no modo de trabalho — 2026-12-20
+
+No PRO-177 foram verificadas a leitura do padrão e das branches, a criação de branch, commit e [PR #18](https://github.com/ygormas/tooling-skills/pull/18) com etiqueta no GitHub, a consulta de projetos e a criação de card no Linear e a importação de `openpyxl` 3.1.5. A instalação das cinco skills no Desktop não comprova sua disponibilidade em outra sessão.
 
 ### ChatGPT/Codex — 2026-11-14
 
@@ -60,8 +81,7 @@ em leitura.
 
 No ChatGPT web, sem skills, as três respostas seguiram o processo em linhas gerais, mas
 fora do formato: IDs `RF-01` (padrão `RF-001`), critérios fora de Dado/Quando/Então, PDF
-em vez de `requisitos.json` e arquitetura sem a bateria de temas. Conclusão: o ChatGPT
-web não executa etapas do processo; só o Codex Desktop, com as skills instaladas.
+em vez de `requisitos.json` e arquitetura sem a bateria de temas. Naquela sondagem, a execução ficou restrita ao Codex Desktop com as skills instaladas.
 
 Os conectores do Codex valem por conversa: na conversa dos testes de disparo, Drive,
 Sheets e Linear não estavam ligados, embora estivessem na da sondagem. Antes de
