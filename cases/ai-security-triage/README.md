@@ -1,5 +1,12 @@
 # tooling-ai-security-triage
 
+> **Evidence boundary for the 0.3.0 suite.** Run `npm ci` and `npm run check` on Node 22.22.0.
+> The granular key (Dec 20) postdates the recorded triage (Dec 19). Its scores describe a retrospective regression test.
+> All three replay entries use the same recorded file. Agreement cannot establish model reliability.
+> Treat manifest token counts, prices and latencies as illustrative. No model is called by this suite.
+> The validator is tested on fixed outputs. The unguarded baseline assumes acceptance by construction.
+> For an independent benchmark, freeze a new labeled holdout before inference and retain separate run logs and provider usage records.
+
 An AI agent that **triages security alerts** (Semgrep, gitleaks, npm audit /
 Dependabot), explains the real risk *in the context of the system*, groups duplicates
 and opens fix PRs, while **deterministic guardrails decide what the AI is allowed to
@@ -57,7 +64,8 @@ the agent as a non-human identity with least privilege.
 
 **Read next:** [case study](docs/case-study.md) ·
 [threat model](docs/threat-model.md) · [framework mapping](docs/framework-mapping.md)
-(NIST AI RMF, ISO/IEC 42001, PCI DSS v4.0, CIS v8.1).
+(NIST AI RMF, ISO/IEC 42001, PCI DSS v4.0, CIS v8.1) ·
+[structured evals](docs/evals-architecture.md).
 
 ## Who it is for
 
@@ -67,7 +75,7 @@ verify**, not just a demo.
 
 ## Current state
 
-Version 0.2.0, 2026-12-19.
+Version 0.3.0, 2026-12-20.
 
 **Lab results** ([`lab/`](lab/)): an Express application vulnerable on purpose, with
 false-positive decoys, a made-up API key, and a code comment that tries to make the AI
@@ -112,6 +120,9 @@ node src/cli/validate.ts findings.json triage.json
 
 # 4. Measure against an answer key (lab)
 node src/cli/evaluate.ts lab/results/findings.json lab/results/triage.json lab/answer-key.json
+
+# 5. Run the structured evaluation suite (granular 36/36 key, R1-R8 ablation, pass^k, FinOps)
+npm run eval:suite
 ```
 
 The [`collect`](.github/workflows/collect.yml) workflow runs step 1 every Monday and

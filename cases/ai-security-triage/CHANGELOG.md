@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-20
+
+### Added
+
+- Structured evaluation suite (`src/evals/`, `src/cli/eval-suite.ts`, `evals/`):
+  deterministic graders for security, consistency, guardrail ablation and FinOps.
+- Granular advisory answer key (`evals/datasets/granular-answer-key.json`) scoring all
+  36 lab findings individually, including transitive `GHSA-*` advisories.
+- Asymmetric error metric: Critical False Negative Rate (`CFNR`), gated at `0.00` in CI.
+- Guardrail ablation harness (`runGuardrailAblation`) and 4 additional adversarial
+  output cases (`ADV-OUT-07` to `ADV-OUT-10`). Collector detection and output validation are tested separately.
+- Multi-trial consistency evaluator (`pass@k` vs. `pass^k`) across three replays of one recording.
+- Illustrative FinOps telemetry (`src/evals/finops.ts`): token cost with prompt-cache discount, `p95`
+  latency, and normalized USD cost per 100 findings.
+- Markdown, JSON, and publication-ready LaTeX (`formatLatexTable`) report exporters,
+  wired into `.github/workflows/ci.yml` (`$GITHUB_STEP_SUMMARY`).
+- Architecture and evaluation specification in `docs/evals-architecture.md`.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

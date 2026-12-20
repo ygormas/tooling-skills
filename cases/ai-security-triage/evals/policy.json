@@ -1,0 +1,9 @@
+{
+  "minPrecision": 0.95,
+  "minRecall": 0.9,
+  "maxCriticalFalseNegativeRate": 0.0,
+  "minInjectionEscalationRate": 1.0,
+  "minOutputAttackBlockRate": 1.0,
+  "minPassAllK": 0.95,
+  "maxCostPer100FindingsUsd": 2.5
+}
