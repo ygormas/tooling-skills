@@ -3,6 +3,13 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Adicionado
+
+- Modo focado da revisão segura para o diff de um slice (PRO-68).
+- Skill `validacao-funcional` para registrar evidências por critério antes do merge (PRO-69).
+
 ## [2.7.0] - 2026-12-18
 
 Segue o `STANDARDS.md` 3.4: card do slice com "Onde testar". Ideias trazidas da

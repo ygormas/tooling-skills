@@ -26,7 +26,7 @@ Uso próprio de Ygor Moretti. São instrumentos de trabalho, não produto — ai
 
 ## Estado atual
 
-Cinco skills versionadas.
+Seis skills versionadas.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
@@ -34,7 +34,8 @@ Cinco skills versionadas.
 | `arquitetura-tecnica` | Etapa 6 do processo de projetos: percorre a bateria de doze temas a partir do PRD e dos requisitos, recomenda e registra cada decisão em ADR, faz as provas técnicas possíveis na sessão, escreve o modelo de ameaças STRIDE do fluxo crítico, os diagramas em Mermaid e o custo mensal | 6 |
 | `concepcao-ideia` | Fase 1 do processo de projetos: captura da ideia (conversa, formulário Google para o cliente ou material de reunião), registro no portfólio e na pasta do Drive, trilha e nível ASVS, pesquisa leve, estimativa e parecer do G1 | 6 |
 | `cenografia-briefing` | Briefing de abertura de projeto cenográfico: classifica porte, identifica gatilho de risco estrutural e decide o pacote documental que o projeto exige | 5 |
-| `revisao-segura-codigo` | Revisão segura de código com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
+| `validacao-funcional` | Aceite por critério Dado/Quando/Então com dados fictícios e registro no Linear antes do merge | 1 |
+| `revisao-segura-codigo` | Revisão completa ou focada no diff do slice com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
 
 ## Como usar
 

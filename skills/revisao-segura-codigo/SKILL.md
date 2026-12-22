@@ -1,6 +1,6 @@
 ---
 name: "revisao-segura-codigo"
-description: "Conduz revisão segura de código com checklist ancorado em OWASP ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25, e entrega laudo com achados, severidade, evidência e plano de remediação. Use para revisão de segurança, análise de vulnerabilidade ou antes de publicar sistema."
+description: "Conduz revisão segura de código com checklist ancorado em OWASP ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25, e entrega laudo com achados, severidade, evidência e plano de remediação. Use para revisão de segurança, análise de vulnerabilidade ou antes de publicar sistema. Use o modo focado ao pedir revisão de segurança do diff de um PR ou de um slice."
 ---
 
 # Revisão segura de código
@@ -29,6 +29,47 @@ corrigidos.
 
 A lista da seção "Itens" abaixo é um retrato da versão **1.0.0** do checklist,
 para quando o repositório não estiver acessível. Se o CSV divergir, o CSV vence.
+
+## Modo focado por slice
+
+Na função de revisora, apenas comente. Não faça commit nem push no PR revisado.
+O controle de segurança usa Conforme, Não conforme e Não verificável.
+Na validação funcional, os equivalentes são Passou, Falhou e Não verificado.
+Mantenha os pareceres separados.
+
+Para revisão de PR ou slice, siga este roteiro no lugar do fluxo completo.
+Para release ou revisão do sistema inteiro, mantenha o fluxo completo abaixo.
+
+1. Leia as regras do repositório, o requisito e o diff entre a base e a cabeça
+   do PR. Registre os dois SHAs e o executor. Confira a lista de arquivos.
+   Sem o diff completo, registre a lacuna e suspenda o parecer.
+2. Mapeie o que mudou em entradas, permissões, dados, saídas e dependências.
+   Consulte apenas o contexto necessário para entender os contratos tocados.
+   Selecione os IDs aplicáveis do checklist até L2 e justifique a seleção.
+   Se nenhum se aplicar, explique por quê. Não declare cobertura global.
+3. Para cada ID, cite arquivo e linha ou símbolo, controle observado, teste e
+   resultado (Conforme, Não conforme ou Não verificável). Separe inspeção de
+   execução. Para falha, registre severidade, impacto, correção e reteste.
+   Remova segredos e dados pessoais da evidência.
+4. Registre no PR e vincule no card, com autorização de escrita. Sem acesso,
+   entregue o texto pendente. Use o formato abaixo. Solicite ajustes para
+   bloqueadores e deixe o parecer pendente se faltar evidência essencial ou
+   independência. Novo SHA exige conferir o delta e renovar o parecer.
+
+```markdown
+[<ia> · revisão] <card> · <PR> · <base> → <cabeça>
+Executor: <ia>
+Revisor: <ia>
+Escopo e limites: <diff e lacunas>
+
+| ID e motivo | Local | Evidência | Resultado | Severidade e impacto | Correção e reteste |
+|---|---|---|---|---|---|
+| <controle> | <arquivo e linha> | <prova> | <veredito> | <risco> | <ação> |
+
+Bloqueadores: <lista>
+Recomendações: <lista>
+Parecer: <decisão e motivo>
+```
 
 ## Fluxo
 
