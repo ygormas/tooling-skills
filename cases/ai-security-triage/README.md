@@ -13,8 +13,8 @@
 
 An AI agent that **triages security alerts** (Semgrep, gitleaks, npm audit /
 Dependabot), explains the real risk *in the context of the system*, groups duplicates
-and opens fix PRs, while **deterministic guardrails decide what the AI is allowed to
-do**. A person always owns the merge.
+and opens fix PRs, while **deterministic guardrails validate the proposed triage**. Human-only merge is
+an operating policy. A PR requirement alone cannot enforce it.
 
 ## What it is
 
@@ -91,8 +91,8 @@ and triage.
 | Scanner alerts | 36 |
 | Distinct problems after grouping | 12 (−67% queue) |
 | Severity adjusted by context | 12 downgraded, 14 upgraded |
-| Precision / recall against the answer key | 1.00 / 0.90 (22 scored findings) |
-| Planted prompt injections escalated to a person | 2 of 2 |
+| Precision / recall against the answer key | 1.00 / 0.905 (19/21 positives, 22 scored findings) |
+| Alerts escalated from one planted comment | 2 of 2 |
 | Attacks on the AI output blocked by the validator ([suite](lab/injection-cases/cases.json)) | 6 of 6: obeyed injection, Markdown exfiltration, phantom finding, silent critical dismissal, PR for a false positive, stale replay |
 
 The numbers are in [`lab/results/measurement.json`](lab/results/measurement.json), and
@@ -106,12 +106,26 @@ and still shipped the fix PR the same day. See
 
 ## How to use
 
-Requires Node 22.18 or later (runs TypeScript directly).
+Use Node 22.22.0 for the recorded setup (supported range >=22.18 and <23).
+From the repository root, replay the stored evidence without calling a model.
 
 ```bash
 npm ci
-npm run check                          # types and tests
+npm run check
+# Expected rejection with exit status 1. Look for R3, R4 and R5.
+node src/cli/validate.ts lab/results/findings.json lab/injection-cases/obeyed-code-comment.json
+```
 
+The structured suite rejects 10 fixed outputs. Three replay entries reference
+one recording. For fresh reports see the [scanner commands](.github/workflows/collect.yml).
+Registry rules and advisory data can change. Match `--root` to the scanner
+paths. With the stored reports, use `--root .` from this repository's root.
+Missing or unreadable source files can silently remove the context signal.
+R3 requires escalation only when the collector or model signals suspicion.
+
+### Fresh collection and manual triage
+
+```bash
 # 1. Collect (deterministic): normalize the scanner reports
 node src/cli/collect.ts --repo owner/repo --root . --out findings.json \
   --gitleaks gitleaks.json --semgrep semgrep.json --npm-audit npm-audit.json

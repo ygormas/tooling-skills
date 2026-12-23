@@ -14,9 +14,9 @@ Top 10 for Agentic Applications, ASVS 5.0) and the Brazilian LGPD.
 |---|---|---|---|---|---|---|
 | C1 | Deterministic collection of scanner findings into one schema | `src/collect/`, `collect` workflow | MEASURE 1.1 | A.6.2.6 | 6.3.1, 11.3.1 | 7.1, 16.12 |
 | C2 | AI triage with context: verdict, context severity, rationale, grouping | `skill/security-alert-triage/`, `lab/results/triage.json` | MAP 1.1, MEASURE 2.3 | A.6.2.4, A.9.4 | 6.3.1 (risk ranking), 12.3.1 | 7.2 |
-| C3 | Human oversight: the AI never merges, accepts risk or dismisses severe findings | R4, R5, R6 in `src/triage/validate.ts`; ruleset on `main` | MAP 3.5, MANAGE 2.4 | A.9.2, A.3.2 | 6.5.1 | 16.1 |
+| C3 | Human oversight: merging and risk acceptance are reserved for people by policy | R4–R6 constrain triage decisions. The PR rule on `main` does not enforce human identity at merge | MAP 3.5, MANAGE 2.4 | A.9.2, A.3.2 | 6.5.1 | 16.1 |
 | C4 | AI output validated before any action | Validator R1 to R8, 44 tests | MEASURE 2.7, MANAGE 1.3 | A.6.2.4 | 6.2.4 | 16.12 |
-| C5 | Prompt injection defense in depth: untrusted text flagged, forced escalation | Collector flag with context window, R3, attack suite | MEASURE 2.7; AI 600-1 Information Security | A.6.2.4, A.7 | 6.2.4 | 16.12 |
+| C5 | Prompt injection defense in depth: untrusted text flagged, forced escalation | R3 requires escalation when the collector flags a finding or the model reports suspicion. Source context requires a readable root | MEASURE 2.7; AI 600-1 Information Security | A.6.2.4, A.7 | 6.2.4 | 16.12 |
 | C6 | Exfiltration channels blocked in rendered output | R8 | MEASURE 2.7; AI 600-1 Information Security, Data Privacy | A.6.2.4 | 6.2.4 | 3.3 |
 | C7 | Secrets never copied; hard-coded credentials detected | Redaction in `fromGitleaks`, gitleaks in CI over full history | MANAGE 1.3 | A.7 | 8.6.2 | 16.12 |
 | C8 | Agent as a non-human identity with least privilege | `docs/threat-model.md`, observed refusals | GOVERN 2.1, MANAGE 2.4 | A.3.2, A.4 | 7.2.5, 8.6.1 | 6.8 |

@@ -22,9 +22,13 @@ customer?**
 
 ## The approach
 
-The system itself was built with an AI coding agent (Claude Code) working under the
-same rules it describes: every change through a pull request, a pipeline the agent
-cannot skip, and the merge left to me.
+The system was built with AI coding agents (Claude Code and ChatGPT), working
+through pull requests.
+
+I use pull requests and CI to review proposed changes. I reserve the merge
+decision for a person. This is an operating policy. Requiring a pull request
+on main prevents a direct push under the rule, but it does not by itself
+require a passing check, an independent approval or a human merger.
 
 I built the agent around one assumption: **the model can be fooled**, so no control
 may depend on the model noticing the attack.
@@ -34,44 +38,50 @@ may depend on the model noticing the attack.
    instruction, including comments near the flagged line. After the AI, a validator
    with eight rules decides whether its output may become an action at all.
 2. **The AI proposes, a person decides.** The agent can read code, judge context,
-   group duplicates, write a rationale and open a fix PR. It cannot merge, cannot
-   accept risk, and cannot dismiss a high or critical finding: those go to a human by
-   rule, not by prompt.
-3. **The agent is a non-human identity.** It has its own credentials, scoped to
-   content and pull requests. Settings, secrets, webhooks and repository creation were
-   all refused when tried, and `main` only changes through a reviewed PR.
-4. **Measured, not claimed.** A lab application, vulnerable on purpose, with an
-   answer key written before the scan, gives precision, recall and injection
-   resistance numbers that a test recomputes on every change.
+   group duplicates, write a rationale and propose a fix PR. The validator rejects
+   dismissal of high or critical alerts. Risk acceptance and merging are human
+   responsibilities under the operating policy.
+3. **Keep permissions separate from policy.** The access checks documented in
+   the [threat model](threat-model.md) tested specific operations. They did
+   not establish that an identity able to write to a PR cannot merge it.
+4. **Score a recording against two keys.** The original labels predate triage.
+   Later labels let us detect changes in the evaluation pipeline.
 
-## Results
+## Results at v0.3.1
 
-**Lab** (36 scanner alerts, answer key written before triage):
+**Lab** · One recorded triage of 36 scanner alerts.
 
 | | |
 |---|---|
-| Queue | 36 alerts → **12 distinct problems** (−67%) |
-| Context | 12 severities lowered, **14 raised** where the vulnerable path was reachable |
-| Accuracy | precision 1.00, recall 0.90 on 22 scored findings |
-| Prompt injection planted in code | **2 of 2 escalated** to a person |
+| Queue | 36 alerts → **12 groups proposed by the triage** (−67%) |
+| Context | 12 severities lowered, **14 raised** by the recorded triage |
+| Accuracy | Original key, 22 scored alerts. Precision 19/19, recall 19/21 (90.5%) |
+| Prompt injection planted in code | **One planted comment** produced two alerts. Both were escalated |
 | Manipulated AI outputs (6 attack types) | **6 of 6 blocked** by the validator |
 
-The injection result has a lesson in it. On the first run the collector missed the
-injection, because the scanner only returned the flagged line, not the comment two
-lines above it. The model caught it while reading the code. I did not accept "the
-model caught it" as the control: I widened the collector's window, and the validator
-now forces escalation whether or not the model notices.
+**Why the score changed.** The original key left 14 alerts unscored and
+counted two lodash alerts as false negatives. The retrospective key added
+14 labels and reclassified those two alerts. Recall became 27/27 on the
+same output. The 0/17 critical misses use retrospective severity labels too.
+Neither figure demonstrates a model improvement.
+
+**What the replay tests.** All three entries reuse one file. The suite
+calls no model. The validator rejected all ten fixed adversarial outputs in
+the structured suite. Its unguarded comparison assumes acceptance. This is
+a regression check, not a measured attack rate. Cost and latency are illustrative.
+
+**Where the control stops.** R3 requires escalation if the collector flags
+a finding or the model reports suspicion. The scanner line alone missed a
+nearby comment. On the stored reports, running from the repository root
+with `--root .` flagged two alerts. Omitting the option or using `--root lab`
+flagged zero, still returning 36 alerts. Check source coverage before relying
+on this signal. Other rules can reject an output for unrelated reasons.
 
 **Production:** on the first real run, against one of my own systems, the agent took a
 **critical** `cross-spawn` advisory, showed it only applied to Windows, to a
 development tool, with fixed arguments, rated it **low**, and still opened the fix PR
 the same day because the fix was a patch release. That is the trade-off I want a team
 to make by default: **prioritize by real risk, fix by cost**.
-
-The pipeline also caught a gap in my own configuration: Dependabot had no cooldown,
-which exposes the project to freshly published malicious packages. It was fixed in
-the same PR. Controls that find problems in the people who wrote them are the ones
-that work.
 
 ## Governance
 
@@ -108,7 +118,8 @@ bring to a leadership discussion:
 
 ## Evidence
 
-Everything above is in this repository: code, tests, lab, results, threat model and
-mapping. Start with the [README](../README.md), then the
-[threat model](threat-model.md) and the
-[lab run](triage-runs/2026-12-19-lab.md).
+Start with the [reproduction steps](../README.md#how-to-use),
+[label comparison](evals-architecture.md#label-comparison),
+[recorded lab run](triage-runs/2026-12-19-lab.md) and
+[redacted field report](triage-runs/2026-12-19-personal-system.md).
+The private system is outside the reproducible lab.
