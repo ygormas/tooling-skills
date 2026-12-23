@@ -5,10 +5,14 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [2.8.0] - 2026-12-22
+
 ### Adicionado
 
 - Modo focado da revisão segura para o diff de um slice (PRO-68).
 - Skill `validacao-funcional` para registrar evidências por critério antes do merge (PRO-69).
+  Dois revisores independentes avaliam a aderência ao card e a conformidade com os
+  padrões do projeto, um por eixo. O aceite requer aprovação nos dois eixos.
 
 ## [2.7.0] - 2026-12-18
 
