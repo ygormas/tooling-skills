@@ -1,7 +1,7 @@
 # Drive: estrutura, portfólio e IDs
 
 Regra do `STANDARDS.md` §17: o que é do negócio e do cliente mora no Drive pessoal
-(`[e-mail removido]`), na pasta raiz `Projetos`. Antes de criar ou alterar arquivo
+do dono (a conta Google conectada à sessão), na pasta raiz `Projetos`. Antes de criar ou alterar arquivo
 Google, leia a skill de Google Workspace da sua plataforma, se houver (no Claude,
 `google-workspace`), e as referências de Sheets e Docs dele.
 

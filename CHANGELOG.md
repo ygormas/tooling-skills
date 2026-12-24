@@ -5,6 +5,11 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Segurança
+
+- Tira o e-mail pessoal da referência de Drive da `concepcao-ideia`, antes de o
+  repositório ficar público. A skill passa a usar a conta Google conectada à sessão.
+
 ## [2.8.0] - 2026-12-22
 
 ### Adicionado
