@@ -11,7 +11,7 @@ O valor desta skill não está em transcrever o que o usuário pediu. Está em *
 
 ## Lugar no processo de projetos
 
-Esta skill cobre as **etapas 3 (visão do produto) e 5 (backlog)** do processo de projetos do usuário, e o corte dos slices no **portão G2**. O padrão que ela segue é o `STANDARDS.md` 3.1 do repositório `ygormas/index` (§13 requisitos e Linear, §17 Drive, §18 processo, §19 construção).
+Esta skill cobre as **etapas 3 (visão do produto) e 5 (backlog)** do processo de projetos do usuário, e o corte dos slices no **portão G2**. O padrão que ela segue é o `STANDARDS.md` 3.1 do repositório privado `ygormas/index` (§13 requisitos e Linear, §17 Drive, §18 processo, §19 construção), com resumo público em `docs/processo.md` do `ygormas/tooling-skills`, com a mesma numeração.
 
 | Entra | Sai |
 |---|---|

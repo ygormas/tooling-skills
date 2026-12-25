@@ -24,8 +24,9 @@ O valor desta skill está em três coisas:
 ## Lugar no processo de projetos
 
 Etapa **6 (arquitetura)** da Fase 2, que termina no **G2 — Pode construir?**. O padrão
-é o `STANDARDS.md` 3.0 do repositório `ygormas/index` (§13 arquitetura e ADR, §18.2
-trilhas, §19.1 stack e perfil por trilha). A etapa anterior é a `levantamento-requisitos`; a seguinte, a fundação
+é o `STANDARDS.md` 3.0 do repositório privado `ygormas/index` (§13 arquitetura e ADR,
+§18.2 trilhas, §19.1 stack e perfil por trilha), com resumo público em
+`docs/processo.md` do `ygormas/tooling-skills`, com a mesma numeração. A etapa anterior é a `levantamento-requisitos`; a seguinte, a fundação
 técnica com o repositório-modelo.
 
 O que se entrega depende da trilha do projeto:
