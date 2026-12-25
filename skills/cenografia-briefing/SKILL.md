@@ -1,6 +1,6 @@
 ---
 name: cenografia-briefing
-description: Conduz o briefing de abertura de um projeto cenográfico e define exatamente quais documentos aquele projeto precisa. Entrevista o usuário sobre cliente, evento, venue, prazo, verba e papel dele no trabalho, classifica o porte, identifica gatilhos de risco estrutural e entrega uma Ficha de Projeto mais um Plano de Documentação que as demais skills de cenografia consomem. Use sempre que o usuário mencionar um projeto cenográfico, cenário, palco, estande, ativação, camarote, painel, praça de alimentação, festival, show, convenção ou feira, ou quando ele trouxer um briefing de cliente, uma planta de venue, uma ideia de cenário ou perguntar "o que eu preciso para esse projeto", "por onde começo", "que documentação esse projeto pede". Vale mesmo que ele não use a palavra cenografia — descrever uma estrutura a ser construída para um evento já é o gatilho. Use também antes de acionar qualquer outra skill de cenografia, porque é esta que gera a ficha que as outras leem.
+description: Conduz o briefing de abertura de um projeto cenográfico e define os documentos que ele precisa. Entrevista sobre cliente, evento, venue, prazo, verba e papel do usuário, classifica o porte, identifica gatilhos de risco estrutural e entrega a Ficha de Projeto e o Plano de Documentação que as demais skills de cenografia leem. Use sempre que o usuário mencionar projeto cenográfico, cenário, palco, estande, ativação, camarote, painel, praça de alimentação, festival, show, convenção ou feira, trouxer briefing de cliente, planta de venue ou ideia de cenário, ou perguntar "o que eu preciso para esse projeto", "por onde começo" ou "que documentação esse projeto pede". Descrever uma estrutura a ser construída para um evento já é o gatilho, mesmo sem a palavra cenografia. Use antes de qualquer outra skill de cenografia.
 ---
 
 # Roteador de briefing cenográfico
@@ -144,3 +144,15 @@ Se o projeto tiver gatilho de verificação estrutural, deixe explícito que a r
 ## 7. Encaminhamento
 
 Ao final, indique qual skill de cenografia deve ser acionada em seguida e o que ela vai precisar da ficha. Se o pacote incluir conceito, comece por ele; se o cliente já aprovou o conceito e o que falta é técnico, vá direto ao executivo.
+
+## Plataforma e origem do registro
+
+Esta skill roda em qualquer IA que leia o formato Agent Skills. Ela só precisa ler os
+anexos e gravar arquivos em Markdown.
+
+- **Ferramentas:** sem ferramenta para gravar arquivo, entregue a ficha e o plano como
+  texto na conversa, completos, e diga que não foram gravados. Sem conseguir abrir uma
+  planta ou um PDF, peça os dados em texto; não deduza o conteúdo.
+- **Origem:** identifique-se como `claude`, `chatgpt` ou `gemini` e escreva
+  `Origem: <ia> · <data> · cenografia-briefing <versão>` logo abaixo do título da ficha
+  e do plano.
