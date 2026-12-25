@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- Moved to `cases/ai-security-triage` in `tooling-skills`, with its history. The skill is
+  now in `skills/security-alert-triage`, and the workflows run from the repository root.
+  Code, lab and recorded results are unchanged. The recorded JSON keeps the original
+  repository name, because it is evidence of those runs.
+
 ## [0.3.1] - 2026-12-20
 
 ### Fixed

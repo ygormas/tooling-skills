@@ -5,7 +5,17 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+Vira a **3.0.0** na próxima tag: o repositório muda de natureza e passa a ter, além das
+skills, um case com código, testes e laboratório.
+
 ### Adicionado
+
+- `cases/ai-security-triage`: case de triagem de alertas com IA, vindo do repositório
+  `tooling-ai-security-triage` (commit `e2f8beb`), com o histórico (PRO-234).
+- Skill `security-alert-triage`, em inglês. Instalação nova.
+- `ci`: testes, avaliação e Semgrep do case, só quando ele ou o `.github` muda. Workflow
+  `collect`, semanal, que coleta os alertas do laboratório sem chamar IA.
+- `AGENTS.md`: regras de repositório público.
 
 - Pipeline `ci` em todo PR: título em Conventional Commits, `gitleaks` no histórico e
   verificador de skills (`tools/verificar_skills.py`), com testes. Dependabot nas

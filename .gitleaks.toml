@@ -1,0 +1,15 @@
+# Regras padrão do gitleaks, mais uma exceção.
+# O config.js do laboratório tem uma chave INVENTADA, plantada de propósito para medir a
+# triagem. app-exemplo é o mesmo arquivo com o primeiro nome, que segue no histórico. Os
+# caminhos sem prefixo valem para o histórico original da vitrine. Nada mais é isento.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chave inventada do laboratório"
+paths = [
+  '''^cases/ai-security-triage/lab/sample-app/src/config\.js$''',
+  '''^cases/ai-security-triage/lab/app-exemplo/src/config\.js$''',
+  '''^lab/sample-app/src/config\.js$''',
+  '''^lab/app-exemplo/src/config\.js$''',
+]

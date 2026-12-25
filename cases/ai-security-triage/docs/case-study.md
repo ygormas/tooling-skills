@@ -72,7 +72,7 @@ a regression check, not a measured attack rate. Cost and latency are illustrativ
 
 **Where the control stops.** R3 requires escalation if the collector flags
 a finding or the model reports suspicion. The scanner line alone missed a
-nearby comment. On the stored reports, running from the repository root
+nearby comment. On the stored reports, running from the case folder
 with `--root .` flagged two alerts. Omitting the option or using `--root lab`
 flagged zero, still returning 36 alerts. Check source coverage before relying
 on this signal. Other rules can reject an output for unrelated reasons.

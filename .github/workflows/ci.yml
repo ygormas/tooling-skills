@@ -54,7 +54,7 @@ jobs:
           echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
           tar -xzf gitleaks.tar.gz gitleaks
       - name: Varrer o histórico
-        run: ./gitleaks git . --no-banner --redact --exit-code 1 --log-opts="HEAD"
+        run: ./gitleaks git . --no-banner --redact --config .gitleaks.toml --exit-code 1 --log-opts="HEAD"
 
   skills:
     name: Formato das skills e links
@@ -68,10 +68,90 @@ jobs:
       - name: Verificar as skills e os links
         run: python3 tools/verificar_skills.py
 
+  mudancas:
+    name: O case mudou?
+    runs-on: ubuntu-latest
+    outputs:
+      case: ${{ steps.filtro.outputs.case }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # Um filtro `paths` no workflow deixaria a `ci` obrigatória pendente para sempre
+      # nos PRs que não tocam o case. Por isso o filtro é por job.
+      - name: Conferir os caminhos alterados
+        id: filtro
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          case=true
+          # No PR, o checkout é o commit de merge: HEAD^1 é a ponta do main.
+          if [ "$EVENTO" = pull_request ]; then
+            arquivos="$(git diff --name-only HEAD^1 HEAD -- cases/ai-security-triage .github)"
+            [ -n "$arquivos" ] || case=false
+          fi
+          echo "case=$case" | tee -a "$GITHUB_OUTPUT"
+
+  case_testes:
+    name: "Case: types, tests and AI eval gate"
+    needs: mudancas
+    if: needs.mudancas.outputs.case == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cases/ai-security-triage
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: cases/ai-security-triage/.nvmrc
+          cache: npm
+          cache-dependency-path: cases/ai-security-triage/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run types
+      - run: npm test
+      - name: Run structured AI security evaluation gate
+        run: |
+          node src/cli/eval-suite.ts --suite evals \
+            --markdown reports/eval-report.md \
+            --json reports/eval-report.json \
+            --latex reports/eval-table.tex
+          cat reports/eval-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: No vulnerable dependencies in the agent itself
+        run: npm audit --audit-level=low
+
+  case_semgrep:
+    name: "Case: Semgrep CE"
+    needs: mudancas
+    if: needs.mudancas.outputs.case == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check semgrep==1.183.0
+      # O lab é vulnerável de propósito e fica fora deste portão.
+      - name: Scan the agent code and the workflows
+        run: >
+          semgrep scan --metrics=off --json --output semgrep.json
+          --config p/default --config p/typescript --config p/github-actions
+          --exclude node_modules --exclude lab
+          cases/ai-security-triage .github || true
+      - name: Publish findings as annotations and fail on any
+        run: |
+          jq -r '.results[] | "::error file=\(.path),line=\(.start.line)::[\(.check_id)] \(.extra.message | gsub("\n"; " "))"' semgrep.json
+          test "$(jq '.results | length' semgrep.json)" -eq 0
+
   ci:
     name: ci
     if: always()
-    needs: [titulo, segredos, skills]
+    needs: [titulo, segredos, skills, mudancas, case_testes, case_semgrep]
     runs-on: ubuntu-latest
     steps:
       - name: Exigir sucesso de todas as verificações
@@ -80,9 +160,19 @@ jobs:
           TITULO: ${{ needs.titulo.result }}
           SEGREDOS: ${{ needs.segredos.result }}
           SKILLS: ${{ needs.skills.result }}
+          MUDANCAS: ${{ needs.mudancas.result }}
+          CASE: ${{ needs.mudancas.outputs.case }}
+          CASE_TESTES: ${{ needs.case_testes.result }}
+          CASE_SEMGREP: ${{ needs.case_semgrep.result }}
         run: |
           echo "título: $TITULO · segredos: $SEGREDOS · skills: $SKILLS"
+          echo "case mudou: $CASE · testes: $CASE_TESTES · semgrep: $CASE_SEMGREP"
           test "$SEGREDOS" = success
           test "$SKILLS" = success
+          test "$MUDANCAS" = success
+          # Os jobs do case só podem ser pulados quando nada dele mudou.
+          if [ "$CASE" = false ]; then esperado=skipped; else esperado=success; fi
+          test "$CASE_TESTES" = "$esperado"
+          test "$CASE_SEMGREP" = "$esperado"
           # No push para o main não há título de PR a conferir.
           if [ "$EVENTO" = pull_request ]; then test "$TITULO" = success; fi

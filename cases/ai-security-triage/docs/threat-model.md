@@ -102,7 +102,8 @@ validator.
 ## Agent as a non-human identity
 
 The agent is treated as an identity with its own credentials, not as the owner.
-Observed on 2026-12-19, from the agent's own session, against this repository:
+Observed on 2026-12-19, from the agent's own session, against the original
+`tooling-ai-security-triage` repository:
 
 | Attempt | Result |
 |---|---|
@@ -114,7 +115,7 @@ Observed on 2026-12-19, from the agent's own session, against this repository:
 | Direct push to `main` | restricted by the PR rule for covered identities |
 
 A PR requirement alone does not prevent an authorized writer from merging a PR.
-As of 2026-12-23, `main` requires the `ci` status check on an up-to-date
+As of 2026-12-23, `main` in that repository requires the `ci` status check on an up-to-date
 branch and no approvals. Verify the live rules separately. The team reserves merges for a person.
 
 **Gaps, and the roadmap to close them:**

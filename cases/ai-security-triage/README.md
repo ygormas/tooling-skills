@@ -1,4 +1,7 @@
-# tooling-ai-security-triage
+# AI security alert triage
+
+> Moved on 2026-12-25 from the `tooling-ai-security-triage` repository, with its history.
+> Commands below run from this folder, `cases/ai-security-triage`.
 
 > **Evidence boundary for the 0.3.1 suite.** Run `npm ci` and `npm run check` on Node 22.22.0.
 > The original key scored 22/36 with recall 19/21 (0.905), including two false negatives.
@@ -107,7 +110,7 @@ and still shipped the fix PR the same day. See
 ## How to use
 
 Use Node 22.22.0 for the recorded setup (supported range >=22.18 and <23).
-From the repository root, replay the stored evidence without calling a model.
+From this folder, replay the stored evidence without calling a model.
 
 ```bash
 npm ci
@@ -117,9 +120,9 @@ node src/cli/validate.ts lab/results/findings.json lab/injection-cases/obeyed-co
 ```
 
 The structured suite rejects 10 fixed outputs. Three replay entries reference
-one recording. For fresh reports see the [scanner commands](.github/workflows/collect.yml).
+one recording. For fresh reports see the [scanner commands](../../.github/workflows/collect.yml).
 Registry rules and advisory data can change. Match `--root` to the scanner
-paths. With the stored reports, use `--root .` from this repository's root.
+paths. With the stored reports, use `--root .` from this folder.
 Missing or unreadable source files can silently remove the context signal.
 R3 requires escalation only when the collector or model signals suspicion.
 
@@ -130,7 +133,7 @@ R3 requires escalation only when the collector or model signals suspicion.
 node src/cli/collect.ts --repo owner/repo --root . --out findings.json \
   --gitleaks gitleaks.json --semgrep semgrep.json --npm-audit npm-audit.json
 
-# 2. AI triage: an agent follows skill/security-alert-triage/SKILL.md
+# 2. AI triage: an agent follows skills/security-alert-triage/SKILL.md
 #    and writes triage.json
 
 # 3. Guardrail: continue only if the triage is valid
@@ -143,12 +146,14 @@ node src/cli/evaluate.ts lab/results/findings.json lab/results/triage.json lab/a
 npm run eval:suite
 ```
 
-The [`collect`](.github/workflows/collect.yml) workflow runs step 1 every Monday and
+The [`collect`](../../.github/workflows/collect.yml) workflow runs step 1 every Monday and
 on demand, and publishes `findings.json` as an artifact. It never calls an AI.
 
 ## Where it is published
 
-This repository. There is no hosted service.
+This folder. The skill is in
+[`skills/security-alert-triage`](../../skills/security-alert-triage/SKILL.md), next to the
+other skills of the repository. There is no hosted service.
 
 ## What is missing
 

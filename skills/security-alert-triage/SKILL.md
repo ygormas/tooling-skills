@@ -27,6 +27,13 @@ any risk acceptance.
 5. **A triage only counts if it passes the validator** (`src/triage/validate.ts`). If
    it rejects your triage, fix the triage; never work around the rule.
 
+## Toolkit
+
+The collector, validator, schemas and lab live in the `tooling-skills` repository, under
+`cases/ai-security-triage`. Every `src/`, `lab/` and `docs/` path below is relative to
+that folder, and the commands need Node 22 and run from it. If the toolkit is not
+available, say so and stop: without the validator, no triage counts (rule 5).
+
 ## Input
 
 - `findings.json`, in the schema of `src/collect/schema.ts`, produced by the collector

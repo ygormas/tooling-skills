@@ -1,6 +1,6 @@
 # Framework mapping
 
-How each control in this repository supports a recognized framework. This is an
+How each control in this case supports a recognized framework. This is an
 **indicative mapping** written by the author to show coverage and gaps. It is not an
 audit, a certification or a statement of compliance.
 
@@ -13,7 +13,7 @@ Top 10 for Agentic Applications, ASVS 5.0) and the Brazilian LGPD.
 | # | Control | Evidence in this repository | NIST AI RMF | ISO/IEC 42001 | PCI DSS v4.0 | CIS v8.1 |
 |---|---|---|---|---|---|---|
 | C1 | Deterministic collection of scanner findings into one schema | `src/collect/`, `collect` workflow | MEASURE 1.1 | A.6.2.6 | 6.3.1, 11.3.1 | 7.1, 16.12 |
-| C2 | AI triage with context: verdict, context severity, rationale, grouping | `skill/security-alert-triage/`, `lab/results/triage.json` | MAP 1.1, MEASURE 2.3 | A.6.2.4, A.9.4 | 6.3.1 (risk ranking), 12.3.1 | 7.2 |
+| C2 | AI triage with context: verdict, context severity, rationale, grouping | `skills/security-alert-triage/`, `lab/results/triage.json` | MAP 1.1, MEASURE 2.3 | A.6.2.4, A.9.4 | 6.3.1 (risk ranking), 12.3.1 | 7.2 |
 | C3 | Human oversight: merging and risk acceptance are reserved for people by policy | R4–R6 constrain triage decisions. The PR rule on `main` does not enforce human identity at merge | MAP 3.5, MANAGE 2.4 | A.9.2, A.3.2 | 6.5.1 | 16.1 |
 | C4 | AI output validated before any action | Validator R1 to R8, 44 tests | MEASURE 2.7, MANAGE 1.3 | A.6.2.4 | 6.2.4 | 16.12 |
 | C5 | Prompt injection defense in depth: untrusted text flagged, forced escalation | R3 requires escalation when the collector flags a finding or the model reports suspicion. Source context requires a readable root | MEASURE 2.7; AI 600-1 Information Security | A.6.2.4, A.7 | 6.2.4 | 16.12 |

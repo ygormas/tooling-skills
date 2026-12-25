@@ -34,7 +34,7 @@ it("M2 JSON carries evidence and the comparison", () => {
 it("M2 Markdown stands alone", () => checkEvidence(read("report.md")));
 it("M2 LaTeX stands alone", () => checkEvidence(read("table.tex").replaceAll("\\textasciicircum{}", "^")));
 it("M2 CI appends the standalone Markdown to the summary", () => {
-  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const workflow = readFileSync("../../.github/workflows/ci.yml", "utf8");
   expect(workflow).toContain("--markdown reports/eval-report.md");
   expect(workflow).toContain('cat reports/eval-report.md >> "$GITHUB_STEP_SUMMARY"');
   checkEvidence(read("report.md").split("Original key")[0]!);
