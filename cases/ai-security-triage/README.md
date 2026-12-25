@@ -1,6 +1,6 @@
 # AI security alert triage
 
-> Moved on 2026-12-25 from the `tooling-ai-security-triage` repository, with its history.
+> Moved here on 2026-12-25 from its own repository, now archived and private. The data did not change.
 > Commands below run from this folder, `cases/ai-security-triage`.
 
 > **Evidence boundary for the 0.3.1 suite.** Run `npm ci` and `npm run check` on Node 22.22.0.
