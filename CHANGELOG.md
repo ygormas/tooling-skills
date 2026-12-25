@@ -5,6 +5,23 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- Pipeline `ci` em todo PR: título em Conventional Commits, `gitleaks` no histórico e
+  verificador de skills (`tools/verificar_skills.py`), com testes. Dependabot nas
+  actions (PRO-235).
+- `cenografia-briefing`: seção "Plataforma e origem do registro".
+
+### Corrigido
+
+- `description` abaixo de 900 bytes em `cenografia-briefing` (tinha 1.001) e
+  `levantamento-requisitos` (tinha 994), com os mesmos gatilhos.
+- `PLATAFORMAS.md`: retira os links para PRs que ficaram no repositório antigo.
+
+### Reinstalar
+
+- `cenografia-briefing` e `levantamento-requisitos`, só o `SKILL.md`.
+
 ### Segurança
 
 - Tira o e-mail pessoal da referência de Drive da `concepcao-ideia`, antes de o
