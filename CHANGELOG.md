@@ -27,6 +27,15 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 - Tira o e-mail pessoal da referência de Drive da `concepcao-ideia`, antes de o
   repositório ficar público. A skill passa a usar a conta Google conectada à sessão.
 
+### Documentação
+
+- README com abertura em inglês e texto para quem chega de fora. Saem "uso próprio" e a
+  lista do que falta, que vive no Linear (PRO-236).
+- `docs/processo.md`: resumo público das seções do `STANDARDS.md` que as skills citam,
+  com a mesma numeração. As skills de software apontam para ele; reinstalar
+  `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` e
+  `validacao-funcional`, só o `SKILL.md`.
+
 ## [2.8.0] - 2026-12-22
 
 ### Adicionado

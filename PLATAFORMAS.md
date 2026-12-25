@@ -1,7 +1,8 @@
 # Plataformas
 
 Como as skills deste repositório rodam em cada IA. As skills pedem **capacidades**;
-esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20.
+esta matriz diz que ferramenta entrega cada uma. Norma: `STANDARDS.md` §20,
+resumida em [`docs/processo.md`](docs/processo.md).
 
 - **Atualizado:** 2026-12-20
 - **Estado:** Claude e ChatGPT/Codex alternam execução e revisão por entrega.

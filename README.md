@@ -1,28 +1,37 @@
 # tooling-skills
 
-Fonte versionada das skills próprias de `ygormas`, no formato aberto Agent Skills,
-para instalar no Claude, no ChatGPT/Codex e no Gemini.
+**How I ship software with AI agents without handing them the decisions.**
+These are the agent skills I use to take an idea to reviewed, accepted code.
+Software projects pass through gates: G1 (worth doing?), G2 (ready to build?), G3 (is
+this slice done?) and G4 (safe to publish?). AI agents execute, a different agent or a person
+reviews, and a human decides on scope, merge and release.
+See it applied to security in the [AI alert triage case study](https://github.com/ygormas/tooling-ai-security-triage/blob/main/docs/case-study.md).
+
+The rest of this repository is in Portuguese. Start with the
+[process summary](docs/processo.md).
 
 ## O que é
 
-As skills que este repositório guarda **não existem em outro lugar**. Cada IA tem
-uma cópia instalada, e cópia instalada não tem histórico: se a skill for apagada ou
-sobrescrita, não há como voltar. Este repositório é a fonte e o histórico. Como cada
-plataforma instala e que ferramenta entrega cada capacidade está em
-[`PLATAFORMAS.md`](PLATAFORMAS.md).
+As skills que levam uma ideia até o código revisado e aceito, no formato aberto Agent
+Skills. A mesma pasta roda no Claude e no ChatGPT/Codex; como cada plataforma instala e
+que ferramenta entrega cada capacidade está em [`PLATAFORMAS.md`](PLATAFORMAS.md).
 
-Só entram skills **próprias**. As skills da Anthropic que aparecem na mesma pasta
-sincronizada (`docx`, `pdf`, `pptx`, `xlsx`, `skill-creator`, `deep-research`,
-`google-workspace` e outras) ficam de fora: não são do usuário e são
-redistribuídas pela plataforma.
+Este repositório é a fonte e o histórico. Cada IA tem só uma cópia instalada, e cópia
+instalada não guarda versão anterior.
 
-O critério objetivo está no `manifest.json` da pasta sincronizada: as próprias
-têm `"source": "plugin"`; as da Anthropic, `"source": "anthropic"` ou
-`"anthropic-example"`.
+Só entram skills **próprias**. As que a plataforma distribui, como `docx`, `pdf` e
+`xlsx`, ficam de fora.
 
 ## Para quem
 
-Uso próprio de Ygor Moretti. São instrumentos de trabalho, não produto — ainda.
+- **Para quem lidera segurança ou engenharia** e quer ver um processo de entrega com IA
+  que tem portões, evidência e revisão independente: comece pelo
+  [resumo do processo](docs/processo.md).
+- **Para quem escreve skills:** cada pasta em `skills/` é um exemplo completo, com
+  referências, modelos e scripts.
+
+São os instrumentos de trabalho de Ygor Moretti, publicados como referência. O
+repositório não tem licença de reuso: todos os direitos reservados.
 
 ## Estado atual
 
@@ -59,6 +68,7 @@ skills/<nome>/SKILL.md          o que define a skill
 skills/<nome>/references/       material que a skill lê durante a execução
 skills/<nome>/scripts/          o que a skill executa
 skills/<nome>/assets/           modelos que a skill entrega preenchidos
+docs/processo.md                resumo público do processo que as skills seguem
 ```
 
 ## Um caso especial: revisao-segura-codigo
@@ -67,16 +77,9 @@ Esta skill tem **duas versões vivas, de propósito**, e é importante não conf
 
 | Onde | Qual versão | Para que |
 |---|---|---|
-| [`tooling-security-checklist`](https://github.com/ygormas/tooling-security-checklist) | Lê os itens de `checklist/items.csv` | Fonte da verdade do checklist; é onde os itens evoluem |
+| `tooling-security-checklist` (repositório privado) | Lê os itens de `checklist/items.csv` | Fonte da verdade do checklist; é onde os itens evoluem |
 | Aqui, em `skills/revisao-segura-codigo/` | Itens embutidos no próprio `SKILL.md` | É a versão instalada na conta, que funciona quando o repositório do checklist não está disponível na sessão |
 
 A versão instalada carrega um retrato dos itens. Quando o checklist mudar, ela
 precisa ser reproposta — senão a cópia embutida envelhece em silêncio. Está
 registrado no `CLAUDE.md`.
-
-## O que falta
-
-- Rotina para comparar o que está instalado com o que está versionado, e avisar
-  quando divergirem
-- As demais skills de cenografia previstas — arquiteto, cenotécnico, designer e
-  venda — que o `cenografia-briefing` já pressupõe como existentes

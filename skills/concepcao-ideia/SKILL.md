@@ -17,9 +17,10 @@ alguém. Boa parte das ideias deveria parar aqui, e parar aqui é barato.
 ## Lugar no processo de projetos
 
 Etapas **1 (captura da ideia)** e **2 (avaliação)** do processo do usuário, que
-terminam no **G1**. O padrão é o `STANDARDS.md` 3.1 do repositório `ygormas/index`
-(§13 Linear, §17 Drive, §18 processo, §18.3 portão de entrada, §19.5 ferramental). A etapa seguinte é a skill `levantamento-requisitos`, que
-lê a Ficha da Ideia.
+terminam no **G1**. O padrão é o `STANDARDS.md` 3.1 do repositório privado
+`ygormas/index` (§13 Linear, §17 Drive, §18 processo, §18.3 portão de entrada, §19.5
+ferramental), com resumo público em `docs/processo.md` do `ygormas/tooling-skills`, com a mesma numeração. A etapa
+seguinte é a skill `levantamento-requisitos`, que lê a Ficha da Ideia.
 
 | Entra | Sai |
 |---|---|

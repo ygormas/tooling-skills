@@ -11,7 +11,7 @@ este arquivo e acrescenta só o que é específico do Claude.
 | Tipo | `type-skill` |
 | Dono | Ygor Moretti (`ygormas`) |
 | Licença | sem licença — todos os direitos reservados |
-| Padrão vigente | `STANDARDS.md` do repositório `index` |
+| Padrão vigente | `STANDARDS.md` do repositório `index` (privado); resumo público em `docs/processo.md` |
 
 ## Este repositório é a fonte das skills
 
