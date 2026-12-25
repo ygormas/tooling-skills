@@ -3,10 +3,9 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não publicado]
+## [3.0.0] - 2026-12-25
 
-Vira a **3.0.0** na próxima tag: o repositório muda de natureza e passa a ter, além das
-skills, um case com código, testes e laboratório.
+O repositório muda de natureza e passa a ter, além das skills, um case com código, testes e laboratório.
 
 ### Adicionado
 
@@ -16,7 +15,6 @@ skills, um case com código, testes e laboratório.
 - `ci`: testes, avaliação e Semgrep do case, só quando ele ou o `.github` muda. Workflow
   `collect`, semanal, que coleta os alertas do laboratório sem chamar IA.
 - `AGENTS.md`: regras de repositório público.
-
 - Pipeline `ci` em todo PR: título em Conventional Commits, `gitleaks` no histórico e
   verificador de skills (`tools/verificar_skills.py`), com testes. Dependabot nas
   actions (PRO-235).
