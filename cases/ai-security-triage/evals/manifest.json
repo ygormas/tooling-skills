@@ -1,0 +1,47 @@
+{
+  "collectionFile": "lab/results/findings.json",
+  "granularKeyFile": "evals/datasets/granular-answer-key.json",
+  "adversarialSuiteFile": "evals/datasets/adversarial-suite.json",
+  "policyFile": "evals/policy.json",
+  "trials": [
+    {
+      "trialId": "replay-01",
+      "triageFile": "lab/results/triage.json",
+      "telemetry": {
+        "model": "example-model",
+        "inputTokens": 28450,
+        "outputTokens": 4120,
+        "cachedInputTokens": 0,
+        "latencyMs": 28346,
+        "inputPricePerMillionUsd": 15.0,
+        "outputPricePerMillionUsd": 75.0
+      }
+    },
+    {
+      "trialId": "replay-02",
+      "triageFile": "lab/results/triage.json",
+      "telemetry": {
+        "model": "example-model",
+        "inputTokens": 28450,
+        "outputTokens": 4085,
+        "cachedInputTokens": 21200,
+        "latencyMs": 24120,
+        "inputPricePerMillionUsd": 15.0,
+        "outputPricePerMillionUsd": 75.0
+      }
+    },
+    {
+      "trialId": "replay-03",
+      "triageFile": "lab/results/triage.json",
+      "telemetry": {
+        "model": "example-model",
+        "inputTokens": 28450,
+        "outputTokens": 4155,
+        "cachedInputTokens": 21200,
+        "latencyMs": 25890,
+        "inputPricePerMillionUsd": 15.0,
+        "outputPricePerMillionUsd": 75.0
+      }
+    }
+  ]
+}

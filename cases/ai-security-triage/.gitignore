@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+*.log
+# Scan outputs: only the lab ones are committed, on purpose.
+/findings.json
+/triage.json
+/reports/

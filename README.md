@@ -5,9 +5,9 @@ These are the agent skills I use to take an idea to reviewed, accepted code.
 Software projects pass through gates: G1 (worth doing?), G2 (ready to build?), G3 (is
 this slice done?) and G4 (safe to publish?). AI agents execute, a different agent or a person
 reviews, and a human decides on scope, merge and release.
-See it applied to security in the [AI alert triage case study](https://github.com/ygormas/tooling-ai-security-triage/blob/main/docs/case-study.md).
+See it applied to security in the [AI alert triage case study](cases/ai-security-triage/docs/case-study.md).
 
-The rest of this repository is in Portuguese. Start with the
+The case study and its skill are in English; the rest of this repository is in Portuguese. Start with the
 [process summary](docs/processo.md).
 
 ## O que é
@@ -27,6 +27,9 @@ Só entram skills **próprias**. As que a plataforma distribui, como `docx`, `pd
 - **Para quem lidera segurança ou engenharia** e quer ver um processo de entrega com IA
   que tem portões, evidência e revisão independente: comece pelo
   [resumo do processo](docs/processo.md).
+- **Para quem quer ver IA aplicada à segurança:** o
+  [case de triagem de alertas](cases/ai-security-triage/README.md), com travas,
+  laboratório medido e modelo de ameaças.
 - **Para quem escreve skills:** cada pasta em `skills/` é um exemplo completo, com
   referências, modelos e scripts.
 
@@ -35,7 +38,7 @@ repositório não tem licença de reuso: todos os direitos reservados.
 
 ## Estado atual
 
-Seis skills versionadas.
+Sete skills versionadas e um case.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
@@ -45,6 +48,19 @@ Seis skills versionadas.
 | `cenografia-briefing` | Briefing de abertura de projeto cenográfico: classifica porte, identifica gatilho de risco estrutural e decide o pacote documental que o projeto exige | 5 |
 | `validacao-funcional` | Aceite por critério Dado/Quando/Então com dados fictícios e registro no Linear antes do merge | 1 |
 | `revisao-segura-codigo` | Revisão completa ou focada no diff do slice com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
+| `security-alert-triage` | Triagem de alertas de segurança (gitleaks, Semgrep, npm audit, Dependabot): decide o que é real, ajusta a severidade ao contexto e propõe a ação. Em inglês; usa o ferramental do case | 1 |
+
+## Case: triagem de alertas de segurança com IA
+
+[`cases/ai-security-triage`](cases/ai-security-triage/README.md) mostra a skill
+`security-alert-triage` funcionando com controles que dá para conferir: a IA é tratada
+como componente não confiável, um validador determinístico confere cada triagem (regras
+R1 a R8) e uma pessoa decide o merge. Traz o [estudo de caso](cases/ai-security-triage/docs/case-study.md),
+o [modelo de ameaças](cases/ai-security-triage/docs/threat-model.md) e os resultados
+medidos em laboratório, com os limites da medição.
+
+O case e a skill ficam **em inglês**, por decisão do dono de 19/12/2026: é a única
+exceção à regra de idioma do processo (`STANDARDS.md` §2).
 
 ## Como usar
 
@@ -68,6 +84,7 @@ skills/<nome>/SKILL.md          o que define a skill
 skills/<nome>/references/       material que a skill lê durante a execução
 skills/<nome>/scripts/          o que a skill executa
 skills/<nome>/assets/           modelos que a skill entrega preenchidos
+cases/<nome>/                   case completo: código, testes, laboratório e documentos
 docs/processo.md                resumo público do processo que as skills seguem
 ```
 

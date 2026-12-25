@@ -1,0 +1,23 @@
+{
+  "name": "tooling-ai-security-triage",
+  "private": true,
+  "version": "0.3.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18 <23"
+  },
+  "scripts": {
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "eval:suite": "node src/cli/eval-suite.ts",
+    "check": "npm run types && npm test && npm run eval:suite",
+    "collect": "node src/cli/collect.ts",
+    "validate": "node src/cli/validate.ts",
+    "evaluate": "node src/cli/evaluate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

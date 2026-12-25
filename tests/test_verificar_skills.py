@@ -52,6 +52,10 @@ class VerificarSkills(unittest.TestCase):
         self.skill(corpo="\n# Exemplo\n")
         self.assertUmErro("falta a seção")
 
+    def test_secao_de_plataforma_em_ingles(self):
+        self.skill(corpo="\n## Platform and provenance\n\nText.\n")
+        self.assertEqual(self.erros(), [])
+
     def test_secao_dentro_de_bloco_de_codigo_nao_conta(self):
         self.skill(corpo=f"\n```markdown{SECAO}```\n")
         self.assertUmErro("falta a seção")

@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Só as actions: o repositório não tem dependências de código.
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -9,3 +8,27 @@ updates:
       default-days: 7
     commit-message:
       prefix: chore(deps)
+  - package-ecosystem: npm
+    directory: /cases/ai-security-triage
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    ignore:
+      # O case roda em Node 22 (engines e .nvmrc): os tipos acompanham.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  # lab/sample-app é vulnerável DE PROPÓSITO: é o que o laboratório mede. Ignorar tudo
+  # aqui também impede os PRs de atualização de segurança do Dependabot.
+  - package-ecosystem: npm
+    directory: /cases/ai-security-triage/lab/sample-app
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    ignore:
+      - dependency-name: "*"

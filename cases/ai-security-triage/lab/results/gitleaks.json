@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 5,
+  "EndLine": 5,
+  "StartColumn": 4,
+  "EndColumn": 45,
+  "Match": "api_key: \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "lab/sample-app/src/config.js",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 4.9541965,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "lab/sample-app/src/config.js:generic-api-key:5"
+ }
+]

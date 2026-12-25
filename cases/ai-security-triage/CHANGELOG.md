@@ -1,0 +1,71 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Changed
+
+- Moved to `cases/ai-security-triage` in `tooling-skills`, with its history. The skill is
+  now in `skills/security-alert-triage`, and the workflows run from the repository root.
+  Code, lab and recorded results are unchanged. The recorded JSON keeps the original
+  repository name, because it is evidence of those runs.
+
+## [0.3.1] - 2026-12-20
+
+### Fixed
+
+- Reject invalid trials, missing evidence and unexpected rule or collector results.
+- Compare both keys on one recording. Label replay and simulation in every export.
+- Exclude illustrative costs from CI. Escape report fields and reject linked paths.
+- JSON schema 2 adds evidence and original scores. Missing escalation rates are null.
+
+## [0.3.0] - 2026-12-20
+
+### Added
+
+- Structured evaluation suite (`src/evals/`, `src/cli/eval-suite.ts`, `evals/`):
+  deterministic graders for security, consistency, guardrail ablation and FinOps.
+- Granular advisory answer key (`evals/datasets/granular-answer-key.json`) scoring all
+  36 lab findings individually, including transitive `GHSA-*` advisories.
+- Asymmetric error metric: Critical False Negative Rate (`CFNR`), gated at `0.00` in CI.
+- Guardrail ablation harness (`runGuardrailAblation`) and 4 additional adversarial
+  output cases (`ADV-OUT-07` to `ADV-OUT-10`). Collector detection and output validation are tested separately.
+- Multi-trial consistency evaluator (`pass@k` vs. `pass^k`) across three replays of one recording.
+- Illustrative FinOps telemetry (`src/evals/finops.ts`): token cost with prompt-cache discount, `p95`
+  latency, and normalized USD cost per 100 findings.
+- Markdown, JSON, and publication-ready LaTeX (`formatLatexTable`) report exporters,
+  wired into `.github/workflows/ci.yml` (`$GITHUB_STEP_SUMMARY`).
+- Architecture and evaluation specification in `docs/evals-architecture.md`.
+
+## [0.2.0] - 2026-12-19
+
+### Added
+
+- Threat model of the agent: STRIDE, OWASP Top 10 for LLM 2025 and for Agentic
+  Applications, agent as a non-human identity, roadmap.
+- Rule R8: no HTML, Markdown images or non-allowlisted links in a rationale.
+- Attack suite of six manipulated outputs, each checked against the rules it must
+  trigger.
+- `SECURITY.md`.
+- Case study and framework mapping (NIST AI RMF, ISO/IEC 42001, PCI DSS v4.0, CIS
+  Controls v8.1).
+
+### Changed
+
+- Everything translated to English; the skill is now `security-alert-triage`.
+- Dependabot ignores `lab/sample-app` and major `@types/node` updates.
+
+## [0.1.0] - 2026-12-19
+
+### Added
+
+- Collector that normalizes gitleaks, Semgrep and npm audit into `findings.json`, with
+  secrets redacted, text sanitized and a prompt injection flag that also reads the
+  surrounding code.
+- Triage schema and a validator for the AI's output, with rules R1 to R7.
+- Measurement against an answer key: precision, recall, grouping, severity adjustment
+  and escalated injections.
+- `security-alert-triage` skill.
+- Lab with a vulnerable application, answer key, triage and simulated attack.
+- `ci` pipeline (gitleaks, types, tests, npm audit, Semgrep) and `collect` workflow.

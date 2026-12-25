@@ -13,6 +13,8 @@ from pathlib import Path
 
 LIMITE_DESCRICAO = 900  # bytes, não caracteres (AGENTS.md)
 SECAO_PLATAFORMA = "Plataforma e origem do registro"
+# Título da mesma seção nas skills em inglês (exceção ao §2, registrada no README).
+SECAO_PLATAFORMA_EN = "Platform and provenance"
 # O repositório foi recriado em 24/12/2026 e a numeração dos PRs recomeçou: um link
 # antigo dá 404 hoje e, no futuro, pode abrir o PR errado.
 PR_PROPRIO = re.compile(r"github\.com/ygormas/tooling-skills/(?:pull|issues)/\d+")
@@ -75,7 +77,7 @@ def verificar_skill(pasta):
         erros.append((arquivo, f"description com {tamanho} bytes; o limite é ficar abaixo de {LIMITE_DESCRICAO}"))
 
     corpo = sem_blocos_de_codigo(texto)
-    if not re.search(rf"^#+ {SECAO_PLATAFORMA}\s*$", corpo, re.M):
+    if not re.search(rf"^#+ (?:{SECAO_PLATAFORMA}|{SECAO_PLATAFORMA_EN})\s*$", corpo, re.M):
         erros.append((arquivo, f'falta a seção "{SECAO_PLATAFORMA}"'))
     for citado in sorted(set(ARQUIVO_DE_APOIO.findall(corpo))):
         if not (pasta / citado).is_file():

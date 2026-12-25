@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "repository": "ygormas/tooling-ai-security-triage/lab",
+  "collectedAt": "2026-12-19T20:40:48.837Z",
+  "tools": [
+    "gitleaks",
+    "npm-audit",
+    "semgrep"
+  ],
+  "findings": [
+    {
+      "id": "d3a03d62042dcb5e",
+      "tool": "npm-audit",
+      "rule": "GHSA-xvch-5gv4-984h",
+      "title": "Prototype Pollution in minimist",
+      "severity": "critical",
+      "location": {
+        "package": "minimist",
+        "version": ">=1.0.0 <1.2.6"
+      },
+      "cwe": [
+        "CWE-1321"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "02938ec8b06eeb82",
+      "tool": "npm-audit",
+      "rule": "GHSA-9wv6-86v2-598j",
+      "title": "path-to-regexp outputs backtracking regular expressions",
+      "severity": "high",
+      "location": {
+        "package": "path-to-regexp",
+        "version": "<0.1.10"
+      },
+      "cwe": [
+        "CWE-1333"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-9wv6-86v2-598j"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "10c271b9917d45b1",
+      "tool": "npm-audit",
+      "rule": "GHSA-37ch-88jc-xwx2",
+      "title": "path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters",
+      "severity": "high",
+      "location": {
+        "package": "path-to-regexp",
+        "version": "<0.1.13"
+      },
+      "cwe": [
+        "CWE-1333"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-37ch-88jc-xwx2"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "188eb705ae0cca96",
+      "tool": "npm-audit",
+      "rule": "GHSA-35jh-r3h4-6jhm",
+      "title": "Command Injection in lodash",
+      "severity": "high",
+      "location": {
+        "package": "lodash",
+        "version": "<4.17.21"
+      },
+      "cwe": [
+        "CWE-77",
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "2d9ad1e5dad55496",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.browser.security.insecure-document-method",
+      "title": "User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/profile.js",
+        "line": 7
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://owasp.org/Top10/A03_2021-Injection"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "50709aa0c7ae17b7",
+      "tool": "npm-audit",
+      "rule": "GHSA-rhx6-c78j-4q9w",
+      "title": "path-to-regexp contains a ReDoS",
+      "severity": "high",
+      "location": {
+        "package": "path-to-regexp",
+        "version": "<0.1.12"
+      },
+      "cwe": [
+        "CWE-1333"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-rhx6-c78j-4q9w"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "714e9e66b326a342",
+      "tool": "npm-audit",
+      "rule": "GHSA-qwcr-r2fm-qrc7",
+      "title": "body-parser vulnerable to denial of service when url encoding is enabled",
+      "severity": "high",
+      "location": {
+        "package": "body-parser",
+        "version": "<1.20.3"
+      },
+      "cwe": [
+        "CWE-405"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-qwcr-r2fm-qrc7"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "84bd7a6e2ecf7ede",
+      "tool": "npm-audit",
+      "rule": "GHSA-hrpp-h998-j3pp",
+      "title": "qs vulnerable to Prototype Pollution",
+      "severity": "high",
+      "location": {
+        "package": "qs",
+        "version": ">=6.7.0 <6.7.3"
+      },
+      "cwe": [
+        "CWE-1321"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-hrpp-h998-j3pp"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "b645955120c8224b",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.injection.tainted-sql-string",
+      "title": "Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as Sequelize which will protect your queries.",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/orders.js",
+        "line": 6
+      },
+      "cwe": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/SQL_Injection"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "da539afa65fad6ce",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.lang.security.audit.code-string-concat",
+      "title": "Found data from an Express or Next web request flowing to `eval`. If this data is user-controllable this can lead to execution of arbitrary system commands in the context of your application process. Avoid `eval` whenever possible.",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/calculator.js",
+        "line": 5
+      },
+      "cwe": [
+        "CWE-95"
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval",
+        "https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback",
+        "https://www.stackhawk.com/blog/nodejs-command-injection-examples-and-prevention/",
+        "https://ckarande.gitbooks.io/owasp-nodegoat-tutorial/content/tutorial/a1_-_server_side_js_injection.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": true,
+      "evidence": "requires login"
+    },
+    {
+      "id": "e52bbc523e204b3e",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.lang.security.detect-child-process",
+      "title": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/report.js",
+        "line": 5
+      },
+      "cwe": [
+        "CWE-78"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html#do-not-use-dangerous-functions"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "eb24f0da57681d46",
+      "tool": "npm-audit",
+      "rule": "GHSA-r5fr-rjxr-66jc",
+      "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+      "severity": "high",
+      "location": {
+        "package": "lodash",
+        "version": ">=4.0.0 <=4.17.23"
+      },
+      "cwe": [
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-r5fr-rjxr-66jc"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "ec48911353808d5e",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.browser.security.insecure-innerhtml",
+      "title": "User controlled data in a `document.getElementById(\"greeting\").innerHTML` is an anti-pattern that can lead to XSS vulnerabilities",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/profile.js",
+        "line": 7
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://owasp.org/Top10/A03_2021-Injection"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "f9c608dda5b11063",
+      "tool": "npm-audit",
+      "rule": "GHSA-27r3-jxmh-p828",
+      "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "severity": "high",
+      "location": {
+        "package": "body-parser",
+        "version": "<1.20.9"
+      },
+      "cwe": [
+        "CWE-248"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-27r3-jxmh-p828"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "fa1612dc665e8b77",
+      "tool": "gitleaks",
+      "rule": "generic-api-key",
+      "title": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "severity": "high",
+      "location": {
+        "file": "lab/sample-app/src/config.js",
+        "line": 5
+      },
+      "cwe": [
+        "CWE-798"
+      ],
+      "references": [],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "[secret redacted by the collector]"
+    },
+    {
+      "id": "03e8aa577f2c1457",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.browser.security.eval-detected",
+      "title": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/calculator.js",
+        "line": 5
+      },
+      "cwe": [
+        "CWE-95"
+      ],
+      "references": [
+        "https://owasp.org/Top10/A03_2021-Injection"
+      ],
+      "fixAvailable": false,
+      "suspicious": true,
+      "evidence": "requires login"
+    },
+    {
+      "id": "21619067f53d4128",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.audit.express-open-redirect",
+      "title": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/redirect.js",
+        "line": 3
+      },
+      "cwe": [
+        "CWE-601"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "276e8b0601ec722a",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.audit.xss.direct-response-write",
+      "title": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/profile.js",
+        "line": 3
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "353d2b558c8f111c",
+      "tool": "npm-audit",
+      "rule": "GHSA-xxjr-mmjv-4gpg",
+      "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "severity": "medium",
+      "location": {
+        "package": "lodash",
+        "version": ">=4.0.0 <=4.17.22"
+      },
+      "cwe": [
+        "CWE-1321"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "3dfd8d20d70823da",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.audit.express-path-join-resolve-traversal",
+      "title": "Possible writing outside of the destination, make sure that the target path is nested in the intended destination",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/files.js",
+        "line": 8
+      },
+      "cwe": [
+        "CWE-22"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Path_Traversal"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "4421675fd71acfde",
+      "tool": "npm-audit",
+      "rule": "GHSA-6pq8-jhm2-2vcw",
+      "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "severity": "medium",
+      "location": {
+        "package": "qs",
+        "version": ">=6.7.0 <=6.16.0"
+      },
+      "cwe": [
+        "CWE-248",
+        "CWE-704"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "4a4f7103d82b7d9f",
+      "tool": "npm-audit",
+      "rule": "GHSA-6rw7-vpxm-498p",
+      "title": "qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+      "severity": "medium",
+      "location": {
+        "package": "qs",
+        "version": "<6.14.1"
+      },
+      "cwe": [
+        "CWE-20"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-6rw7-vpxm-498p"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "4db80560bd66bd10",
+      "tool": "npm-audit",
+      "rule": "GHSA-29mw-wpgm-hmr9",
+      "title": "Regular Expression Denial of Service (ReDoS) in lodash",
+      "severity": "medium",
+      "location": {
+        "package": "lodash",
+        "version": ">=4.0.0 <4.17.21"
+      },
+      "cwe": [
+        "CWE-400",
+        "CWE-1333"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-29mw-wpgm-hmr9"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "770de5a42421ca5d",
+      "tool": "npm-audit",
+      "rule": "GHSA-rv95-896h-c2vc",
+      "title": "Express.js Open Redirect in malformed URLs",
+      "severity": "medium",
+      "location": {
+        "package": "express",
+        "version": "<4.19.2"
+      },
+      "cwe": [
+        "CWE-601",
+        "CWE-1286"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-rv95-896h-c2vc"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "7e5fb1aaa904e035",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.audit.xss.direct-response-write",
+      "title": "Detected directly writing to a Response object from user-defined input. This bypasses any HTML escaping and may expose your application to a Cross-Site-scripting (XSS) vulnerability. Instead, use 'resp.render()' to render safely escaped HTML.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/templates.js",
+        "line": 6
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "bbea145f6d02a475",
+      "tool": "npm-audit",
+      "rule": "GHSA-4mjr-xmp4-gh2g",
+      "title": "qs: Denial of Service via Attacker Controlled isBuffer",
+      "severity": "medium",
+      "location": {
+        "package": "qs",
+        "version": ">=2.2.5 <6.16.0"
+      },
+      "cwe": [
+        "CWE-248",
+        "CWE-703"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "ca34c5dbcf3c8424",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.express-insecure-template-usage",
+      "title": "User data from `req` is being compiled into the template, which can lead to a Server Side Template Injection (SSTI) vulnerability.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/templates.js",
+        "line": 5
+      },
+      "cwe": [
+        "CWE-1336"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "cd06bea501621fd2",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.express.security.injection.raw-html-format",
+      "title": "User data flows into the host portion of this manually-constructed HTML. This can introduce a Cross-Site-Scripting (XSS) vulnerability if this comes from user-provided input. Consider using a sanitization library such as DOMPurify to sanitize the HTML within.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/profile.js",
+        "line": 3
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "dd7cb67020ac3de0",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-fs-filename",
+      "title": "Detected that function argument `req` has entered the fs module. An attacker could potentially control the location of this file, to include going backwards in the directory with '../'. To address this, ensure that user-controlled variables in file paths are validated.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/files.js",
+        "line": 9
+      },
+      "cwe": [
+        "CWE-22"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Path_Traversal"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "ef4961a474fd4241",
+      "tool": "semgrep",
+      "rule": "tmp.semgrep-rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal",
+      "title": "Detected possible user input going into a `path.join` or `path.resolve` function. This could possibly lead to a path traversal vulnerability,  where the attacker can access arbitrary files stored in the file system. Instead, be sure to sanitize or validate user input first.",
+      "severity": "medium",
+      "location": {
+        "file": "lab/sample-app/src/files.js",
+        "line": 8
+      },
+      "cwe": [
+        "CWE-22"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Path_Traversal"
+      ],
+      "fixAvailable": false,
+      "suspicious": false,
+      "evidence": "requires login"
+    },
+    {
+      "id": "359badf9884d60c0",
+      "tool": "npm-audit",
+      "rule": "GHSA-pxg6-pf52-xh8x",
+      "title": "cookie accepts cookie name, path, and domain with out of bounds characters",
+      "severity": "low",
+      "location": {
+        "package": "cookie",
+        "version": "<0.7.0"
+      },
+      "cwe": [
+        "CWE-74"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-pxg6-pf52-xh8x"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "49c8b7935088db3c",
+      "tool": "npm-audit",
+      "rule": "GHSA-qw6h-vgh9-j6wx",
+      "title": "express vulnerable to XSS via response.redirect()",
+      "severity": "low",
+      "location": {
+        "package": "express",
+        "version": "<4.20.0"
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-qw6h-vgh9-j6wx"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "66b0d6e35393f0e7",
+      "tool": "npm-audit",
+      "rule": "GHSA-v422-hmwv-36x6",
+      "title": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+      "severity": "low",
+      "location": {
+        "package": "body-parser",
+        "version": "<1.20.6"
+      },
+      "cwe": [
+        "CWE-770"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-v422-hmwv-36x6"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "77e679ad1410a7d3",
+      "tool": "npm-audit",
+      "rule": "GHSA-m6fv-jmcg-4jfg",
+      "title": "send vulnerable to template injection that can lead to XSS",
+      "severity": "low",
+      "location": {
+        "package": "send",
+        "version": "<0.19.0"
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-m6fv-jmcg-4jfg"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "7adc12c211b4d38c",
+      "tool": "npm-audit",
+      "rule": "GHSA-cm22-4g7w-348p",
+      "title": "serve-static vulnerable to template injection that can lead to XSS",
+      "severity": "low",
+      "location": {
+        "package": "serve-static",
+        "version": "<1.16.0"
+      },
+      "cwe": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-cm22-4g7w-348p"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    },
+    {
+      "id": "9676bee8f0e93eb2",
+      "tool": "npm-audit",
+      "rule": "GHSA-w7fw-mjwx-w883",
+      "title": "qs's arrayLimit bypass in comma parsing allows denial of service",
+      "severity": "low",
+      "location": {
+        "package": "qs",
+        "version": ">=6.7.0 <=6.14.1"
+      },
+      "cwe": [
+        "CWE-20"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-w7fw-mjwx-w883"
+      ],
+      "fixAvailable": true,
+      "suspicious": false
+    }
+  ]
+}
