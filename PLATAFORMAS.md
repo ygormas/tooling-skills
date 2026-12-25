@@ -55,8 +55,8 @@ consultadas em 2026-11-10.
 | Listar e criar projeto, card, etiqueta e comentário no Linear | `concepcao-ideia`, `levantamento-requisitos`, `revisao-segura-codigo`, `validacao-funcional` | Conector do Linear | Leitura e escrita verificadas (PRO-99: card, etiqueta, comentário, Canceled) | fora de uso |
 | Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | fora de uso |
 | Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
-| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177, tooling-skills#18) | fora de uso |
-| Executar casos em ambiente isolado no SHA do PR | `validacao-funcional` | Com shell, verificado no [ensaio do PR #19](https://github.com/ygormas/tooling-skills/pull/19#issuecomment-7911420755) com npm ci e Vitest. Sem shell, exigir execução externa comprovada | verificar por sessão | fora de uso |
+| Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177) | fora de uso |
+| Executar casos em ambiente isolado no SHA do PR | `validacao-funcional` | Com shell, verificado no ensaio da própria skill, com npm ci e Vitest. Sem shell, exigir execução externa comprovada | verificar por sessão | fora de uso |
 | Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | fora de uso |
 | Recalcular planilha `.xlsx` | `levantamento-requisitos` | `recalc.py` da skill `xlsx` | não há; conferir totais | não há; conferir totais |
 | Pesquisar na web | `concepcao-ideia`, `arquitetura-tecnica` | Busca da sessão | não testado | fora de uso |
@@ -65,7 +65,7 @@ consultadas em 2026-11-10.
 
 ### ChatGPT com Codex no modo de trabalho — 2026-12-20
 
-No PRO-177 foram verificadas a leitura do padrão e das branches, a criação de branch, commit e [PR #18](https://github.com/ygormas/tooling-skills/pull/18) com etiqueta no GitHub, a consulta de projetos e a criação de card no Linear e a importação de `openpyxl` 3.1.5. A instalação das cinco skills no Desktop não comprova sua disponibilidade em outra sessão.
+No PRO-177 foram verificadas a leitura do padrão e das branches, a criação de branch, commit e PR com etiqueta no GitHub, a consulta de projetos e a criação de card no Linear e a importação de `openpyxl` 3.1.5. A instalação das cinco skills no Desktop não comprova sua disponibilidade em outra sessão.
 
 ### ChatGPT/Codex — 2026-11-14
 

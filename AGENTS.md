@@ -57,6 +57,18 @@ ser atualizadas juntas.
   - chame quem executa de "agente" ou "IA", não pelo nome do produto;
   - toda skill do processo traz a seção "Plataforma e origem do registro".
 
+## Antes de abrir o PR
+
+```bash
+python3 tools/verificar_skills.py
+python3 -m unittest discover -s tests
+```
+
+A `ci` roda os dois, o `gitleaks` no histórico e a conferência do título do PR. O
+verificador cobre `name`, tamanho da `description`, seção de plataforma, arquivos de
+apoio citados e links internos. Não crie link para PR ou issue deste repositório: a
+numeração recomeçou quando ele foi recriado, em 24/12/2026.
+
 ## Commits
 
 Conventional Commits, tipo em inglês, descrição em português. Commit feito por IA
