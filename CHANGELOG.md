@@ -3,6 +3,13 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Corrigido
+
+- README do case: diz que o repositório de origem está arquivado e privado, e que o histórico
+  dele não veio para cá. Na 3.0.0, o texto dizia que tinha vindo.
+
 ## [3.0.0] - 2026-12-25
 
 O repositório muda de natureza e passa a ter, além das skills, um case com código, testes e laboratório.
