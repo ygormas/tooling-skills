@@ -45,8 +45,10 @@ jobs:
             --config p/default --config p/javascript --config p/nodejsscan --config p/secrets lab || true
           (cd lab/sample-app && npm audit --json > ../../reports/npm-audit.json || true)
       - name: Normalize
+        env:
+          SCANNED_REPOSITORY: ${{ github.repository }}/cases/ai-security-triage/lab
         run: >
-          node src/cli/collect.ts --repo "${{ github.repository }}/cases/ai-security-triage/lab" --root . --out findings.json
+          node src/cli/collect.ts --repo "$SCANNED_REPOSITORY" --root . --out findings.json
           --gitleaks reports/gitleaks.json --semgrep reports/semgrep.json --npm-audit reports/npm-audit.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
