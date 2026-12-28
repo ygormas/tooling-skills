@@ -5,8 +5,15 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [3.0.1] - 2026-12-28
+
+Nenhuma skill mudou: não é preciso reinstalar nada.
+
 ### Corrigido
 
+- Case: a trava R4 recusa o descarte de alertas altos e críticos com qualquer veredito.
+  Na 3.0.0, um alerta desses podia ser descartado sem revisão humana quando o veredito
+  não era falso positivo (PRO-244).
 - CI: reprova saída de erro, relatório ausente ou inválido e erros de análise do
   Semgrep, mesmo sem achados. Testes cobrem o comando usado no workflow.
 - Coleta: passa o nome do repositório por variável de ambiente, evitando erro
