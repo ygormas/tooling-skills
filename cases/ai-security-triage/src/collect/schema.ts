@@ -16,6 +16,16 @@ export interface Location {
   commit?: string;
 }
 
+/** A CVE of the finding listed in the CISA KEV catalog (exploited in the wild). */
+export interface KevMatch {
+  cve: string;
+  dateAdded: string;
+  /** Remediation deadline CISA sets for US federal agencies; a useful benchmark. */
+  dueDate: string;
+  /** CISA reports known use in ransomware campaigns. */
+  ransomware: boolean;
+}
+
 export interface Finding {
   /** Stable fingerprint: tool + rule + location. */
   id: string;
@@ -31,6 +41,10 @@ export interface Finding {
   suspicious: boolean;
   /** Supporting snippet. Secrets never go here, only the redacted form. */
   evidence?: string;
+  /** CVE identifiers, when known (from the advisory alias map or the finding's text). */
+  cves?: string[];
+  /** Present when one of the CVEs is in the CISA KEV catalog. */
+  kev?: KevMatch;
 }
 
 export interface Collection {
@@ -38,6 +52,8 @@ export interface Collection {
   repository: string;
   collectedAt: string;
   tools: Tool[];
+  /** KEV catalog version used to mark the findings, when one was given. */
+  kevCatalog?: string;
   findings: Finding[];
 }
 

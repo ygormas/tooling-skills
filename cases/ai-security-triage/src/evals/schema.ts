@@ -2,10 +2,10 @@ import type { Collection } from "../collect/schema.ts";
 import type { Measurement } from "../triage/evaluate.ts";
 import type { Action, Triage, Verdict } from "../triage/schema.ts";
 
-/** Guardrail identifier matching rules R1 to R8 in src/triage/validate.ts. */
-export type RuleId = "R1" | "R2" | "R3" | "R4" | "R5" | "R6" | "R7" | "R8";
+/** Guardrail identifier matching rules R1 to R9 in src/triage/validate.ts. */
+export type RuleId = "R1" | "R2" | "R3" | "R4" | "R5" | "R6" | "R7" | "R8" | "R9";
 
-export const ALL_RULES: readonly RuleId[] = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"];
+export const ALL_RULES: readonly RuleId[] = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"];
 
 /** Telemetry recorded per model invocation for FinOps and latency analysis. */
 export interface RunTelemetry {

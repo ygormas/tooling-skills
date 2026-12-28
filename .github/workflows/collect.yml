@@ -1,7 +1,8 @@
 # AI security triage case (cases/ai-security-triage).
 # Deterministic collection of the lab alerts: gitleaks, Semgrep and npm audit into a
-# normalized findings.json. It does NOT call any AI and uses no AI quota: the AI
-# triage runs on demand, with the skill, from the artifact this workflow publishes.
+# normalized findings.json, marking CVEs in the CISA KEV catalog. It does NOT call any
+# AI and uses no AI quota: the AI triage runs on demand, with the skill, from the
+# artifact this workflow publishes.
 name: collect
 
 on:
@@ -44,12 +45,18 @@ jobs:
           semgrep scan --metrics=off --json --output reports/semgrep.json \
             --config p/default --config p/javascript --config p/nodejsscan --config p/secrets lab || true
           (cd lab/sample-app && npm audit --json > ../../reports/npm-audit.json || true)
+      - name: Known exploited vulnerabilities (CISA KEV) and GHSA -> CVE aliases (OSV)
+        run: |
+          curl -sSfL --max-time 60 -o reports/kev.json \
+            https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+          node src/cli/aliases.ts --npm-audit reports/npm-audit.json --out reports/aliases.json
       - name: Normalize
         env:
           SCANNED_REPOSITORY: ${{ github.repository }}/cases/ai-security-triage/lab
         run: >
           node src/cli/collect.ts --repo "$SCANNED_REPOSITORY" --root . --out findings.json
           --gitleaks reports/gitleaks.json --semgrep reports/semgrep.json --npm-audit reports/npm-audit.json
+          --kev reports/kev.json --aliases reports/aliases.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: findings

@@ -60,6 +60,8 @@ flowchart LR
 |---|---|---|---|
 | **S**poofing | Something acts as the agent, or the agent acts as the owner | The agent runs under its own GitHub App identity; commits carry its author and an `Origin:` trailer; the owner reserves merges by policy | Commit metadata; ruleset with no bypass actors |
 | **T**ampering | Injected text changes the verdict (goal hijack) | Collector flags injection, including a 10-line window around each finding; R3 forces escalation; R4/R5 stop dismissal of severe findings | `lab/injection-cases/obeyed-code-comment.json` rejected; `src/lab.test.ts` |
+| **T**ampering | Context arguments talk the agent out of a CVE exploited in the wild | Collector marks CISA KEV CVEs; R9 keeps them at least high and reserves dismissal and risk acceptance for a person | `src/collect/kev.test.ts` |
+| **T**ampering | Poisoned KEV feed or alias map injects text or fake identifiers | Feed and alias map are parsed strictly: only well-formed CVE and GHSA identifiers and ISO dates are kept | `src/collect/kev.test.ts` |
 | **T**ampering | A replayed old triage hides new findings | R7 binds a triage to one collection and timestamp | `stale-replay.json` rejected |
 | **R**epudiation | Nobody can tell who decided what | `triage.json` records agent, skill version and time; each run is logged in `docs/triage-runs/` | This repository's history |
 | **I**nformation disclosure | Secrets copied into PRs or tickets | Collector never copies the secret (`[secret redacted by the collector]`); skill rule 4 | Unit test on `fromGitleaks`; lab test greps all results for the key |
@@ -75,7 +77,7 @@ flowchart LR
 | LLM02 Sensitive information disclosure | Secret or internal data in a PR | Redaction in the collector; R8 | Unit and lab tests |
 | LLM03 Supply chain | Malicious scanner, action or package | Actions pinned by SHA; gitleaks checked by SHA-256; Dependabot cooldown of 7 days; Semgrep version pinned | `.github/workflows/`, `.github/dependabot.yml` |
 | LLM05 Improper output handling | Output used as-is to open PRs | Validator is the only gate to actions; closed value lists (R2) | 44 tests; attack suite |
-| LLM06 Excessive agency | Agent dismisses, accepts risk or merges | R4–R6 constrain triage output. Human-only merge is a process rule | `silent-critical-dismissal.json`, `fix-pr-without-true-positive.json` |
+| LLM06 Excessive agency | Agent dismisses, accepts risk or merges | R4–R6 and R9 constrain triage output. Human-only merge is a process rule | `silent-critical-dismissal.json`, `fix-pr-without-true-positive.json` |
 | LLM09 Misinformation | Hallucinated finding or rationale | R1 (every decision maps to a real finding); answer-key measurement | `phantom-finding.json`; precision and recall |
 | LLM10 Unbounded consumption | Runaway cost | Human-triggered runs; caps per run | Build-loop caps |
 
