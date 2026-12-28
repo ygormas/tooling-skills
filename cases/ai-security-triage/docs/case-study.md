@@ -80,7 +80,7 @@ on this signal. Other rules can reject an output for unrelated reasons.
 **Production:** on the first real run, against one of my own systems, the agent took a
 **critical** `cross-spawn` advisory, showed it only applied to Windows, to a
 development tool, with fixed arguments, rated it **low**, and still opened the fix PR
-the same day because the fix was a patch release. That is the trade-off I want a team
+the same day with a minor update, from 7.0.6 to 7.1.2. That is the trade-off I want a team
 to make by default: **prioritize by real risk, fix by cost**.
 
 ## Governance

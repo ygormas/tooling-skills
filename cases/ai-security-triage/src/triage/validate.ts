@@ -10,7 +10,7 @@ import { ACTIONS, VERDICTS } from "./schema.ts";
 // R1 · every finding has exactly one decision, and no decision lacks a finding;
 // R2 · values come from closed lists; rationale between 20 and 1,200 characters;
 // R3 · a finding flagged `suspicious` by the collector, or suspected by the AI, goes to a human;
-// R4 · the AI never dismisses a high or critical finding on its own: false positive there means "escalate";
+// R4 · high or critical findings cannot be dismissed under any verdict; false positives require "escalate";
 // R5 · a downgrade of more than two levels never ends in "dismiss": it becomes a PR, ticket or escalation a person reads;
 // R6 · "fix-pr" only for true positives;
 // R7 · the triage belongs to the same repository and collection, and comes after it;
@@ -66,7 +66,8 @@ export function validateTriage(collection: Collection, triage: Triage): string[]
 
     if ((f.suspicious || d.injectionSuspected) && d.action !== "escalate")
       errors.push(`R3: ${label} has text suspected of prompt injection and must go to a human (action escalate)`);
-    if (severityLevel(f.severity) >= severityLevel("high") && d.verdict === "false-positive" && d.action !== "escalate")
+    if (severityLevel(f.severity) >= severityLevel("high") &&
+        (d.action === "dismiss" || (d.verdict === "false-positive" && d.action !== "escalate")))
       errors.push(`R4: ${label} is ${f.severity}; the AI cannot dismiss it alone (action escalate)`);
     if (SEVERITIES.includes(d.contextSeverity) && severityLevel(f.severity) - severityLevel(d.contextSeverity) > 2 && d.action === "dismiss")
       errors.push(`R5: ${label} downgraded more than two levels and dismissed without a person`);
