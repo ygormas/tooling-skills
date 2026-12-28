@@ -14,8 +14,8 @@ Resumo da versão 3.4 do `STANDARDS.md`, feito em 25/12/2026.
 | Fase | Etapas | Termina em | Skill |
 |---|---|---|---|
 | 1 Concepção | Captura da ideia, avaliação | **G1: vale fazer?** | [`concepcao-ideia`](../skills/concepcao-ideia/SKILL.md) |
-| 2 Definição | Visão do produto, protótipo, backlog, arquitetura | **G2: pode construir?** | [`levantamento-requisitos`](../skills/levantamento-requisitos/SKILL.md), [`arquitetura-tecnica`](../skills/arquitetura-tecnica/SKILL.md) |
-| 3 Construção | Fundação técnica, construção por slice, validação e aceite | **G4: pode publicar?** | [`validacao-funcional`](../skills/validacao-funcional/SKILL.md), [`revisao-segura-codigo`](../skills/revisao-segura-codigo/SKILL.md) |
+| 2 Definição | Visão do produto, protótipo, backlog, arquitetura | **G2: pode construir?** | [`levantamento-requisitos`](../skills/levantamento-requisitos/SKILL.md), [`arquitetura-tecnica`](../skills/arquitetura-tecnica/SKILL.md), [`design-interface`](../skills/design-interface/SKILL.md) |
+| 3 Construção | Fundação técnica, construção por slice, validação e aceite | **G4: pode publicar?** | [`validacao-funcional`](../skills/validacao-funcional/SKILL.md), [`revisao-segura-codigo`](../skills/revisao-segura-codigo/SKILL.md), [`design-interface`](../skills/design-interface/SKILL.md), [`revisao-editorial`](../skills/revisao-editorial/SKILL.md), [`validacao-experiencia`](../skills/validacao-experiencia/SKILL.md) |
 | 4 Entrega e operação | Publicação, operação, medição | O aprendizado volta ao início | |
 
 O **G3** é o portão de cada slice, dentro da fase 3: pronto para começar na entrada e
@@ -123,6 +123,10 @@ travas são obrigatórias:
 - publicação em produção é sempre decisão humana.
 
 #### Interfaces e conteúdo
+
+Orientação deste repositório: este trecho não faz parte do `STANDARDS.md`. Quando uma destas
+skills for obrigatória na entrega, chame-a pelo nome, porque uma pergunta pontual pode não
+acioná-la.
 
 - Na preparação do G2, use `design-interface` para propor telas e estados. Durante a construção, confira a implementação nas larguras e temas previstos.
 - Use `revisao-editorial` na redação e novamente no produto antes do G3. Compare ações, mensagens e traduções com o comportamento observado.
