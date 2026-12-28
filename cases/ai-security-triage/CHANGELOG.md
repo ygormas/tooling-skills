@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
+Released with `tooling-skills` v3.2.0.
+
 ### Added
 
 - CISA KEV signal (PRO-243). The collector reads the KEV feed (`--kev`) and a
