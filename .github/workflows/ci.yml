@@ -138,15 +138,13 @@ jobs:
       - run: pip install --disable-pip-version-check semgrep==1.183.0
       # O lab é vulnerável de propósito e fica fora deste portão.
       - name: Scan the agent code and the workflows
-        run: >
-          semgrep scan --metrics=off --json --output semgrep.json
-          --config p/default --config p/typescript --config p/github-actions
-          --exclude node_modules --exclude lab
-          cases/ai-security-triage .github || true
-      - name: Publish findings as annotations and fail on any
         run: |
-          jq -r '.results[] | "::error file=\(.path),line=\(.start.line)::[\(.check_id)] \(.extra.message | gsub("\n"; " "))"' semgrep.json
-          test "$(jq '.results | length' semgrep.json)" -eq 0
+          semgrep_status=0
+          semgrep scan --metrics=off --json --output semgrep.json \
+            --config p/default --config p/typescript --config p/github-actions \
+            --exclude node_modules --exclude lab \
+            cases/ai-security-triage .github || semgrep_status=$?
+          python3 tools/verificar_semgrep.py semgrep.json --exit-code "$semgrep_status"
 
   ci:
     name: ci

@@ -7,6 +7,10 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
+- CI: reprova saída de erro, relatório ausente ou inválido e erros de análise do
+  Semgrep, mesmo sem achados. Testes cobrem o comando usado no workflow.
+- Coleta: passa o nome do repositório por variável de ambiente, evitando erro
+  de análise das regras Bash do Semgrep sem alterar o argumento recebido.
 - README do case: diz que o repositório de origem está arquivado e privado, e que o histórico
   dele não veio para cá. Na 3.0.0, o texto dizia que tinha vindo.
 
