@@ -38,7 +38,7 @@ repositório não tem licença de reuso: todos os direitos reservados.
 
 ## Estado atual
 
-Sete skills versionadas e um case.
+Dez skills versionadas e um case.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
@@ -46,6 +46,9 @@ Sete skills versionadas e um case.
 | `arquitetura-tecnica` | Etapa 6 do processo de projetos: percorre a bateria de doze temas a partir do PRD e dos requisitos, recomenda e registra cada decisão em ADR, faz as provas técnicas possíveis na sessão, escreve o modelo de ameaças STRIDE do fluxo crítico, os diagramas em Mermaid e o custo mensal | 6 |
 | `concepcao-ideia` | Fase 1 do processo de projetos: captura da ideia (conversa, formulário Google para o cliente ou material de reunião), registro no portfólio e na pasta do Drive, trilha e nível ASVS, pesquisa leve, estimativa e parecer do G1 | 6 |
 | `cenografia-briefing` | Briefing de abertura de projeto cenográfico: classifica porte, identifica gatilho de risco estrutural e decide o pacote documental que o projeto exige | 5 |
+| `design-interface` | Projeta e verifica hierarquia visual, identidade, acessibilidade e adaptação das telas a diferentes larguras | 1 |
+| `revisao-editorial` | Revisa clareza, fidelidade das mensagens ao comportamento e consistência entre idiomas | 1 |
+| `validacao-experiencia` | Percorre jornadas, testa recuperação e identifica efeitos inesperados nos dados e indicadores | 1 |
 | `validacao-funcional` | Aceite por critério Dado/Quando/Então com dados fictícios e registro no Linear antes do merge | 1 |
 | `revisao-segura-codigo` | Revisão completa ou focada no diff do slice com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
 | `security-alert-triage` | Triagem de alertas de segurança (gitleaks, Semgrep, npm audit, Dependabot): decide o que é real, ajusta a severidade ao contexto e propõe a ação. Em inglês; usa o ferramental do case | 1 |

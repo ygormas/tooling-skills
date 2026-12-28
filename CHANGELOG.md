@@ -5,6 +5,10 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- Três skills para projetar interfaces, revisar textos e validar a experiência de uso (PRO-254). A validação funcional independente permanece separada.
+
 ## [3.0.1] - 2026-12-28
 
 Nenhuma skill mudou: não é preciso reinstalar nada.
