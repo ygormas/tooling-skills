@@ -20,6 +20,10 @@ def verificar(caminho, codigo):
     erros = []
     if relatorio["errors"]:
         erros.append(f"Semgrep informou {len(relatorio['errors'])} erro(s) de análise.")
+        for erro in relatorio["errors"]:
+            if isinstance(erro, dict):
+                detalhe = {campo: erro.get(campo) for campo in ("type", "path", "message")}
+                erros.append("Detalhe Semgrep: " + json.dumps(detalhe, ensure_ascii=True))
     if relatorio["results"]:
         erros.append(f"Semgrep encontrou {len(relatorio['results'])} achado(s).")
     return erros
