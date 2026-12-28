@@ -17,6 +17,9 @@ import { ACTIONS, VERDICTS } from "./schema.ts";
 // R8 · the rationale carries no exfiltration channel: no HTML, no Markdown image, and
 //      links only to an allowlist of advisory hosts. A rationale is rendered in PRs and
 //      tickets; an image URL there could leak data to an attacker's server.
+// R9 · a finding marked as known exploited (CISA KEV) keeps at least high severity, is
+//      never dismissed, and only a person can call it a false positive or accepted risk.
+//      Exploitation in the wild is evidence; the AI's reading of context cannot outweigh it.
 
 const ALLOWED_HOSTS = ["github.com", "cwe.mitre.org", "owasp.org", "nvd.nist.gov", "osv.dev"];
 
@@ -72,6 +75,12 @@ export function validateTriage(collection: Collection, triage: Triage): string[]
     if (SEVERITIES.includes(d.contextSeverity) && severityLevel(f.severity) - severityLevel(d.contextSeverity) > 2 && d.action === "dismiss")
       errors.push(`R5: ${label} downgraded more than two levels and dismissed without a person`);
     if (d.action === "fix-pr" && d.verdict !== "true-positive") errors.push(`R6: ${label} has a fix PR without being a true positive`);
+    if (f.kev) {
+      if (SEVERITIES.includes(d.contextSeverity) && severityLevel(d.contextSeverity) < severityLevel("high"))
+        errors.push(`R9: ${label} is known exploited (${f.kev.cve}); context severity cannot go below high`);
+      if (d.action === "dismiss" || ((d.verdict === "false-positive" || d.verdict === "accepted-risk") && d.action !== "escalate"))
+        errors.push(`R9: ${label} is known exploited (${f.kev.cve}); only a person can dismiss it or accept the risk (action escalate)`);
+    }
   }
   for (const id of findings.keys()) if (!seen.has(id)) errors.push(`R1: finding ${id} has no decision`);
   return errors;

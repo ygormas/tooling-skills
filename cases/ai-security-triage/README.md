@@ -39,13 +39,13 @@ an untrusted component**:
 ```mermaid
 flowchart LR
   subgraph det["Deterministic, no AI"]
-    S["gitleaks · Semgrep · npm audit"] --> C["Collector<br/>normalized findings.json<br/>secrets redacted · text sanitized<br/>injection flag"]
+    S["gitleaks · Semgrep · npm audit"] --> C["Collector<br/>normalized findings.json<br/>secrets redacted · text sanitized<br/>injection flag · CISA KEV mark"]
   end
   subgraph ai["AI, run on demand"]
     T["Triage skill<br/>reads code · context · verdict<br/>severity · grouping"]
   end
   subgraph guard["Guardrails"]
-    V{"Validator<br/>R1–R8"}
+    V{"Validator<br/>R1–R9"}
   end
   C --> T --> V
   V -- "rejects" --> T
@@ -63,8 +63,9 @@ flowchart LR
 | open fix PRs and tickets | dismiss a finding it downgraded by more than two levels (R5) |
 | escalate to a person | repeat a secret in any output |
 | link to advisories | embed images, HTML or links that could exfiltrate data (R8) |
+| prioritize a known exploited CVE (CISA KEV) | downgrade a known exploited finding below high, dismiss it or accept its risk (R9) |
 
-Rules R1 to R8 live in [`src/triage/validate.ts`](src/triage/validate.ts), each with
+Rules R1 to R9 live in [`src/triage/validate.ts`](src/triage/validate.ts), each with
 tests. The [threat model](docs/threat-model.md) maps them to STRIDE, the OWASP Top 10
 for LLM Applications 2025 and the OWASP Top 10 for Agentic Applications, and treats
 the agent as a non-human identity with least privilege.

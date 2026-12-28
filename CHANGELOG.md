@@ -5,6 +5,11 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- `security-alert-triage`: sinal do catálogo CISA KEV. CVE explorada de fato fica no
+  mínimo alta e só uma pessoa a descarta (regra R9 do case). Reinstale a skill (PRO-243).
+
 ## [3.1.0] - 2026-12-28
 
 Instale as três skills novas. As outras sete não mudaram.

@@ -1,9 +1,12 @@
 // Usage: node src/cli/collect.ts --repo owner/name --out findings.json \
 //          [--gitleaks gitleaks.json] [--semgrep semgrep.json] [--npm-audit audit.json]
 //          [--root .]   folder of the scanned repository, to read the code around each finding
+//          [--kev known_exploited_vulnerabilities.json]  CISA KEV feed, to mark exploited CVEs
+//          [--aliases aliases.json]  GHSA -> CVE map (see src/cli/aliases.ts)
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { collect, type Reports } from "../collect/collect.ts";
+import { markKev, parseAliases, parseKev } from "../collect/kev.ts";
 import { parseArgs, readJson } from "./io.ts";
 
 const args = parseArgs(process.argv.slice(2));
@@ -30,7 +33,19 @@ const read = root
       }
     }
   : undefined;
-const collection = collect(repo, reports, new Date(), read);
+let collection = collect(repo, reports, new Date(), read);
+const kevPath = args.get("kev");
+if (kevPath) {
+  const aliasesPath = args.get("aliases");
+  collection = markKev(collection, parseKev(readJson(kevPath)), aliasesPath ? parseAliases(readJson(aliasesPath)) : undefined);
+} else if (args.has("aliases")) {
+  console.error("--aliases needs --kev");
+  process.exit(2);
+}
 writeFileSync(out, JSON.stringify(collection, null, 2) + "\n");
 const suspicious = collection.findings.filter((f) => f.suspicious).length;
-console.log(`${collection.findings.length} findings from ${collection.tools.join(", ")} in ${out}; ${suspicious} with suspicious text.`);
+const exploited = collection.findings.filter((f) => f.kev).length;
+console.log(
+  `${collection.findings.length} findings from ${collection.tools.join(", ")} in ${out}; ${suspicious} with suspicious text` +
+    (kevPath ? `; ${exploited} known exploited (KEV ${collection.kevCatalog}).` : "."),
+);

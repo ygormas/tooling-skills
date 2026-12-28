@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- CISA KEV signal (PRO-243). The collector reads the KEV feed (`--kev`) and a
+  GHSA -> CVE alias map from OSV (`--aliases`, built by `src/cli/aliases.ts`) and marks
+  findings whose CVE is exploited in the wild. Both inputs are parsed as untrusted data.
+- Rule R9: a known exploited finding keeps at least high context severity, is never
+  dismissed, and only a person can call it a false positive or accept its risk.
+- The weekly `collect` workflow downloads the KEV feed and resolves aliases. Lab
+  results and eval numbers are unchanged: no lab CVE is in the catalog.
+
 ### Fixed
 
 - R4 rejects dismissal of high or critical alerts under every verdict, while
