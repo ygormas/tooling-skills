@@ -5,6 +5,10 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [3.2.0] - 2026-12-28
+
+Reinstale só a `security-alert-triage`. As outras nove não mudaram.
+
 ### Adicionado
 
 - `security-alert-triage`: sinal do catálogo CISA KEV. CVE explorada de fato fica no
