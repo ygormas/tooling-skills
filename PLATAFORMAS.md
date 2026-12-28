@@ -58,6 +58,7 @@ consultadas em 2026-11-10.
 | Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
 | Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177) | fora de uso |
 | Executar casos em ambiente isolado no SHA do PR | `validacao-funcional` | Com shell, verificado no ensaio da própria skill, com npm ci e Vitest. Sem shell, exigir execução externa comprovada | verificar por sessão | fora de uso |
+| Abrir página isolada, medir elementos antes e depois do foco e capturar a tela | `design-interface`, `validacao-experiencia` | Chromium local com medição verificada. Confirmar captura na sessão | Chromium local com medição e captura verificadas. Revalidar na sessão | fora de uso |
 | Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | fora de uso |
 | Rodar Node 22 com o ferramental de `cases/ai-security-triage` | `security-alert-triage` | Verificado em 2026-12-25 (`npm run check`) | não testado neste endereço | fora de uso |
 | Recalcular planilha `.xlsx` | `levantamento-requisitos` | `recalc.py` da skill `xlsx` | não há; conferir totais | não há; conferir totais |

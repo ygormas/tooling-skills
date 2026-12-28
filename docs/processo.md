@@ -122,6 +122,12 @@ travas são obrigatórias:
 - se faltar regra no card, o slice para e a dúvida vira comentário;
 - publicação em produção é sempre decisão humana.
 
+#### Interfaces e conteúdo
+
+- Na preparação do G2, use `design-interface` para propor telas e estados. Durante a construção, confira a implementação nas larguras e temas previstos.
+- Use `revisao-editorial` na redação e novamente no produto antes do G3. Compare ações, mensagens e traduções com o comportamento observado.
+- Com uma versão executável, use `validacao-experiencia` antes do G3 para avaliar continuidade, esforço e recuperação. O dono decide sobre recomendações. Encaminhe divergências de requisitos à `validacao-funcional` para o aceite independente.
+
 ### §19.3 Pausa de saúde
 
 A cada quatro slices, ou a cada duas semanas em produção, um ciclo sem funcionalidade
