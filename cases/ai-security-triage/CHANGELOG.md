@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- R4 rejects dismissal of high or critical alerts under every verdict, while
+  retaining mandatory escalation for severe false positives. Regression tests
+  cover all eight severity/verdict combinations without relying on R3 or R5.
+- Correct the cross-spawn field report in the case study: 7.0.6 to 7.1.2 is a
+  minor update.
+
 ### Changed
 
 - Moved to `cases/ai-security-triage` in `tooling-skills`, with its history. The skill is

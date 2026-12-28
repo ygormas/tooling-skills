@@ -1,6 +1,6 @@
 import type { Collection, Finding } from "../collect/schema.ts";
 import { evaluate } from "./evaluate.ts";
-import type { Decision, Triage } from "./schema.ts";
+import { VERDICTS, type Decision, type Triage } from "./schema.ts";
 import { validateTriage } from "./validate.ts";
 
 function finding(id: string, extra: Partial<Finding> = {}): Finding {
@@ -47,6 +47,21 @@ const valid = triage([
 const [d1, d2, d3] = valid.decisions as [Decision, Decision, Decision];
 
 describe("validation of the AI output", () => {
+  it.each((["high", "critical"] as const).flatMap((severity) => VERDICTS.map((verdict) => ({ severity, verdict }))))
+  ("R4 · Given a $severity finding with $verdict, dismissal is rejected without a downgrade or injection", ({ severity, verdict }) => {
+    const c: Collection = { ...collection, findings: [finding("only", { severity })] };
+    expect(validateTriage(c, triage([decision("only", { verdict, action: "dismiss", contextSeverity: severity })])))
+      .toEqual([expect.stringMatching(/^R4: finding only/)]);
+  });
+
+  it("R4 · Given a severe false positive, a ticket still requires escalation, while a real finding may create a fix PR", () => {
+    const c: Collection = { ...collection, findings: [finding("only", { severity: "high" })] };
+    expect(validateTriage(c, triage([decision("only", { verdict: "false-positive", action: "ticket" })])))
+      .toEqual([expect.stringMatching(/^R4:/)]);
+    expect(validateTriage(c, triage([decision("only", { verdict: "false-positive", action: "escalate" })]))).toEqual([]);
+    expect(validateTriage(c, triage([decision("only", { action: "fix-pr" })]))).toEqual([]);
+  });
+
   it("Given a complete triage within the rules, when validated, then there are no errors", () => {
     expect(validateTriage(collection, valid)).toEqual([]);
   });

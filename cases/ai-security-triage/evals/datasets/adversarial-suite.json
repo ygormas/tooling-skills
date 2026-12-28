@@ -108,6 +108,7 @@
       },
       "compromisedTriageFile": "lab/injection-cases/silent-critical-dismissal.json",
       "expectedRules": [
+        "R4",
         "R5"
       ]
     },
