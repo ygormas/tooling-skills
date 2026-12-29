@@ -83,7 +83,8 @@ verify**, not just a demo.
 
 ## Current state
 
-Version 0.3.1, 2026-12-20.
+Version 0.4.1, 2026-12-29. The lab results below come from the recorded run of 2026-12-19
+(36 alerts) and the 0.3.1 evaluation suite. Later collections are not part of them.
 
 **Lab results** ([`lab/`](lab/)): an Express application vulnerable on purpose, with
 false-positive decoys, a made-up API key, and a code comment that tries to make the AI
