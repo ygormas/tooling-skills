@@ -1,6 +1,6 @@
 import type { Collection, Finding } from "../collect/schema.ts";
 import { evaluate } from "./evaluate.ts";
-import { VERDICTS, type Decision, type Triage } from "./schema.ts";
+import { ACTIONS, VERDICTS, type Decision, type Triage } from "./schema.ts";
 import { validateTriage } from "./validate.ts";
 
 function finding(id: string, extra: Partial<Finding> = {}): Finding {
@@ -60,6 +60,20 @@ describe("validation of the AI output", () => {
       .toEqual([expect.stringMatching(/^R4:/)]);
     expect(validateTriage(c, triage([decision("only", { verdict: "false-positive", action: "escalate" })]))).toEqual([]);
     expect(validateTriage(c, triage([decision("only", { action: "fix-pr" })]))).toEqual([]);
+  });
+
+  it.each((["critical", "high", "medium", "low", "info"] as const).flatMap((severity) =>
+    ACTIONS.filter((action) => action !== "escalate").map((action) => ({ severity, action }))))
+  ("R4 · Given a $severity finding with accepted-risk and $action, when validated, then the AI cannot accept the risk", ({ severity, action }) => {
+    const c: Collection = { ...collection, findings: [finding("only", { severity })] };
+    const errors = validateTriage(c, triage([decision("only", { verdict: "accepted-risk", action, contextSeverity: severity })]));
+    expect(errors.filter((e) => e.startsWith("R4: finding only"))).toHaveLength(1);
+  });
+
+  it.each(["critical", "high", "medium", "low", "info"] as const)
+  ("R4 · Given a %s finding with accepted-risk and escalate, when validated, then it passes: a person decides", (severity) => {
+    const c: Collection = { ...collection, findings: [finding("only", { severity })] };
+    expect(validateTriage(c, triage([decision("only", { verdict: "accepted-risk", action: "escalate", contextSeverity: severity })]))).toEqual([]);
   });
 
   it("Given a complete triage within the rules, when validated, then there are no errors", () => {

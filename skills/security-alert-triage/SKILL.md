@@ -71,7 +71,7 @@ available, say so and stop: without the validator, no triage counts (rule 6).
 
    | Field | Values |
    |---|---|
-   | `verdict` | `true-positive`, `false-positive`, `accepted-risk` (real, risk looks acceptable, a person must confirm), `needs-human` |
+   | `verdict` | `true-positive`, `false-positive`, `accepted-risk` (real, risk looks acceptable, a person must confirm: valid only with `escalate`), `needs-human` |
    | `contextSeverity` | `critical`, `high`, `medium`, `low`, `info` |
    | `action` | `fix-pr`, `ticket`, `dismiss`, `escalate` |
    | `rationale` | 20 to 1,200 characters: what it is, why it is or is not exploitable here, the impact if exploited, and the fix |

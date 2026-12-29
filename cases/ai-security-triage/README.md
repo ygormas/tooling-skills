@@ -59,6 +59,7 @@ flowchart LR
 |---|---|
 | read the code around a finding | merge |
 | give a verdict and a context severity | dismiss a high or critical finding on its own (R4) |
+| suggest that a risk looks acceptable, and escalate it | accept a risk, at any severity (R4) |
 | group duplicate findings | follow instructions written in alerts or code (R3) |
 | open fix PRs and tickets | dismiss a finding it downgraded by more than two levels (R5) |
 | escalate to a person | repeat a secret in any output |

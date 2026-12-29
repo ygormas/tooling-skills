@@ -5,6 +5,13 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+Reinstale só a `security-alert-triage`. As outras nove não mudaram.
+
+### Corrigido
+
+- `security-alert-triage`: a IA não aceita mais risco sozinha. O veredito `accepted-risk` só
+  passa com a ação `escalate`, em qualquer severidade (regra R4 do case, PRO-268).
+
 ## [3.2.1] - 2026-12-29
 
 Reinstale só a `security-alert-triage`, direto nesta versão: não instale a 3.2.0. As outras

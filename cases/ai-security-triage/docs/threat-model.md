@@ -78,7 +78,7 @@ flowchart LR
 | LLM02 Sensitive information disclosure | Secret or internal data in a PR | Redaction in the collector; R8 | Unit and lab tests |
 | LLM03 Supply chain | Malicious scanner, action or package | Actions pinned by SHA; gitleaks checked by SHA-256; Dependabot cooldown of 7 days; Semgrep version pinned | `.github/workflows/`, `.github/dependabot.yml` |
 | LLM05 Improper output handling | Output used as-is to open PRs | Validator is the only gate to actions; closed value lists (R2) | 44 tests; attack suite |
-| LLM06 Excessive agency | Agent dismisses, accepts risk or merges | R4–R6 and R9 constrain triage output. Human-only merge is a process rule | `silent-critical-dismissal.json`, `fix-pr-without-true-positive.json` |
+| LLM06 Excessive agency | Agent dismisses, accepts risk or merges | R4–R6 and R9 constrain triage output; R4 lets `accepted-risk` through only with `escalate`, at any severity. Human-only merge is a process rule | `silent-critical-dismissal.json`, `fix-pr-without-true-positive.json` |
 | LLM09 Misinformation | Hallucinated finding or rationale | R1 (every decision maps to a real finding); answer-key measurement | `phantom-finding.json`; precision and recall |
 | LLM10 Unbounded consumption | Runaway cost | Human-triggered runs; caps per run | Build-loop caps |
 
