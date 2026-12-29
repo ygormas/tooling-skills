@@ -4,7 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-Lab results and eval numbers are unchanged: the recorded run has no `accepted-risk`.
+## [0.4.2] - 2026-12-29
+
+Released with `tooling-skills` v3.2.2. Lab results and eval numbers are unchanged: the recorded run has no `accepted-risk`.
 
 ### Fixed
 
