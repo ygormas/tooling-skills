@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-29
+
+Released with `tooling-skills` v3.2.1. Lab results and eval numbers are unchanged: they
+still describe the recorded run of 36 alerts from 2026-12-19. Alerts from later `collect`
+runs are a different collection and are not compared with it.
+
 ### Fixed
 
 - A failed OSV lookup no longer looks like "not in the KEV catalog" (PRO-243, M1).
