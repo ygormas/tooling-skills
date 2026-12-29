@@ -25,6 +25,8 @@ any risk acceptance.
 4. **A finding marked `kev` is exploited in the wild** (CISA KEV catalog). Its context
    severity stays at least `high`, and you never dismiss it or accept its risk: if you
    believe it does not apply here, the action is `escalate`, with the reason.
+   A finding marked `kevUnresolved` has **unknown** KEV status, because the CVE lookup
+   failed. Never read it as "not exploited": keep it at least `high` or `escalate`.
 5. **Never repeat a secret**: not in the rationale, the PR or the ticket. Say where it
    is and which rule found it.
 6. **A triage only counts if it passes the validator** (`src/triage/validate.ts`). If
@@ -60,7 +62,9 @@ available, say so and stop: without the validator, no triage counts (rule 6).
    package ships to production or is development-only, whether the vulnerable function
    is called and with what data, and whether the fix is a patch or minor (safe) or a
    major (needs a PR with tests). A `kev` field means the CVE is in the CISA KEV
-   catalog: fix it first, and use its `dueDate` as the deadline benchmark.
+   catalog: fix it first, and use its `dueDate` as the deadline benchmark. If
+   `kevCoverage.complete` is false, say so in the summary, list the unresolved
+   advisories and ask for a new collection.
 4. **Group** findings that are the same problem (two rules on one line, several
    advisories fixed by the same version) under one lowercase, hyphenated `group`.
 5. **Decide** each finding with the fields in `src/triage/schema.ts`:

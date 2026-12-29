@@ -19,8 +19,9 @@ export interface Location {
 /** A CVE of the finding listed in the CISA KEV catalog (exploited in the wild). */
 export interface KevMatch {
   cve: string;
+  /** Empty when the feed has no valid calendar date. */
   dateAdded: string;
-  /** Remediation deadline CISA sets for US federal agencies; a useful benchmark. */
+  /** Remediation deadline CISA sets for US federal agencies; a useful benchmark. Empty when not a valid date. */
   dueDate: string;
   /** CISA reports known use in ransomware campaigns. */
   ransomware: boolean;
@@ -45,6 +46,20 @@ export interface Finding {
   cves?: string[];
   /** Present when one of the CVEs is in the CISA KEV catalog. */
   kev?: KevMatch;
+  /** The GHSA -> CVE lookup did not work: whether the finding is in the KEV catalog is unknown. */
+  kevUnresolved?: true;
+}
+
+/** How much of the GHSA -> CVE resolution worked, counted in distinct advisories. */
+export interface KevCoverage {
+  /** False when at least one advisory was not resolved. */
+  complete: boolean;
+  advisories: number;
+  withCve: number;
+  /** Checked, and the advisory has no CVE. This is a valid answer, not a failure. */
+  withoutCve: number;
+  /** GHSA identifiers whose lookup failed or never ran. */
+  unresolved: string[];
 }
 
 export interface Collection {
@@ -54,6 +69,8 @@ export interface Collection {
   tools: Tool[];
   /** KEV catalog version used to mark the findings, when one was given. */
   kevCatalog?: string;
+  /** Present with `kevCatalog`: whether absence of a KEV mark can be trusted. */
+  kevCoverage?: KevCoverage;
   findings: Finding[];
 }
 

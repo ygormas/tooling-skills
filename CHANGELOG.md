@@ -5,6 +5,12 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Corrigido
+
+- `security-alert-triage`: falha na consulta de CVE deixa de parecer ausência no catálogo
+  CISA KEV. O alerta fica com situação desconhecida e exige uma pessoa (regra R9). Datas
+  impossíveis do catálogo são descartadas. Reinstale a skill depois da release (PRO-243).
+
 ## [3.2.0] - 2026-12-28
 
 Reinstale só a `security-alert-triage`. As outras nove não mudaram.

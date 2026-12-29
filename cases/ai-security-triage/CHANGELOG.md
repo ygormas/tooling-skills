@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A failed OSV lookup no longer looks like "not in the KEV catalog" (PRO-243, M1).
+  `aliases.ts` separates advisories without a CVE from failed lookups and exits with
+  status 3 when any failed. The collection reports `kevCoverage`, marks the affected
+  findings `kevUnresolved`, and R9 keeps them at least high unless they go to a person.
+  The `collect` workflow publishes the findings and then fails.
+- Impossible calendar dates in the KEV feed (such as 2099-02-31) are dropped. The CVE
+  stays in the catalog and keeps protecting its findings (PRO-243, M2).
+
 ## [0.4.0] - 2026-12-28
 
 Released with `tooling-skills` v3.2.0.

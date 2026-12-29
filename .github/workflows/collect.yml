@@ -46,10 +46,18 @@ jobs:
             --config p/default --config p/javascript --config p/nodejsscan --config p/secrets lab || true
           (cd lab/sample-app && npm audit --json > ../../reports/npm-audit.json || true)
       - name: Known exploited vulnerabilities (CISA KEV) and GHSA -> CVE aliases (OSV)
+        id: kev
         run: |
           curl -sSfL --max-time 60 -o reports/kev.json \
             https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
-          node src/cli/aliases.ts --npm-audit reports/npm-audit.json --out reports/aliases.json
+          node src/cli/aliases.ts --npm-audit reports/npm-audit.json --out reports/aliases.json || status=$?
+          # 3 = some OSV lookups failed. The findings are still published, marked as
+          # unresolved, and the last step fails the run. Any other error stops here.
+          if [ "${status:-0}" -eq 3 ]; then
+            echo "incomplete=true" >> "$GITHUB_OUTPUT"
+          elif [ "${status:-0}" -ne 0 ]; then
+            exit "$status"
+          fi
       - name: Normalize
         env:
           SCANNED_REPOSITORY: ${{ github.repository }}/cases/ai-security-triage/lab
@@ -64,3 +72,8 @@ jobs:
             cases/ai-security-triage/findings.json
             cases/ai-security-triage/reports/
           retention-days: 30
+      - name: Fail when the KEV coverage is incomplete
+        if: steps.kev.outputs.incomplete == 'true'
+        run: |
+          echo "::error::OSV lookups failed: KEV status unknown for part of the findings. See kevCoverage in findings.json and run collect again."
+          exit 1

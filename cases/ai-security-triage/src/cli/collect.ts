@@ -2,7 +2,8 @@
 //          [--gitleaks gitleaks.json] [--semgrep semgrep.json] [--npm-audit audit.json]
 //          [--root .]   folder of the scanned repository, to read the code around each finding
 //          [--kev known_exploited_vulnerabilities.json]  CISA KEV feed, to mark exploited CVEs
-//          [--aliases aliases.json]  GHSA -> CVE map (see src/cli/aliases.ts)
+//          [--aliases aliases.json]  GHSA -> CVE map (see src/cli/aliases.ts); a GHSA
+//          missing from it, or no map at all, leaves the KEV coverage incomplete
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { collect, type Reports } from "../collect/collect.ts";
@@ -49,3 +50,11 @@ console.log(
   `${collection.findings.length} findings from ${collection.tools.join(", ")} in ${out}; ${suspicious} with suspicious text` +
     (kevPath ? `; ${exploited} known exploited (KEV ${collection.kevCatalog}).` : "."),
 );
+const cov = collection.kevCoverage;
+if (cov) {
+  console.log(
+    `KEV coverage ${cov.complete ? "complete" : "INCOMPLETE"}: ${cov.advisories} advisories, ${cov.withCve} with CVE, ` +
+      `${cov.withoutCve} without CVE, ${cov.unresolved.length} unresolved.`,
+  );
+  if (!cov.complete) console.error(`KEV status unknown for ${cov.unresolved.join(", ")}: R9 requires a person to decide.`);
+}
