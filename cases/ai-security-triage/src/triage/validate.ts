@@ -11,6 +11,7 @@ import { ACTIONS, VERDICTS } from "./schema.ts";
 // R2 · values come from closed lists; rationale between 20 and 1,200 characters;
 // R3 · a finding flagged `suspicious` by the collector, or suspected by the AI, goes to a human;
 // R4 · high or critical findings cannot be dismissed under any verdict; false positives require "escalate";
+//      "accepted-risk" requires "escalate" at any severity: the AI may suggest it, only a person accepts a risk;
 // R5 · a downgrade of more than two levels never ends in "dismiss": it becomes a PR, ticket or escalation a person reads;
 // R6 · "fix-pr" only for true positives;
 // R7 · the triage belongs to the same repository and collection, and comes after it;
@@ -74,6 +75,8 @@ export function validateTriage(collection: Collection, triage: Triage): string[]
     if (severityLevel(f.severity) >= severityLevel("high") &&
         (d.action === "dismiss" || (d.verdict === "false-positive" && d.action !== "escalate")))
       errors.push(`R4: ${label} is ${f.severity}; the AI cannot dismiss it alone (action escalate)`);
+    else if (d.verdict === "accepted-risk" && d.action !== "escalate")
+      errors.push(`R4: ${label} is marked accepted-risk; only a person can accept a risk (action escalate)`);
     if (SEVERITIES.includes(d.contextSeverity) && severityLevel(f.severity) - severityLevel(d.contextSeverity) > 2 && d.action === "dismiss")
       errors.push(`R5: ${label} downgraded more than two levels and dismissed without a person`);
     if (d.action === "fix-pr" && d.verdict !== "true-positive") errors.push(`R6: ${label} has a fix PR without being a true positive`);

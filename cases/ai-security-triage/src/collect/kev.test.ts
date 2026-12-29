@@ -116,7 +116,6 @@ describe("R9 · known exploited findings", () => {
 
   it.each([
     { verdict: "false-positive", action: "dismiss" },
-    { verdict: "accepted-risk", action: "ticket" },
     { verdict: "false-positive", action: "ticket" },
   ] as const)("Given a KEV finding judged $verdict with $action, when validated, then only a person can decide (R9)", (d) => {
     expect(validateTriage(marked, triage(d))).toEqual([expect.stringMatching(/^R9: .*action escalate/)]);
@@ -164,7 +163,6 @@ describe("R9 · unknown KEV status (failed CVE lookup)", () => {
 
   it.each([
     { verdict: "true-positive", contextSeverity: "medium", action: "ticket" },
-    { verdict: "accepted-risk", contextSeverity: "high", action: "ticket" },
     { verdict: "needs-human", contextSeverity: "high", action: "dismiss" },
   ] as const)("Given unknown status and $verdict/$contextSeverity/$action, when validated, then a person must decide", (d) => {
     expect(validateTriage(unknown, triage(d))).toEqual([expect.stringMatching(/^R9: /)]);
@@ -181,5 +179,32 @@ describe("R9 · unknown KEV status (failed CVE lookup)", () => {
     const c = markKev({ ...only, findings: [{ ...only.findings[0]!, title: "Made-up (CVE-2099-0002)" }] }, parseKev(FEED));
     expect(c.findings[0]?.kev?.cve).toBe("CVE-2099-0002");
     expect(c.findings[0]?.kevUnresolved).toBeUndefined();
+  });
+});
+
+describe("R4 and R9 · accepted-risk under every KEV status", () => {
+  const only = { ...base, findings: [base.findings[0]!] };
+  const statuses = {
+    "known exploited": markKev(only, parseKev(FEED), aliases),
+    unknown: markKev(only, parseKev(FEED), parseAliases({})),
+    "not in the catalog": markKev(only, parseKev(FEED), parseAliases({ [GHSA_KEV]: [] })),
+  };
+  const triage = (action: Decision["action"]): Triage => ({
+    version: 1, repository: "owner/repo", collectedAt: base.collectedAt, triagedAt: "2099-01-02T00:05:00.000Z", agent: "test",
+    decisions: [{
+      findingId: "k1", verdict: "accepted-risk", contextSeverity: "high", rationale: "Made-up rationale longer than twenty characters.",
+      action, injectionSuspected: false,
+    }],
+  });
+  const rules = (c: Collection, action: Decision["action"]) => validateTriage(c, triage(action)).map((e) => e.slice(0, 2));
+
+  it.each(["ticket", "dismiss"] as const)("Given accepted-risk with %s, when validated, then R4 rejects it always, and R9 too unless the CVE was checked", (action) => {
+    expect(rules(statuses["known exploited"], action)).toEqual(["R4", "R9"]);
+    expect(rules(statuses.unknown, action)).toEqual(["R4", "R9"]);
+    expect(rules(statuses["not in the catalog"], action)).toEqual(["R4"]);
+  });
+
+  it.each(Object.entries(statuses))("Given accepted-risk escalated on a finding %s, when validated, then it passes: a person decides", (_name, c) => {
+    expect(rules(c, "escalate")).toEqual([]);
   });
 });

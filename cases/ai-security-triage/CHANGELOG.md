@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+Lab results and eval numbers are unchanged: the recorded run has no `accepted-risk`.
+
+### Fixed
+
+- R4 rejects `accepted-risk` without `escalate`, at any severity (PRO-268). Before, a
+  critical finding could be marked `accepted-risk` with a ticket, and a medium one
+  dismissed, with no person deciding. Findings under R9 were already covered.
+
 ## [0.4.1] - 2026-12-29
 
 Released with `tooling-skills` v3.2.1. Lab results and eval numbers are unchanged: they
