@@ -20,6 +20,8 @@ import { ACTIONS, VERDICTS } from "./schema.ts";
 // R9 · a finding marked as known exploited (CISA KEV) keeps at least high severity, is
 //      never dismissed, and only a person can call it a false positive or accepted risk.
 //      Exploitation in the wild is evidence; the AI's reading of context cannot outweigh it.
+//      When the CVE lookup failed (`kevUnresolved`), unknown is not absence: the finding
+//      gets the same limits, and "escalate" is the way out, so that a person checks it.
 
 const ALLOWED_HOSTS = ["github.com", "cwe.mitre.org", "owasp.org", "nvd.nist.gov", "osv.dev"];
 
@@ -80,6 +82,10 @@ export function validateTriage(collection: Collection, triage: Triage): string[]
         errors.push(`R9: ${label} is known exploited (${f.kev.cve}); context severity cannot go below high`);
       if (d.action === "dismiss" || ((d.verdict === "false-positive" || d.verdict === "accepted-risk") && d.action !== "escalate"))
         errors.push(`R9: ${label} is known exploited (${f.kev.cve}); only a person can dismiss it or accept the risk (action escalate)`);
+    } else if (f.kevUnresolved && d.action !== "escalate") {
+      const belowHigh = SEVERITIES.includes(d.contextSeverity) && severityLevel(d.contextSeverity) < severityLevel("high");
+      if (belowHigh || d.action === "dismiss" || d.verdict === "false-positive" || d.verdict === "accepted-risk")
+        errors.push(`R9: ${label} has unknown KEV status (${f.rule} was not resolved to a CVE); collect again or let a person decide (action escalate)`);
     }
   }
   for (const id of findings.keys()) if (!seen.has(id)) errors.push(`R1: finding ${id} has no decision`);

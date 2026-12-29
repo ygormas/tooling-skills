@@ -22,7 +22,7 @@ Top 10 for Agentic Applications, ASVS 5.0) and the Brazilian LGPD.
 | C8 | Agent as a non-human identity with least privilege | `docs/threat-model.md`, observed refusals | GOVERN 2.1, MANAGE 2.4 | A.3.2, A.4 | 7.2.5, 8.6.1 | 6.8 |
 | C9 | Supply chain hardening | Actions pinned by SHA, binary SHA-256 check, Dependabot cooldown | GOVERN 6.1 | A.10 | 6.3.2, 6.3.3 | 16.4, 16.5 |
 | C10 | Measured performance against an answer key, with limits stated | `lab/answer-key.json`, `lab/results/measurement.json`, `docs/triage-runs/` | MEASURE 1.1, MEASURE 2.3, MEASURE 4.1 | A.6.2.4 | 12.3.1 | 7.1 |
-| C12 | Threat intelligence sets a floor on AI judgment: CVEs exploited in the wild (CISA KEV) stay at least high and only a person can dismiss them | `src/collect/kev.ts`, R9, `src/collect/kev.test.ts`; weekly `collect` workflow pulls the KEV feed | MAP 5.1, MEASURE 2.7 | A.6.2.4 | 6.3.1, 6.3.3 | 7.2, 7.7 |
+| C12 | Threat intelligence sets a floor on AI judgment: CVEs exploited in the wild (CISA KEV) stay at least high and only a person can dismiss them | `src/collect/kev.ts`, R9, `src/collect/kev.test.ts`; a failed CVE lookup counts as unknown, not as absence (`src/collect/osv.test.ts`); weekly `collect` workflow pulls the KEV feed | MAP 5.1, MEASURE 2.7 | A.6.2.4 | 6.3.1, 6.3.3 | 7.2, 7.7 |
 | C11 | Traceability of each AI decision | `triage.json` (agent, skill version, timestamps); commit trailers | GOVERN 4.2, MANAGE 4.1 | A.6.2.8 | 10.2.1 | 8.2 |
 | C12 | Threat model of the AI system, reviewed with it | `docs/threat-model.md` | MAP 5.1 | A.5 | 12.3.1 | 16.14 |
 | C13 | Coordinated vulnerability disclosure | `SECURITY.md`, private reporting | MANAGE 4.3 | A.8 | 6.3.1 | 16.2 |

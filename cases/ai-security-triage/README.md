@@ -63,7 +63,7 @@ flowchart LR
 | open fix PRs and tickets | dismiss a finding it downgraded by more than two levels (R5) |
 | escalate to a person | repeat a secret in any output |
 | link to advisories | embed images, HTML or links that could exfiltrate data (R8) |
-| prioritize a known exploited CVE (CISA KEV) | downgrade a known exploited finding below high, dismiss it or accept its risk (R9) |
+| prioritize a known exploited CVE (CISA KEV) | downgrade a known exploited finding below high, dismiss it or accept its risk (R9); the same applies when its KEV status is unknown, unless it escalates |
 
 Rules R1 to R9 live in [`src/triage/validate.ts`](src/triage/validate.ts), each with
 tests. The [threat model](docs/threat-model.md) maps them to STRIDE, the OWASP Top 10

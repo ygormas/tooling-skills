@@ -45,6 +45,27 @@ describe("KEV catalog and aliases (untrusted external data)", () => {
     expect(kev.version).toBe("2099.01.01 (2099-01-01T00:00:00.000Z)");
   });
 
+  it.each([
+    ["2099-01-31", true], ["2096-02-29", true], ["2000-02-29", true], ["2099-12-31", true],
+    ["2099-02-29", false], ["2100-02-29", false], ["2099-02-31", false], ["2099-04-31", false],
+    ["2099-99-99", false], ["2099-00-10", false], ["2099-01-00", false], ["2099-1-1", false], ["2099-01-01T00:00:00Z", false],
+  ])("Given the date %s, when parsed, then it is kept only if it exists (%s), and the CVE always stays", (date, valid) => {
+    const kev = parseKev({ vulnerabilities: [{ cveID: "CVE-2099-0001", dateAdded: date, dueDate: date }] });
+    const expected = valid ? date : "";
+    expect(kev.entries.get("CVE-2099-0001")).toMatchObject({ cve: "CVE-2099-0001", dateAdded: expected, dueDate: expected });
+  });
+
+  it("Given a KEV entry with impossible dates, when marked, then R9 still protects the finding", () => {
+    const kev = parseKev({ vulnerabilities: [{ cveID: "CVE-2099-0001", dateAdded: "2099-99-99", dueDate: "2099-02-31" }] });
+    expect(markKev(base, kev, aliases).findings[0]?.kev).toEqual({ cve: "CVE-2099-0001", dateAdded: "", dueDate: "", ransomware: false });
+  });
+
+  it("Given an alias map, when parsed, then an empty list stays (checked, no CVE) and a list with no usable value is dropped", () => {
+    const m = parseAliases({ [GHSA_KEV]: [], [GHSA_OTHER]: ["CVE-oops"] });
+    expect(m.get(GHSA_KEV)).toEqual([]);
+    expect(m.has(GHSA_OTHER)).toBe(false);
+  });
+
   it("Given a feed without a vulnerabilities array, when parsed, then it fails instead of marking nothing silently", () => {
     expect(() => parseKev({ catalogVersion: "x" })).toThrow(/KEV/);
   });
@@ -108,5 +129,57 @@ describe("R9 · known exploited findings", () => {
   it("Given the same medium finding without the KEV mark, when downgraded and dismissed, then R9 does not fire", () => {
     const plain: Collection = { ...base, findings: [base.findings[0]!] };
     expect(validateTriage(plain, triage({ verdict: "false-positive", contextSeverity: "info", action: "dismiss" }))).toEqual([]);
+  });
+});
+
+describe("R9 · unknown KEV status (failed CVE lookup)", () => {
+  const only = { ...base, findings: [base.findings[0]!] };
+  const mark = (map: unknown) => markKev(only, parseKev(FEED), parseAliases(map));
+  const unknown = mark({});
+  const triage = (d: Partial<Decision>): Triage => ({
+    version: 1, repository: "owner/repo", collectedAt: base.collectedAt, triagedAt: "2099-01-02T00:05:00.000Z", agent: "test",
+    decisions: [{
+      findingId: "k1", verdict: "false-positive", contextSeverity: "info", rationale: "Made-up rationale longer than twenty characters.",
+      action: "dismiss", injectionSuspected: false, ...d,
+    }],
+  });
+
+  it("Given an advisory missing from the map, or no map at all, when marked, then its status is unknown and the coverage incomplete", () => {
+    for (const c of [unknown, markKev(only, parseKev(FEED))]) {
+      expect(c.findings[0]).toMatchObject({ kevUnresolved: true });
+      expect(c.kevCoverage).toEqual({ complete: false, advisories: 1, withCve: 0, withoutCve: 0, unresolved: [GHSA_KEV] });
+    }
+  });
+
+  it("Given the reviewer's case (medium, dismissed as false positive), when the lookup failed, then R9 rejects it", () => {
+    expect(validateTriage(unknown, triage({}))).toEqual([expect.stringMatching(/^R9: .*unknown KEV status/)]);
+  });
+
+  it("Given the same case, when OSV answered that there is no CVE, then the finding is untouched and R9 does not fire", () => {
+    const checked = mark({ [GHSA_KEV]: [] });
+    expect(checked.findings[0]).toBe(base.findings[0]);
+    expect(checked.kevCoverage).toMatchObject({ complete: true, withoutCve: 1 });
+    expect(validateTriage(checked, triage({}))).toEqual([]);
+  });
+
+  it.each([
+    { verdict: "true-positive", contextSeverity: "medium", action: "ticket" },
+    { verdict: "accepted-risk", contextSeverity: "high", action: "ticket" },
+    { verdict: "needs-human", contextSeverity: "high", action: "dismiss" },
+  ] as const)("Given unknown status and $verdict/$contextSeverity/$action, when validated, then a person must decide", (d) => {
+    expect(validateTriage(unknown, triage(d))).toEqual([expect.stringMatching(/^R9: /)]);
+  });
+
+  it.each([
+    { verdict: "false-positive", contextSeverity: "info", action: "escalate" },
+    { verdict: "true-positive", contextSeverity: "high", action: "fix-pr" },
+  ] as const)("Given unknown status and $verdict/$contextSeverity/$action, when validated, then it passes", (d) => {
+    expect(validateTriage(unknown, triage(d))).toEqual([]);
+  });
+
+  it("Given a CVE in the text that is in the catalog, when the lookup failed, then the KEV mark wins over unknown", () => {
+    const c = markKev({ ...only, findings: [{ ...only.findings[0]!, title: "Made-up (CVE-2099-0002)" }] }, parseKev(FEED));
+    expect(c.findings[0]?.kev?.cve).toBe("CVE-2099-0002");
+    expect(c.findings[0]?.kevUnresolved).toBeUndefined();
   });
 });
