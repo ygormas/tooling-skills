@@ -11,6 +11,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   status 3 when any failed. The collection reports `kevCoverage`, marks the affected
   findings `kevUnresolved`, and R9 keeps them at least high unless they go to a person.
   The `collect` workflow publishes the findings and then fails.
+- An OSV answer whose `aliases` list has an element that is not a string, or a malformed
+  CVE in any letter case, counts as a failed lookup instead of "no CVE" (PRO-243, M1.1).
 - Impossible calendar dates in the KEV feed (such as 2099-02-31) are dropped. The CVE
   stays in the catalog and keeps protecting its findings (PRO-243, M2).
 

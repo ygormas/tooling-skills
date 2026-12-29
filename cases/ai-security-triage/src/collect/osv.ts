@@ -31,11 +31,15 @@ export async function lookupAliases(ids: readonly string[], fetchFn: typeof fetc
   return out;
 }
 
-/** OSV leaves `aliases` out when there is none. Any other unexpected shape is a failure. */
+/**
+ * OSV leaves `aliases` out when there is none. Any other unexpected shape is a failure,
+ * element by element: dropping a bad one would turn a malformed answer into "no CVE".
+ */
 function cvesInAnswer(id: string, body: unknown): string[] {
   const { id: answered, aliases = [] } = (body ?? {}) as { id?: unknown; aliases?: unknown };
   if (answered !== id || !Array.isArray(aliases)) throw new TypeError("malformed OSV answer");
-  const cves = aliases.filter((a): a is string => typeof a === "string" && a.startsWith("CVE-"));
+  if (!aliases.every((a): a is string => typeof a === "string")) throw new TypeError("malformed alias in OSV answer");
+  const cves = aliases.filter((a) => /^\s*CVE/i.test(a));
   if (cves.some((c) => !CVE.test(c))) throw new TypeError("malformed CVE in OSV answer");
   return cves;
 }

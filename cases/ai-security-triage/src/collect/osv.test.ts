@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lookupAliases } from "./osv.ts";
 import type { Collection } from "./schema.ts";
+import type { Triage } from "../triage/schema.ts";
+import { validateTriage } from "../triage/validate.ts";
 
 // Made-up identifiers only, and no network: fetch is always replaced.
 const A = "GHSA-2222-3333-4444";
@@ -40,7 +42,13 @@ describe("OSV alias lookup", () => {
     ["a null body", { text: "null" }],
     ["an answer about another advisory", { body: { id: B, aliases: ["CVE-2099-0001"] } }],
     ["aliases that are not a list", { body: { id: A, aliases: "CVE-2099-0001" } }],
+    ["null aliases", { body: { id: A, aliases: null } }],
+    ["a null alias", { body: { id: A, aliases: [null] } }],
+    ["a numeric alias", { body: { id: A, aliases: [123] } }],
+    ["an object alias", { body: { id: A, aliases: [{}] } }],
+    ["a valid CVE next to a null alias", { body: { id: A, aliases: ["CVE-2099-9999", null] } }],
     ["a malformed CVE", { body: { id: A, aliases: ["CVE-oops"] } }],
+    ["a CVE in the wrong case", { body: { id: A, aliases: ["cve-2099-0001"] } }],
   ])("Given %s, when looked up, then the advisory failed instead of looking checked", async (_, answer) => {
     const r = await lookupAliases([A], fakeFetch({ [A]: answer }));
     expect(r.aliases).toEqual({});
@@ -81,6 +89,29 @@ describe("aliases.ts and collect.ts, run as in the workflow", () => {
     expect(r.collection.kevCoverage).toMatchObject({ complete: false, advisories: 21 });
     expect(r.collection.findings.every((f) => f.kevUnresolved)).toBe(true);
   });
+
+  it.each(["[null]", "[123]", "[{}]", '["CVE-2099-9999", null]'])(
+    "Given aliases %s in every answer, when collected, then the CLI exits with 3 and R9 rejects dismissing the findings", (aliases) => {
+      const r = run(`Response.json({ id, aliases: ${aliases} })`);
+      expect(r.aliases.status).toBe(3);
+      expect(r.aliases.stdout).toContain("0 of 21 advisories checked");
+      expect(r.collection.kevCoverage).toMatchObject({ complete: false, withCve: 0, withoutCve: 0 });
+      expect(r.collection.kevCoverage?.unresolved).toHaveLength(21);
+      expect(r.collection.findings.every((f) => f.kevUnresolved)).toBe(true);
+
+      const medium = r.collection.findings.filter((f) => f.severity === "medium");
+      expect(medium.length).toBeGreaterThan(0);
+      const triage: Triage = {
+        version: 1, repository: "owner/repo", collectedAt: r.collection.collectedAt, triagedAt: r.collection.collectedAt, agent: "test",
+        decisions: medium.map((f) => ({
+          findingId: f.id, verdict: "false-positive", contextSeverity: "info", action: "dismiss",
+          rationale: "Made-up rationale longer than twenty characters.", injectionSuspected: false,
+        })),
+      };
+      const errors = validateTriage({ ...r.collection, findings: medium }, triage);
+      expect(errors).toHaveLength(medium.length);
+      expect(errors.every((e) => /^R9: .*unknown KEV status/.test(e))).toBe(true);
+    });
 
   it("Given one failure among valid answers, when collected, then only that advisory is unresolved", () => {
     const r = run(`n === 1 ? new Response("", { status: 503 }) : Response.json({ id })`);
