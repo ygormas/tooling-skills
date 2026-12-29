@@ -5,6 +5,8 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [3.2.2] - 2026-12-29
+
 Reinstale só a `security-alert-triage`. As outras nove não mudaram.
 
 ### Corrigido
