@@ -55,7 +55,7 @@ Responda de cima para baixo; o primeiro "sim" define a trilha (`STANDARDS.md` §
 | Nenhuma das anteriores | P · Leve |
 
 Nível ASVS: tratou dado de terceiro, dinheiro ou credencial, é **L2**; senão, **L1**.
-A trilha só sobe: se a Fase 2 revelar algo novo, ela sobe e o portfólio é corrigido.
+A trilha só sobe: se a Fase 2 revelar algo novo, ela sobe e o registro no Linear é corrigido.
 
 Registre no parecer qual pergunta decidiu a trilha. É o que o usuário confere.
 
@@ -151,11 +151,11 @@ preenchido, como custo de oportunidade), sem contingência de venda. Para origem
 
 Feche o parecer na conversa com a recomendação e peça a decisão. Três saídas:
 
-| Decisão | Ficha | Portfólio |
+| Decisão | Ficha | Linear |
 |---|---|---|
-| Seguir | Decisão, motivo, data e próximo passo (repositório e Fase 2) | Fase `2 Definição`, Último portão `G1 · AAAA-MM-DD`, Situação `ativo` |
-| Ajustar | O que precisa mudar e quem responde | Fase `1 Concepção`, Último portão `—`, Situação `ativo` |
-| Arquivar | O motivo, por escrito | Fase `1 Concepção`, Último portão `—`, Situação `arquivado` |
+| Seguir | Decisão, motivo, data e próximo passo (repositório e Fase 2) | Card vinculado ao projeto, fase `2 Definição`, último portão `G1 · AAAA-MM-DD`, status autorizado conforme §18.3 |
+| Ajustar | O que precisa mudar e quem responde | Card aberto, fase `1 Concepção`, decisão e data sem declarar G1 aprovado |
+| Arquivar | O motivo, por escrito | Card encerrado com motivo e data; projeto existente `Canceled`, com atualização de motivo |
 
 Ideia arquivada com motivo vira aprendizado; ideia esquecida vira retrabalho. Nunca
 arquive sem motivo escrito.
