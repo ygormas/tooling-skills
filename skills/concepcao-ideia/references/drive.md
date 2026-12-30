@@ -9,7 +9,7 @@ Google, leia a skill de Google Workspace da sua plataforma, se houver (no Claude
 
 ```
 Projetos/
-  Portfólio de projetos               planilha, aba "Portfólio": uma linha por ideia
+  Portfólio de projetos               histórico congelado, somente leitura
   Parâmetros do processo              planilha, abas "Comercial" e "Formulário"
   Conte sua ideia                     Google Forms (criado pelo script)
   Respostas do formulário de ideias   planilha, aba "Respostas" (ligada ao formulário)
@@ -22,8 +22,7 @@ depois os arquivos com `parentId = '<id da pasta>'`. Nenhum ID fica gravado na
 skill. Se a busca devolver mais de um item com o mesmo nome, pare e pergunte qual é
 o certo.
 
-Se `Projetos`, o portfólio ou os parâmetros não existirem, recrie-os com a estrutura
-desta página e diga ao usuário que criou. O formulário e a planilha de respostas só
+Se Projetos ou parâmetros faltarem, informe e siga estrutura autorizada. Se histórico faltar, solicite reconciliação ao dono antes de reservar ID; não recrie. O formulário e a planilha de respostas só
 nascem pelo script (`references/formulario.md`).
 
 ## Pasta do projeto
@@ -48,43 +47,11 @@ chamadas: a pasta do projeto e as cinco subpastas.
 
 Formato `AAAA-NNN`, sequencial no ano: `2026-001`, `2026-002`.
 
-1. Leia `'Portfólio'!A:A` com `get_values`.
-2. Pegue os IDs do ano corrente, o maior número, e some um. Sem nenhum no ano,
-   comece em `001`.
-3. Grave a linha do portfólio **antes** de criar a pasta. A linha é a reserva do ID:
-   se a criação da pasta falhar, a linha existe e é corrigida; nunca o contrário.
-
-Um ID nunca é reaproveitado, nem quando a ideia é arquivada.
+Conforme STANDARDS §17.2, consulte maior ID do ano em cards e projetos do Linear, inclusive cancelados e arquivados, e histórico congelado. Proponha próximo ID; só reserve no título do card de entrada após autorização do dono, que serializa reservas entre agentes. Reconfira antes de gravar; se ocupado, solicite nova autorização. Leia de volta o card antes de criar pasta. Nunca reutilize ID.
 
 ## Portfólio de projetos
 
-Aba `Portfólio`, colunas fixas (`STANDARDS.md` §17.2). Origem, trilha, fase e
-situação têm lista suspensa: escreva exatamente um dos valores.
-
-| Coluna | Valor |
-|---|---|
-| A · ID | `'2026-001` (com apóstrofo: sem ele o Sheets pode converter) |
-| B · Projeto | nome em português |
-| C · Origem | `própria` · `produto` · `cliente` |
-| D · Dono da ideia | nome de quem decide pelo lado do negócio |
-| E · Trilha | `P` · `M` · `G` (vazio até a classificação) |
-| F · Fase | `1 Concepção` · `2 Definição` · `3 Construção` · `4 Entrega e operação` |
-| G · Último portão | `—` até o primeiro portão; depois `G1 · 2026-10-01` |
-| H · Situação | `ativo` · `pausado` · `arquivado` |
-| I · Pasta | link da pasta do projeto |
-| J · Repositório | link, quando existir |
-| K · Atualizado | data `AAAA-MM-DD` |
-
-- **Nova linha:** **não use `append_values`.** Ele insere uma linha nova acima das
-  que já estão formatadas, e a linha inserida nasce sem lista suspensa e sem o formato
-  de data e de texto. Em vez disso: leia `'Portfólio'!A:A`, a primeira linha vazia é o
-  número de linhas lidas mais um, e escreva com `update_values` em
-  `'Portfólio'!A<n>:K<n>`. Essa linha já tem o formato e as listas.
-- **Atualizar uma linha:** leia `'Portfólio'!A:K`, ache a linha pelo ID na coluna A,
-  e escreva com `update_values` só as células que mudam, mais a coluna K. Releia a
-  aba logo antes de escrever; outra sessão pode ter acrescentado linhas.
-- **Confira depois de escrever:** leia a linha de volta e veja se o ID saiu como
-  texto (`2026-001`) e não como número ou data.
+Linear é fonte oficial desde captura. Histórico congelado: nunca criar, editar, reparar ou acrescentar linhas. Exportações são arquivos novos datados. Origem, dono e trilha na descrição do card e depois do projeto; fase e último portão com data na descrição até existir etiqueta Etapa; status no projeto; links de pasta e repositório nos links do projeto. Antes do G1, mantenha dados no card. Não exponha conteúdo individual de PDI.
 
 ## Parâmetros do processo
 
@@ -122,8 +89,7 @@ editar uma ficha recém-criada pelo Drive, na mesma conta. Cada conector tem a s
 própria autorização, e a do Docs só cobre documentos abertos ou criados por ele; e
 ele não cria documentos. Por isso:
 
-- A **planilha** (portfólio) é o único registro que muda durante o caminho: o
-  conector do Sheets edita no lugar.
+- O card no Linear muda durante o caminho; histórico nunca é editado.
 - A **Ficha da Ideia** e o **parecer** são criados **uma vez, depois da decisão do
   G1**, já completos. Antes disso, são rascunho na conversa.
 - Uma revisão posterior vira arquivo novo (`Ficha da Ideia — revisão 2`), e o
@@ -138,10 +104,6 @@ teste num documento descartável antes de mudar o fluxo.
 - **Nome de aba imprevisível:** planilha nova criada vazia pelo conector nasce com a
   aba `Página1`; criada por upload de CSV, nasce com `Untitled`. Nunca `Sheet1`. Leia
   `sheets.properties` antes de escrever numa planilha nova.
-- **`append_values` perde formato e validação:** ver "Nova linha" acima. Se uma linha
-  já entrou assim, copie da linha de baixo com `update_spreadsheet` e `copyPaste`, em
-  **duas** chamadas: `PASTE_FORMAT` e depois `PASTE_DATA_VALIDATION`. O
-  `PASTE_FORMAT` sozinho não leva a lista suspensa.
 - **Fórmula em planilha `pt_BR` usa ponto e vírgula:** `=IF(A2="";0;B2)`. Com
   vírgula, a célula vira `#ERROR!`. Os nomes das funções continuam em inglês. Leia
   `properties.locale` antes de escrever fórmula.
