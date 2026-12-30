@@ -5,6 +5,10 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Alterado
+
+- `concepcao-ideia`: captura, reserva de ID e decisões G1 no Linear; histórico congelado conforme STANDARDS 3.6 (PRO-239). Reinstalar a skill completa após release.
+
 ## [3.2.2] - 2026-12-29
 
 Reinstale só a `security-alert-triage`. As outras nove não mudaram.
