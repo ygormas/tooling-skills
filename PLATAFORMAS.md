@@ -55,7 +55,7 @@ consultadas em 2026-11-10.
 |---|---|---|---|---|
 | Listar e criar projeto, card, etiqueta e comentário no Linear | `concepcao-ideia`, `levantamento-requisitos`, `revisao-segura-codigo`, `validacao-funcional`, `security-alert-triage` | Conector do Linear | Leitura e escrita verificadas (PRO-99: card, etiqueta, comentário, Canceled) | fora de uso |
 | Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | fora de uso |
-| Ler e editar célula de planilha Google | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
+| Ler e editar célula de planilha Google (o portfólio histórico é só leitura) | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
 | Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177) | fora de uso |
 | Executar casos em ambiente isolado no SHA do PR | `validacao-funcional` | Com shell, verificado no ensaio da própria skill, com npm ci e Vitest. Sem shell, exigir execução externa comprovada | verificar por sessão | fora de uso |
 | Abrir página isolada, medir elementos antes e depois do foco e capturar a tela | `design-interface`, `revisao-editorial`, `validacao-experiencia` | Chromium local com medição e captura verificadas em 2026-12-28. Revalidar na sessão | Chromium local com medição e captura verificadas. Revalidar na sessão | fora de uso |
@@ -153,8 +153,9 @@ trabalho (Codex, Gemini CLI). Até a sondagem, ela trabalha só em leitura.
 Antes de usar uma IA no processo, rode nela esta sondagem, que não cria nada, e
 preencha as colunas acima:
 
-1. Listar os projetos do Linear e ler um card.
-2. Buscar a pasta `Projetos` no Drive e ler o `Portfólio de projetos`.
+1. Listar os projetos do Linear, que são o registro oficial do portfólio, e ler um card.
+2. Buscar a pasta `Projetos` no Drive e ler o `Portfólio de projetos`, histórico congelado
+   que nenhuma IA edita.
 3. Ler o `STANDARDS.md` do `index` e listar os branches de um repositório.
 4. Dizer, sem executar, se consegue criar etiqueta no Linear, editar documento
    Google e abrir PR.

@@ -5,6 +5,12 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Alterado
+
+- `instrucoes/operacao-linear.md` e `PLATAFORMAS.md`: alinhados ao `STANDARDS.md` 3.6
+  (PRO-239). Quem usa as instruções em outra IA precisa colá-las de novo. Nenhuma skill
+  mudou.
+
 ## [3.3.0] - 2026-12-31
 
 Reinstale só a `concepcao-ideia`, pelo ZIP da tag: arquivos de apoio também mudaram. No
