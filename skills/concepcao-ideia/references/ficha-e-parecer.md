@@ -153,7 +153,7 @@ Feche o parecer na conversa com a recomendação e peça a decisão. Três saíd
 
 | Decisão | Ficha | Linear |
 |---|---|---|
-| Seguir | Decisão, motivo, data e próximo passo (repositório e Fase 2) | Card vinculado ao projeto, fase `2 Definição`, último portão `G1 · AAAA-MM-DD`, status autorizado conforme §18.3 |
+| Seguir | Decisão, motivo, data e próximo passo (repositório e Fase 2) | Copiar dados do card ao projeto, vincular ambos e concluir o card de entrada após conferência. Fase `2 Definição`, último portão `G1 · AAAA-MM-DD`, status autorizado conforme §18.3 |
 | Ajustar | O que precisa mudar e quem responde | Card aberto, fase `1 Concepção`, decisão e data sem declarar G1 aprovado |
 | Arquivar | O motivo, por escrito | Card encerrado com motivo e data; projeto existente `Canceled`, com atualização de motivo |
 
