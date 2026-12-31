@@ -7,7 +7,8 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Alterado
 
-- `concepcao-ideia`: captura, reserva de ID e decisões G1 no Linear; histórico congelado conforme STANDARDS 3.6 (PRO-239). Reinstalar a skill completa após release.
+- `concepcao-ideia`: captura, reserva de ID e decisões G1 no Linear; histórico congelado conforme STANDARDS 3.6 (PRO-239). Reinstale só a `concepcao-ideia` pelo ZIP da tag; no Claude, remova a versão
+  instalada antes de enviar a nova. As outras nove skills não mudaram.
 
 ## [3.2.2] - 2026-12-29
 
