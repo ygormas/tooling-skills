@@ -28,7 +28,7 @@ nascem pelo script (`references/formulario.md`).
 ## Pasta do projeto
 
 Nome: `<ID> <Nome do projeto>`, nome em português, curto, sem nome de pessoa física.
-Criada na captura da ideia, antes do G1, com as subpastas:
+Criada depois da reserva autorizada do ID no Linear, antes do G1, com as subpastas:
 
 ```
 2026-001 Nome do projeto/
@@ -50,6 +50,9 @@ Formato `AAAA-NNN`, sequencial no ano: `2026-001`, `2026-002`.
 Conforme STANDARDS §17.2, consulte maior ID do ano em cards e projetos do Linear, inclusive cancelados e arquivados, e histórico congelado. Proponha próximo ID; só reserve no título do card de entrada após autorização do dono, que serializa reservas entre agentes. Reconfira antes de gravar; se ocupado, solicite nova autorização. Leia de volta o card antes de criar pasta. Nunca reutilize ID.
 
 ## Portfólio de projetos
+
+Valores de referência: origem da ideia `própria`, `produto` ou `cliente`;
+fase `1 Concepção`, `2 Definição`, `3 Construção` ou `4 Entrega e operação`.
 
 Linear é fonte oficial desde captura. Histórico congelado: nunca criar, editar, reparar ou acrescentar linhas. Exportações são arquivos novos datados. Origem, dono e trilha na descrição do card e depois do projeto; fase e último portão com data na descrição até existir etiqueta Etapa; status no projeto; links de pasta e repositório nos links do projeto. Antes do G1, mantenha dados no card. Não exponha conteúdo individual de PDI.
 
