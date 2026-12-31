@@ -7,7 +7,7 @@ espaço com o mapa de projetos de clientes. Este resumo traz o que as skills cit
 a mesma numeração de seções** (§), para que a referência faça sentido para quem lê só
 este repositório. Se os dois divergirem, vale a norma.
 
-Resumo da versão 3.4 do `STANDARDS.md`, feito em 25/12/2026.
+Resumo da versão 3.6 do `STANDARDS.md`, atualizado em 31/12/2026.
 
 ## Visão geral
 
@@ -66,8 +66,12 @@ mesmo quando a ferramenta permitiria.
 
 O que é do negócio fica no Google Drive, numa pasta por projeto: Ficha da Ideia,
 pareceres, planilhas de priorização, aceites, propostas e contratos. O que é técnico
-fica no GitHub. Uma planilha de portfólio (§17.2) tem uma linha por ideia, inclusive as
-que não passaram do G1.
+fica no GitHub.
+
+O registro oficial do portfólio é o Linear (§17.2), com todas as ideias desde a captura,
+inclusive as que não passam do G1. A antiga planilha de portfólio é histórico congelado:
+serve só para consulta. O ID do projeto é proposto pela IA e só é reservado com
+autorização do dono.
 
 ## §18 Processo
 
@@ -75,7 +79,7 @@ que não passaram do G1.
 
 | Portão | Pergunta | Registro |
 |---|---|---|
-| G1 | Vale fazer? | Decisão na Ficha da Ideia e linha no portfólio |
+| G1 | Vale fazer? | Decisão na Ficha da Ideia e registro no Linear |
 | G2 | Pode construir? | Slices no Linear, ADRs aceitos e escopo congelado |
 | G3 | O slice está pronto? | Card liberado pelo dono e checklist do PR |
 | G4 | Pode publicar? | Checklist de publicação, retrato do backlog e tag |
@@ -102,8 +106,9 @@ Toda demanda que pede mais de uma ação responde a três perguntas antes de vir
 2. **Custo de atraso:** o que se perde esperando três meses?
 3. **Valor:** que resultado entrega, e para quem?
 
-São no máximo três frentes próprias ativas. Encerrar uma frente com o motivo escrito é um
-resultado legítimo.
+São no máximo três frentes próprias ativas. Compromisso com outra pessoa e rotina contínua
+não contam nesse limite. Passar de três exige decisão do dono, com justificativa escrita.
+Encerrar uma frente com o motivo escrito é um resultado legítimo.
 
 ## §19 Construção e operação
 
@@ -120,7 +125,7 @@ travas são obrigatórias:
 - teto de gasto e de tempo por slice;
 - no máximo três tentativas de correção;
 - se faltar regra no card, o slice para e a dúvida vira comentário;
-- publicação em produção é sempre decisão humana.
+- merge e publicação são sempre decisão humana, em todas as trilhas.
 
 #### Interfaces e conteúdo
 

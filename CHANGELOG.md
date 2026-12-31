@@ -5,10 +5,19 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [3.3.0] - 2026-12-31
+
+Reinstale só a `concepcao-ideia`, pelo ZIP da tag: arquivos de apoio também mudaram. No
+Claude, apague a versão instalada antes de enviar a nova. As outras nove não mudaram.
+
 ### Alterado
 
-- `concepcao-ideia`: captura, reserva de ID e decisões G1 no Linear; histórico congelado conforme STANDARDS 3.6 (PRO-239). Reinstale só a `concepcao-ideia` pelo ZIP da tag; no Claude, remova a versão
-  instalada antes de enviar a nova. As outras nove skills não mudaram.
+- `concepcao-ideia`: a captura da ideia, a reserva do ID e as decisões do G1 passam a ser
+  registradas no Linear. A planilha de portfólio vira histórico congelado, só para
+  consulta, e o ID só é reservado com autorização do dono (`STANDARDS.md` 3.6, PRO-239).
+- `concepcao-ideia`: o portão de entrada funciona sem acesso à norma, com cópia
+  identificada do §18.3. O card de entrada é concluído quando o projeto é criado.
+- `docs/processo.md` e `README.md`: resumo público atualizado para o `STANDARDS.md` 3.6.
 
 ## [3.2.2] - 2026-12-29
 
