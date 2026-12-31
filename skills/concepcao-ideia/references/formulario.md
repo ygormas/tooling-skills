@@ -26,7 +26,7 @@ está vazia. Se já houver link, o formulário existe: não rode de novo.
 
 ## Enviar para um cliente
 
-1. Registre a ideia primeiro: ID, linha no portfólio e pasta
+1. Registre a ideia primeiro: card de entrada no Linear, ID autorizado pelo dono e pasta
    (`references/drive.md`). O link precisa do ID.
 2. Leia `'Formulário'!B4` em `Parâmetros do processo`. Troque `ID_DO_PROJETO` pelo
    ID (`2026-003`). O resultado é o link do cliente.
@@ -75,7 +75,7 @@ início do título (`1.`, `2.`…), não pelo texto inteiro.
 | 11 | 10 · verba |
 | 12 | 11 · dado tratado |
 | 13 | 12 · regra legal |
-| — | 13 · origem: vem da coluna C do portfólio, nunca do formulário |
+| — | 13 · origem: vem do card de entrada no Linear, nunca do formulário |
 | 14 | 14 · usuários e volume |
 | 15 | 15 · o que já foi tentado |
 | 16 | complemento: links e observações |
@@ -94,7 +94,7 @@ comuns:
   recente, ou um número de tempo perdido.
 
 O formulário também serve para ideia própria ou de produto, quando o dono prefere
-responder por escrito. Nesse caso, a origem continua sendo a do portfólio, e
+responder por escrito. Nesse caso, a origem continua sendo a do card de entrada, e
 "Empresa" e "Telefone" podem ficar em branco.
 
 ## Cuidados com dado pessoal
