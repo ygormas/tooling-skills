@@ -57,11 +57,29 @@ as referências de Sheets e Docs dele.
 
 ### 0. Preparar
 
-Consulte STANDARDS vigente §§17.2 e 18.3. Sem acesso, solicite a norma ao dono. Sem Linear, pare; sem Drive, registre captura e informe bloqueio documental.
+Consulte STANDARDS vigente §§17.2 e 18.3. Sem acesso, use a cópia identificada na etapa 1 e avise o dono. Sem Linear, pare; sem Drive, registre captura e informe bloqueio documental.
 
 ### 1. Passar pelo portão de entrada
 
 Aplique §18.3 como fonte canônica. Capture toda ideia em card de entrada em Pessoal, reutilizando registro existente. Consulte projetos In Progress e Tipo de frente; não presuma classificação ausente. Registre capacidade, custo de atraso e valor. Sem respostas ou capacidade autorizada, mantenha apenas o card. Exceção exige decisão do dono e justificativa escrita. Para não software, após triagem crie projeto leve Backlog com Área, Modelo de gestão e Tipo de frente, respostas e card vinculado; sem ID de software ou G1.
+
+Sem acesso à norma, use esta **cópia do STANDARDS §18.3, versão 3.6**, sem
+autoridade própria:
+
+- **Capacidade:** cabe no limite de frentes ativas agora? Se não, qual sai ou pausa?
+- **Custo de atraso:** o que se perde se esperar 3 meses?
+- **Valor:** que resultado ela entrega, e para quem?
+- **Limite:** no máximo 3 frentes `própria` em `In Progress`; `compromisso` e
+  `contínua` não contam. Acima de três, só por decisão do dono com justificativa
+  escrita.
+
+Antes de perguntar, liste os projetos `In Progress` e diga quantas frentes próprias
+estão ativas. Se a nova empurra outra para pausa, diga qual e pergunte se é essa
+a troca. Projeto leve com arquivos usa a pasta `Frentes/<Nome>` no Drive.
+
+Criado o projeto, copie os dados do card para sua descrição, vincule os dois e
+conclua o card de entrada. Daí em diante, o registro vivo é o projeto. Não
+conclua o card antes de verificar a descrição e o vínculo.
 
 ### 2. Registrar a ideia
 
@@ -160,6 +178,10 @@ Linear:
 - resumo de uma linha, problema e metas de 90 dias na descrição;
 - links da Ficha da Ideia, do parecer e da pasta;
 - um card para criar o repositório, com os passos manuais acima.
+
+Depois de criado o projeto e conferidos os dados e vínculos, conclua o card de
+entrada em `Pessoal`, com comentário de passagem e link ao projeto. Não deixe a
+mesma frente aberta como card de entrada e projeto ativo.
 
 **Cliente:** ofereça o `Retorno ao cliente`, com o entendimento, a faixa de
 investimento e as premissas. O usuário revisa e envia; a IA nunca envia nada ao
