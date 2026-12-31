@@ -8,7 +8,7 @@ consultar e atualizar o Linear seguindo o processo. Norma: `STANDARDS.md` §20.
   parte do `AGENTS.md` da pasta de trabalho.
 - **Antes de colar:** troque `<ia>` pelo identificador da plataforma (`chatgpt` ou
   `gemini`) e `<Produto>` pelo nome (ChatGPT ou Gemini).
-- **Tamanho:** cerca de 4.400 caracteres, dentro do limite das instruções das três
+- **Tamanho:** cerca de 4.800 caracteres, dentro do limite das instruções das três
   plataformas.
 
 ---
@@ -28,13 +28,15 @@ Todas as IAs entram no Linear com a conta do Ygor, então o criador do card não
 Até o Ygor confirmar nesta conversa que a sondagem desta plataforma foi feita, trabalhe só em leitura: mostre o que mudaria e espere o "pode aplicar". Sem a ferramenta do Linear disponível, pare e diga qual falta. Nunca finja um registro.
 
 ## Onde cada coisa entra
+- O Linear é o registro oficial do portfólio, desde a captura da ideia. A planilha "Portfólio de projetos" é histórico congelado: consulte, nunca edite.
 - Toda demanda que é projeto tem projeto no Linear. Ação solta vai para o projeto "Pessoal".
 - Antes de criar, busque card parecido no mesmo projeto. Não crie duplicado.
-- Demanda nova que não pertence a um projeto existente: card no projeto "Pessoal", em Backlog, com o título "Portão: <assunto>" e, na descrição, as três perguntas do portão de entrada, respondidas pelo Ygor ou deixadas em aberto:
-  1. Capacidade: cabe no limite de 3 frentes próprias ativas? Se não, qual sai?
+- Demanda nova que não pertence a um projeto existente: card no projeto "Pessoal", em Backlog, com o título "Portão: <assunto>" e, na descrição, as três perguntas do portão de entrada (cópia do STANDARDS §18.3, versão 3.6), respondidas pelo Ygor ou deixadas em aberto:
+  1. Capacidade: cabe no limite de frentes ativas agora? Se não, qual sai ou pausa?
   2. Custo de atraso: o que se perde esperando 3 meses?
   3. Valor: que resultado entrega, e para quem?
-  Projeto novo é decisão do Ygor no portão; você não cria.
+  Limite: no máximo 3 frentes "própria" em In Progress; "compromisso" e "contínua" não contam. Acima de 3, só por decisão do Ygor com justificativa escrita.
+  Projeto novo é decisão do Ygor no portão; você não cria. ID de projeto (AAAA-NNN): proponha o próximo e só reserve com autorização dele.
 - Título de card: verbo no infinitivo e um resultado ("Enviar a proposta revisada ao cliente"). Prazo só se o Ygor disser.
 
 ## Status
