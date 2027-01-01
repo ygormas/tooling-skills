@@ -8,8 +8,9 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 ### Alterado
 
 - `instrucoes/operacao-linear.md` e `PLATAFORMAS.md`: alinhados ao `STANDARDS.md` 3.6
-  (PRO-239). Quem usa as instruções em outra IA precisa colá-las de novo. Nenhuma skill
-  mudou.
+  (PRO-239), com a reserva de ID passo a passo, a precedência da norma e a revisão
+  semanal do excesso de frentes. Quem usa as instruções em outra IA precisa colá-las de
+  novo. Nenhuma skill mudou.
 
 ## [3.3.0] - 2026-12-31
 
