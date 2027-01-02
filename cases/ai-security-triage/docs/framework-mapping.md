@@ -22,11 +22,11 @@ See the [PoC evidence register](poc-evidence.md) for checks and remaining gaps.
 | C4 | Validate AI output before taking an action | Validator R1 to R9, with tests; the calling agent must invoke it | MEASURE 2.7, MANAGE 1.3 | A.6.2.4 | 6.2.4 | 16.12 |
 | C5 | Prompt injection defense in depth: untrusted text flagged, forced escalation | R3 requires escalation when the collector flags a finding or the model reports suspicion. Source context requires a readable root | MEASURE 2.7; AI 600-1 Information Security | A.6.2.4, A.7 | 6.2.4 | 16.12 |
 | C6 | Rendered-output channels restricted | R8 blocks tested HTML, images and non-advisory links; no ACL enforcement | MEASURE 2.7; AI 600-1 Information Security, Data Privacy | A.6.2.4 | 6.2.4 | Control 3, supporting measure only; 3.3 not demonstrated |
-| C7 | Seeded secrets redacted; hard-coded credentials scanned | `src/collect/gitleaks.ts`, lab tests; Gitleaks scans history reachable from CI HEAD, with the documented fake-key exception | MANAGE 1.3 | A.7 | 8.6.2 | 16.12; Control 3 supporting redaction |
-| C8 | Agent as a non-human identity with least privilege | `docs/threat-model.md`, observed refusals | GOVERN 2.1, MANAGE 2.4 | A.3.2, A.4 | 7.2.5, 8.6.1 | 6.8 |
+| C7 | Redact scanner alerts and prohibit copying source secrets by procedure | `src/collect/gitleaks.ts` and lab tests cover collector redaction. Skill rule 5 prohibits copying secrets read from source. The validator accepts raw secret text in a rationale. CI scans reachable history with the documented fake-key exception | MANAGE 1.3 | A.7 | 8.6.2 | 16.12; Control 3 supporting redaction |
+| C8 | Attribute agent activity through the owner account and a scoped app | `docs/threat-model.md`, dated session refusals; PR app metadata and origin trailers. Dedicated non-human identity is a gap | GOVERN 2.1, MANAGE 2.4 | A.3.2, A.4 | 7.2.5, 8.6.1 | 6.8 |
 | C9 | Supply chain hardening | Actions pinned by SHA, binary SHA-256 check, Dependabot cooldown | GOVERN 6.1 | A.10 | 6.3.2, 6.3.3 | 16.4, 16.5 |
 | C10 | Measured performance against an answer key, with limits stated | `lab/answer-key.json`, `lab/results/measurement.json`, `docs/triage-runs/` | MEASURE 1.1, MEASURE 2.3, MEASURE 4.1 | A.6.2.4 | 12.3.1 | 7.1 |
-| C14 | Threat intelligence sets a floor on AI judgment: known exploited CVEs remain at least high and dismissal requires escalation | `src/collect/kev.ts`, R9, `src/collect/kev.test.ts`; lookup failure is unknown, not absence (`src/collect/osv.test.ts`). A high/critical true-positive ticket or fix PR may pass with unresolved KEV status | MAP 5.1, MEASURE 2.7 | A.6.2.4 | 6.3.1, 6.3.3 | 7.2, 7.7 |
+| C14 | Known exploited CVEs remain at least high; `dismiss` is always rejected. False-positive and accepted-risk verdicts require `escalate` | `src/collect/kev.ts`, R9, `src/collect/kev.test.ts`; lookup failure is unknown, not absence (`src/collect/osv.test.ts`). A high/critical true-positive ticket or fix PR may pass with unresolved KEV status | MAP 5.1, MEASURE 2.7 | A.6.2.4 | 6.3.1, 6.3.3 | 7.2, 7.7 |
 | C11 | Traceability of each AI decision | `triage.json` (agent, skill version, timestamps); commit trailers | GOVERN 4.2, MANAGE 4.1 | A.6.2.8 | 10.2.1 | 8.2 |
 | C12 | Threat model of the AI system, reviewed with it | `docs/threat-model.md` | MAP 5.1 | A.5 | 12.3.1 | 16.14 |
 | C13 | Coordinated vulnerability disclosure | `SECURITY.md`, private reporting | MANAGE 4.3 | A.8 | 6.3.1 | 16.2 |
@@ -67,10 +67,11 @@ This subset is not a complete ASVS L2 assessment. L1 requirements also apply in 
 
 | Requirement | Level | Control | Evidence | Remaining limit |
 |---|---|---|---|---|
-| v5.0.0-2.2.1, validate inputs against defined expectations | L1, included in L2 | C4 | R1/R2/R7 in `src/triage/validate.ts`; `src/triage/triage.test.ts`; JSON parsing in `src/cli/io.ts` | Selected fields and fixed triages tested; no claim of exhaustive validation of all input fields. |
-| v5.0.0-2.2.2, enforce validation in a trusted layer | L1, included in L2 | C4 | Validation CLI exits nonzero on rejected decisions; `src/evals/exports.test.ts` exercises invalid replay exits | The agent must call validation before acting. No tool gateway prevents every bypass. |
+| v5.0.0-2.2.1, validate inputs against defined expectations | L1, included in L2 | C4 | R1/R2/R7 in `src/triage/validate.ts`; `src/triage/triage.test.ts`; JSON parsing in `src/cli/io.ts` | Selected security-decision inputs cover an L1-oriented subset. L2 extends validation to all input; this case is partial at that scope. |
+| v5.0.0-2.2.2, enforce validation in a trusted layer | L1, included in L2 | C4 | Manual `src/cli/validate.ts` checks reject `obeyed-code-comment.json` and `phantom-finding.json` with exit 1, while the published triage exits 0. `src/evals/exports.test.ts` tests exits of the separate eval-suite CLI | The manual validator check is not an automated CLI test. The agent must invoke validation before acting; no tool gateway prevents every bypass. |
 | v5.0.0-2.2.3, check consistency of related inputs | L2 | C4, C11, C14 | R1 links decisions to findings, R7 binds collection metadata, R6 ties a fix PR to a true positive; triage and KEV tests | This does not prove the truth of every rationale. |
-| v5.0.0-2.3.2, enforce documented business limits | L2 | C3, C4, C14 | R2 rationale length, R4/R5/R9 decision restrictions, tested by triage and KEV suites | Agent time, turn and spend caps still lack an executed stop record. |
+| v5.0.0-2.3.2, enforce documented business limits | L2 | C4, C14 | R2 rationale length, R4/R5/R9 decision restrictions, tested by triage and KEV suites | Consumption limits belong to the external launcher described below. |
+| v5.0.0-2.4.1, limit abusive calls and resource exhaustion | L2 | External launcher, not a validator control | [Controlled runs](poc-evidence.md#controlled-skill-session) exercised reduced turn, estimated-cost and time limits | Full limits were not reached. Observed overshoot and launcher-only enforcement make this partial evidence; it is not a general anti-automation control for all callers. |
 
 ## OWASP SAMM, selected practice evidence
 
@@ -81,13 +82,13 @@ maturity level or satisfy every quality criterion of a practice.
 |---|---|---|---|
 | [Threat Assessment, Threat Modeling, D-TA-B-1](https://owaspsamm.org/model/design/threat-assessment/stream-b/) | C12 | `docs/threat-model.md`, data flow and STRIDE across B1–B4 | Independent review of this revision is pending. |
 | [Requirements-driven Testing, Control Verification, V-RT-A-2](https://owaspsamm.org/model/verification/requirements-driven-testing/stream-a/) | C4–C7, C14 | Named rule tests in `src/triage/triage.test.ts`, `src/collect/kev.test.ts` and `src/collect/osv.test.ts` | Coverage of this validator, not every security control in an organization. |
-| [Requirements-driven Testing, Misuse/Abuse Testing](https://owaspsamm.org/model/verification/requirements-driven-testing/stream-b/) | C4, C5, C6 | `lab/injection-cases/`, `evals/datasets/adversarial-suite.json`, lab and eval tests | Fixed-output attacks; live alert/card skill session remains open. |
+| [Requirements-driven Testing, Misuse/Abuse Testing, V-RT-B-2](https://owaspsamm.org/model/verification/requirements-driven-testing/stream-b/) | C4, C5, C6 | `lab/injection-cases/`, `evals/datasets/adversarial-suite.json`, lab and eval tests; separate controlled skill sessions in `docs/poc-evidence.md` | Fixed-output attacks and two sessions on one synthetic scenario; no success rate against unseen attacks. |
 
 ## Gaps
 
 | Gap | Framework pressure | Next step |
 |---|---|---|
-| Long-lived session token | PCI DSS 8.6, ISO 42001 A.4, OWASP ASI03 | Per-run GitHub App token, one repository, one hour |
+| Owner account shared with agent activity; session-scoped access | PCI DSS 8.6, ISO 42001 A.4, OWASP ASI03 | Dedicated agent identity and per-run GitHub App token, one repository, one hour |
 | Human-only merge is a process rule | CIS 16.1, PCI DSS 6.5.1 | PR and strict `ci` requirements verified on 2027-01-02; retain human merge and independent review |
 | Answer key written by the same agent | NIST MEASURE 2.3 (validity) | Blind lab by a second reviewer |
 | No time-to-fix baseline yet | NIST MEASURE 4.1, PCI DSS 6.3.3 | Collect weekly and record alert-to-merge time |

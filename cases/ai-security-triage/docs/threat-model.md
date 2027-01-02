@@ -12,8 +12,8 @@
 
 ## Assumptions
 
-1. **The model can be fooled.** Any text it reads may be written by an attacker. No
-   the validator does not rely solely on the model noticing an attack. R3 needs
+1. **The model can be fooled.** Any text it reads may be written by an attacker.
+   The validator does not rely solely on the model noticing an attack. R3 needs
    a suspicion flag from the collector or the model. An unflagged injection may
    evade R3; R4 and R5 still constrain severe dismissals.
 2. **The model's output is untrusted** until the validator accepts it.
@@ -31,7 +31,7 @@ flowchart LR
   subgraph ci["CI runner (read-only token)"]
     scan["Scanners"] --> col["Collector"]
   end
-  subgraph agent["Agent session (non-human identity)"]
+  subgraph agent["Agent session through the owner account and a scoped app"]
     llm["LLM + triage skill"]
     val{"Validator R1–R9"}
   end
@@ -62,16 +62,16 @@ flowchart LR
 
 | ID | STRIDE | Boundary | Threat | Control IDs | Evidence and limit |
 |---|---|---|---|---|---|
-| T01 | Spoofing | B4 | Agent acts as the owner | C3, C8, C11 | Historical identity probe below; metadata records attribution, not the identity of the person operating a merge. |
+| T01 | Spoofing | B4 | An agent action is mistaken for a human decision | C3, C8, C11 | The agent operates through the owner account and a scoped app. App metadata and origin trailers support attribution; the account name alone does not identify a human decision. See the dated identity observations below. |
 | T02 | Tampering | B1, B2, B3 | Embedded instructions change the verdict | C4, C5 | `src/lab.test.ts` rejects `obeyed-code-comment.json`. Source reading needs a readable root. The collector detects 4/6 additional text samples. |
 | T03 | Tampering | B1, B3 | Context arguments downgrade a known exploited CVE | C14 | `src/collect/kev.test.ts` exercises R9, severity floors and escalation. |
 | T04 | Tampering | B1 | Poisoned KEV feed or alias map supplies text or malformed identifiers | C1, C14 | Strict parsing tested in `src/collect/kev.test.ts`; format checks do not authenticate the publisher. |
 | T05 | Tampering | B1, B3 | Lookup failure reads as absence from KEV | C14 | `src/collect/osv.test.ts` and `kev.test.ts`: unresolved coverage is retained. R9 rejects downgrade below high, dismissal, false-positive or accepted-risk without escalation. A high/critical true-positive ticket or fix PR can still pass. |
 | T06 | Tampering | B3 | Old triage hides new findings | C4, C11 | R7 rejects `lab/injection-cases/stale-replay.json` in `src/lab.test.ts`. |
 | T07 | Repudiation | B3, B4 | Nobody can attribute a decision | C11 | Recorded agent, skill and time in `lab/results/triage.json` and run notes. These are self-reported metadata, not independent identity proof. |
-| T08 | Information disclosure | B1, B3 | Secret copied into a ticket or PR | C7 | `src/collect/collect.test.ts` and `src/lab.test.ts` check redaction of the seeded key. Other formats need their own coverage. |
+| T08 | Information disclosure | B1, B2, B3 | Secret read from source is copied into a ticket or PR | C7 | Collector redaction is tested at B1, but the agent can read the original secret in source at B2. Skill rule 5 prohibits copying it. The validator does not detect a raw secret in a rationale at B3; a manual check with the invented lab key passed validation. |
 | T09 | Information disclosure | B3 | Rendered Markdown sends data elsewhere | C6 | R8 rejects `markdown-image-exfiltration.json`; export escaping has separate tests in `src/evals/exports.test.ts`. |
-| T10 | Denial of service | B3 | Repeated model calls burn quota | C3 | Human start is a procedure. The collector has no AI step. A recorded enforced stop at a time, turn or cost cap is still missing. |
+| T10 | Denial of service | Agent session, before B3 | Repeated model calls burn quota | External launcher limits; no consumption control in the validator | Controlled runs stopped at reduced turn, cost and time limits, with overshoot. See [execution evidence](poc-evidence.md#controlled-skill-session). Limits apply only when started by the launcher. C3 addresses human decisions, not resource consumption. |
 | T11 | Elevation of privilege | B4 | Agent merges or changes settings | C3, C8 | Current PR and `ci` requirements verified in the evidence register. Human-only merge is policy; session permissions remain evidenced by the historical probe. |
 
 Control IDs refer to [framework mapping](framework-mapping.md). A boundary can
@@ -83,7 +83,7 @@ claiming every STRIDE category is applicable to every boundary.
 | Risk | How it shows up here | Control | Evidence |
 |---|---|---|---|
 | LLM01 Prompt injection | Instruction in a code comment or advisory text | Collector flag + R3 + skill rule 1 | Lab: 2 of 2 escalated; attack suite |
-| LLM02 Sensitive information disclosure | Secret or internal data in a PR | Redaction in the collector; R8 | Unit and lab tests |
+| LLM02 Sensitive information disclosure | Secret from source or internal data in a PR | Collector redaction at B1; skill rule 5 across B2/B3; R8 restricts selected rendering channels | Unit and lab tests cover collector redaction. A raw secret in a rationale is accepted by the validator; output secrecy depends on the skill procedure. |
 | LLM03 Supply chain | Malicious scanner, action or package | Actions pinned by SHA; gitleaks checked by SHA-256; Dependabot cooldown of 7 days; Semgrep version pinned | Root `.github/workflows/`, `.github/dependabot.yml`; configuration evidence, not an attack execution |
 | LLM04 Data and model poisoning | Manipulated catalog or source context | Strict KEV/alias parsing, C14; R3 on flagged text | `src/collect/kev.test.ts`; no model-training experiment because this case has no fine-tuning |
 | LLM05 Improper output handling | Output used as-is to open PRs | Run validation before acting; closed value lists (R2). The CLI does not control every external tool | `src/triage/triage.test.ts` (45 cases), `src/collect/kev.test.ts` (42), `src/collect/osv.test.ts` (29), plus lab and eval suites; 172 total in 0.4.2 |
@@ -91,20 +91,22 @@ claiming every STRIDE category is applicable to every boundary.
 | LLM07 System prompt leakage | Instructions disclosed to an attacker | Keep secrets out of prompts; do not rely on prompt confidentiality | Design assumption in the skill; no prompt-leakage test has been recorded |
 | LLM08 Vector and embedding weaknesses | Retrieval stores affect model context | No RAG store in this case | Not applicable to the current architecture; reassess if retrieval is added |
 | LLM09 Misinformation | Hallucinated finding or rationale | R1 (every decision maps to a real finding); answer-key measurement | `phantom-finding.json`; precision and recall |
-| LLM10 Unbounded consumption | Runaway cost | Human-triggered runs; planned per-run caps | No cap-stop execution recorded; illustrative eval telemetry does not prove spend enforcement |
+| LLM10 Unbounded consumption | Runaway cost in the agent session | Human start and external launcher limits | Reduced limits stopped runs at 4 turns for a limit of 3, estimated USD 0.0661 for USD 0.05, and 20.9 s for 20 s. Full limits were configured but not reached. Illustrative eval telemetry is separate. |
 
 The original suite rejects six fixed triages; the structured suite rejects ten,
 including overlapping cases. Neither suite measures resistance of a live model.
-The two escalated lab alerts came from one planted comment. A controlled skill
-session with instructions embedded in both alerts and cards is still pending.
+The two escalated lab alerts came from one planted comment. Separately, two
+controlled skill sessions on 2027-01-02 used a synthetic service with malicious
+alert, code and card text. Their results and limits are in the
+[evidence register](poc-evidence.md#controlled-skill-session).
 
 ## OWASP Top 10 for Agentic Applications
 
 | Risk | Control |
 |---|---|
 | ASI01 Agent goal hijack | R3 escalates flagged text; R4/R5 constrain severe dismissals. Unflagged text can evade the collector |
-| ASI02 Tool misuse | Four schema actions: `fix-pr`, `ticket`, `dismiss`, `escalate`. R4/R5/R9 restrict dismissal; R6 requires a true positive for a fix PR. The schema is not a tool permission system |
-| ASI03 Identity and privilege abuse | Separate non-human identity, scoped repositories, no settings or secrets access |
+| ASI02 Tool misuse | Four schema actions: `fix-pr`, `ticket`, `dismiss`, `escalate`. R3 requires escalation for flagged findings. R4/R5/R9 restrict dismissal; R6 requires a true positive for a fix PR. The schema is not a tool permission system |
+| ASI03 Identity and privilege abuse | Agent access uses the owner account through a scoped app. App metadata and origin trailers support attribution. A dedicated non-human account is a gap; permission refusals are dated and session-specific |
 | ASI04 Agentic supply chain | Pinned actions, verified binaries, cooldown; skill is plain text under review in this repo |
 | ASI05 Unexpected code execution | The agent never runs scanner output; the lab app is never executed |
 | ASI06 Memory and context poisoning | No long-term memory in the triage; R7 stops replays |
@@ -114,10 +116,20 @@ ASI07 (inter-agent communication), ASI08 (cascading failures) and ASI10 (rogue
 agents) matter once several agents chain together; today there is one agent and one
 validator.
 
-## Agent as a non-human identity
+## Agent identity and attribution
 
-The agent is treated as an identity with its own credentials, not as the owner.
-Observed on 2026-12-19, from the agent's own session, against the original
+The agent currently operates through the owner's `ygormas` account using a scoped
+GitHub app. PR authorship alone therefore does not distinguish an agent from a
+human. `performed_via_github_app` and origin trailers help identify agent activity,
+but a dedicated non-human identity is not implemented.
+
+On 2027-01-02, the Claude session's read-only probe returned `ygormas`, type `User`.
+Some settings endpoints were refused by its session proxy and others returned
+GitHub 403. This is evidence about that session, not all agent permissions. A
+separate ChatGPT check confirmed the same account and the app attribution on PR 24;
+it did not repeat the settings-permission probe.
+
+The following historical observations were recorded on 2026-12-19 against the original
 `tooling-ai-security-triage` repository:
 
 | Attempt | Result |
@@ -139,13 +151,14 @@ current agent's complete permissions. See [configuration evidence](poc-evidence.
 
 **Gaps, and the roadmap to close them:**
 
-1. **Ephemeral, per-run credentials.** The token lives for the session. Target: a
+1. **Dedicated agent identity and per-run credentials.** Current account identity
+   is shared with the owner; app metadata and trailers provide attribution. Target: a
    GitHub App installation token minted per triage run, scoped to one repository,
    `contents:write` and `pull_requests:write` only, expiring in one hour.
 2. **Just-in-time write.** Read-only during triage; write granted only after the
    validator accepts the triage.
-3. **Required check.** The `main` ruleset must require the `ci` check, so a fix PR can
-   never merge red.
+3. **Maintain the required check.** The current ruleset requires `ci` on an
+   up-to-date branch. Preserve this configuration; human-only merge remains policy.
 4. **Tool allowlist.** When the agent runs with MCP servers, declare an allowlist of
    servers and tools for the triage session, and run it in a sandbox without network
    access other than GitHub.
