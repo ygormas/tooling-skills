@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Threat model now ties STRIDE threats to trust boundaries and distinguishes
+  tested guardrails from procedures and historical identity evidence.
+- Framework mapping gives KEV its own C14 ID, adds selected ASVS 5.0.0 and SAMM
+  evidence, and removes the claim that R8 demonstrates CIS 3.3 access permissions.
+- PoC evidence register records current branch rules, CI scope and open acceptance
+  checks. Runtime, lab recordings, answer keys and reported results are unchanged.
+
 ## [0.4.2] - 2026-12-29
 
 Released with `tooling-skills` v3.2.2. Lab results and eval numbers are unchanged: the recorded run has no `accepted-risk`.
