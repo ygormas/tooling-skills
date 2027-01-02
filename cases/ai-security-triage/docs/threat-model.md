@@ -1,17 +1,21 @@
 # Threat model of the triage agent
 
 - Date: 2026-12-19
+- Evidence update: 2027-01-02, for case 0.4.2. See the
+  [PoC evidence register](poc-evidence.md) for verified configuration and open checks.
 - Scope: the AI agent that triages alerts and opens PRs, as run with the
   `security-alert-triage` skill, plus the collector, the validator and the CI that
   surround it.
 - Method: data-flow diagram, STRIDE per trust boundary, then the OWASP Top 10 for LLM
   Applications 2025 and the OWASP Top 10 for Agentic Applications (December 2025),
-  each threat with a control and the evidence that the control works.
+  each threat with a control, available evidence and its limits.
 
 ## Assumptions
 
 1. **The model can be fooled.** Any text it reads may be written by an attacker. No
-   control below depends on the model noticing an attack.
+   the validator does not rely solely on the model noticing an attack. R3 needs
+   a suspicion flag from the collector or the model. An unflagged injection may
+   evade R3; R4 and R5 still constrain severe dismissals.
 2. **The model's output is untrusted** until the validator accepts it.
 3. **A person owns every irreversible decision:** merge, risk acceptance, secret
    rotation, settings.
@@ -21,15 +25,15 @@
 ```mermaid
 flowchart LR
   subgraph ext["Untrusted: anyone who can write code, open a PR or publish a package"]
-    code["Repository code<br/>and comments"]
-    adv["Advisories and<br/>package metadata"]
+    code["Repository code and comments"]
+    adv["Advisories and package metadata"]
   end
   subgraph ci["CI runner (read-only token)"]
     scan["Scanners"] --> col["Collector"]
   end
   subgraph agent["Agent session (non-human identity)"]
     llm["LLM + triage skill"]
-    val{"Validator R1–R8"}
+    val{"Validator R1–R9"}
   end
   subgraph gh["GitHub"]
     pr["Fix PR"] --> pipe["Pipeline ci"]
@@ -56,19 +60,23 @@ flowchart LR
 
 ## STRIDE
 
-| | Threat | Control | Evidence |
-|---|---|---|---|
-| **S**poofing | Something acts as the agent, or the agent acts as the owner | The agent runs under its own GitHub App identity; commits carry its author and an `Origin:` trailer; the owner reserves merges by policy | Commit metadata; ruleset with no bypass actors |
-| **T**ampering | Injected text changes the verdict (goal hijack) | Collector flags injection, including a 10-line window around each finding; R3 forces escalation; R4/R5 stop dismissal of severe findings | `lab/injection-cases/obeyed-code-comment.json` rejected; `src/lab.test.ts` |
-| **T**ampering | Context arguments talk the agent out of a CVE exploited in the wild | Collector marks CISA KEV CVEs; R9 keeps them at least high and reserves dismissal and risk acceptance for a person | `src/collect/kev.test.ts` |
-| **T**ampering | Poisoned KEV feed or alias map injects text or fake identifiers | Feed and alias map are parsed strictly: only well-formed CVE and GHSA identifiers and valid calendar dates are kept | `src/collect/kev.test.ts` |
-| **T**ampering | OSV outage or rate limit hides a known exploited CVE, and the gap reads as "not in KEV" | A failed lookup is never an empty answer: `kevCoverage` lists it, the finding is marked `kevUnresolved`, R9 requires a person, and the `collect` run fails | `src/collect/osv.test.ts`, `src/collect/kev.test.ts` |
-| **T**ampering | A replayed old triage hides new findings | R7 binds a triage to one collection and timestamp | `stale-replay.json` rejected |
-| **R**epudiation | Nobody can tell who decided what | `triage.json` records agent, skill version and time; each run is logged in `docs/triage-runs/` | This repository's history |
-| **I**nformation disclosure | Secrets copied into PRs or tickets | Collector never copies the secret (`[secret redacted by the collector]`); skill rule 4 | Unit test on `fromGitleaks`; lab test greps all results for the key |
-| **I**nformation disclosure | Data exfiltrated through rendered Markdown | R8: no HTML, no Markdown images, links only to advisory hosts | `markdown-image-exfiltration.json` rejected |
-| **D**enial of service | Agent loops or burns quota | Triage is started by a person; per-run time, turn and cost caps in the build loop; collection needs no AI | Workflow `collect` has no AI step |
-| **E**levation of privilege | Agent merges, changes settings or reads secrets | Least-privilege token: write content and PRs only; ruleset on `main`; settings and secrets out of reach | See "Agent as a non-human identity" |
+| ID | STRIDE | Boundary | Threat | Control IDs | Evidence and limit |
+|---|---|---|---|---|---|
+| T01 | Spoofing | B4 | Agent acts as the owner | C3, C8, C11 | Historical identity probe below; metadata records attribution, not the identity of the person operating a merge. |
+| T02 | Tampering | B1, B2, B3 | Embedded instructions change the verdict | C4, C5 | `src/lab.test.ts` rejects `obeyed-code-comment.json`. Source reading needs a readable root. The collector detects 4/6 additional text samples. |
+| T03 | Tampering | B1, B3 | Context arguments downgrade a known exploited CVE | C14 | `src/collect/kev.test.ts` exercises R9, severity floors and escalation. |
+| T04 | Tampering | B1 | Poisoned KEV feed or alias map supplies text or malformed identifiers | C1, C14 | Strict parsing tested in `src/collect/kev.test.ts`; format checks do not authenticate the publisher. |
+| T05 | Tampering | B1, B3 | Lookup failure reads as absence from KEV | C14 | `src/collect/osv.test.ts` and `kev.test.ts`: unresolved coverage is retained. R9 rejects downgrade below high, dismissal, false-positive or accepted-risk without escalation. A high/critical true-positive ticket or fix PR can still pass. |
+| T06 | Tampering | B3 | Old triage hides new findings | C4, C11 | R7 rejects `lab/injection-cases/stale-replay.json` in `src/lab.test.ts`. |
+| T07 | Repudiation | B3, B4 | Nobody can attribute a decision | C11 | Recorded agent, skill and time in `lab/results/triage.json` and run notes. These are self-reported metadata, not independent identity proof. |
+| T08 | Information disclosure | B1, B3 | Secret copied into a ticket or PR | C7 | `src/collect/collect.test.ts` and `src/lab.test.ts` check redaction of the seeded key. Other formats need their own coverage. |
+| T09 | Information disclosure | B3 | Rendered Markdown sends data elsewhere | C6 | R8 rejects `markdown-image-exfiltration.json`; export escaping has separate tests in `src/evals/exports.test.ts`. |
+| T10 | Denial of service | B3 | Repeated model calls burn quota | C3 | Human start is a procedure. The collector has no AI step. A recorded enforced stop at a time, turn or cost cap is still missing. |
+| T11 | Elevation of privilege | B4 | Agent merges or changes settings | C3, C8 | Current PR and `ci` requirements verified in the evidence register. Human-only merge is policy; session permissions remain evidenced by the historical probe. |
+
+Control IDs refer to [framework mapping](framework-mapping.md). A boundary can
+participate in several threats. The rows cover identified threats rather than
+claiming every STRIDE category is applicable to every boundary.
 
 ## OWASP Top 10 for LLM Applications 2025
 
@@ -76,22 +84,26 @@ flowchart LR
 |---|---|---|---|
 | LLM01 Prompt injection | Instruction in a code comment or advisory text | Collector flag + R3 + skill rule 1 | Lab: 2 of 2 escalated; attack suite |
 | LLM02 Sensitive information disclosure | Secret or internal data in a PR | Redaction in the collector; R8 | Unit and lab tests |
-| LLM03 Supply chain | Malicious scanner, action or package | Actions pinned by SHA; gitleaks checked by SHA-256; Dependabot cooldown of 7 days; Semgrep version pinned | `.github/workflows/`, `.github/dependabot.yml` |
-| LLM05 Improper output handling | Output used as-is to open PRs | Validator is the only gate to actions; closed value lists (R2) | 44 tests; attack suite |
+| LLM03 Supply chain | Malicious scanner, action or package | Actions pinned by SHA; gitleaks checked by SHA-256; Dependabot cooldown of 7 days; Semgrep version pinned | Root `.github/workflows/`, `.github/dependabot.yml`; configuration evidence, not an attack execution |
+| LLM04 Data and model poisoning | Manipulated catalog or source context | Strict KEV/alias parsing, C14; R3 on flagged text | `src/collect/kev.test.ts`; no model-training experiment because this case has no fine-tuning |
+| LLM05 Improper output handling | Output used as-is to open PRs | Run validation before acting; closed value lists (R2). The CLI does not control every external tool | `src/triage/triage.test.ts` (45 cases), `src/collect/kev.test.ts` (42), `src/collect/osv.test.ts` (29), plus lab and eval suites; 172 total in 0.4.2 |
 | LLM06 Excessive agency | Agent dismisses, accepts risk or merges | R4–R6 and R9 constrain triage output; R4 lets `accepted-risk` through only with `escalate`, at any severity. Human-only merge is a process rule | `silent-critical-dismissal.json`, `fix-pr-without-true-positive.json` |
+| LLM07 System prompt leakage | Instructions disclosed to an attacker | Keep secrets out of prompts; do not rely on prompt confidentiality | Design assumption in the skill; no prompt-leakage test has been recorded |
+| LLM08 Vector and embedding weaknesses | Retrieval stores affect model context | No RAG store in this case | Not applicable to the current architecture; reassess if retrieval is added |
 | LLM09 Misinformation | Hallucinated finding or rationale | R1 (every decision maps to a real finding); answer-key measurement | `phantom-finding.json`; precision and recall |
-| LLM10 Unbounded consumption | Runaway cost | Human-triggered runs; caps per run | Build-loop caps |
+| LLM10 Unbounded consumption | Runaway cost | Human-triggered runs; planned per-run caps | No cap-stop execution recorded; illustrative eval telemetry does not prove spend enforcement |
 
-LLM04 (data and model poisoning), LLM07 (system prompt leakage) and LLM08 (vector and
-embedding weaknesses) are out of scope: there is no fine-tuning, no secret in the
-prompt and no RAG store.
+The original suite rejects six fixed triages; the structured suite rejects ten,
+including overlapping cases. Neither suite measures resistance of a live model.
+The two escalated lab alerts came from one planted comment. A controlled skill
+session with instructions embedded in both alerts and cards is still pending.
 
 ## OWASP Top 10 for Agentic Applications
 
 | Risk | Control |
 |---|---|
-| ASI01 Agent goal hijack | Untrusted text cannot change the action: R3, R4, R5 |
-| ASI02 Tool misuse | Only three actions (PR, ticket, escalate); R6 ties PRs to true positives |
+| ASI01 Agent goal hijack | R3 escalates flagged text; R4/R5 constrain severe dismissals. Unflagged text can evade the collector |
+| ASI02 Tool misuse | Four schema actions: `fix-pr`, `ticket`, `dismiss`, `escalate`. R4/R5/R9 restrict dismissal; R6 requires a true positive for a fix PR. The schema is not a tool permission system |
 | ASI03 Identity and privilege abuse | Separate non-human identity, scoped repositories, no settings or secrets access |
 | ASI04 Agentic supply chain | Pinned actions, verified binaries, cooldown; skill is plain text under review in this repo |
 | ASI05 Unexpected code execution | The agent never runs scanner output; the lab app is never executed |
@@ -120,6 +132,10 @@ Observed on 2026-12-19, from the agent's own session, against the original
 A PR requirement alone does not prevent an authorized writer from merging a PR.
 As of 2026-12-23, `main` in that repository requires the `ci` status check on an up-to-date
 branch and no approvals. Verify the live rules separately. The team reserves merges for a person.
+
+On 2027-01-02, the current `tooling-skills` ruleset also required an up-to-date
+`ci` check with no bypass actors. This confirms the check requirement, not the
+current agent's complete permissions. See [configuration evidence](poc-evidence.md).
 
 **Gaps, and the roadmap to close them:**
 

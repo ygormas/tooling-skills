@@ -76,6 +76,9 @@ the agent as a non-human identity with least privilege.
 (NIST AI RMF, ISO/IEC 42001, PCI DSS v4.0, CIS v8.1) ·
 [structured evals](docs/evals-architecture.md).
 
+For the demonstration and its open acceptance checks, read the
+[PoC evidence register](docs/poc-evidence.md).
+
 ## Who it is for
 
 Small teams and people who maintain many repositories without a dedicated AppSec
