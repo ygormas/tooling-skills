@@ -57,6 +57,7 @@ consultadas em 2026-11-10.
 | Buscar, ler e criar arquivo e pasta no Drive | `concepcao-ideia`, `levantamento-requisitos`, `arquitetura-tecnica` | Conector do Google Drive | Busca e leitura verificadas; criação não testada | fora de uso |
 | Ler e editar célula de planilha Google (o portfólio histórico é só leitura) | `concepcao-ideia` | Conector do Google Sheets | Leitura verificada; edição exposta, não testada | fora de uso |
 | Ler repositório, criar branch, commit e PR | todas as de software | Integração do GitHub | Leitura, branch, commit, abertura e etiqueta do PR verificados no modo de trabalho (PRO-177) | fora de uso |
+| Ler o diff, rodar comandos e abrir ou comentar PR | `pr-seguro` | Integração do GitHub e shell da sessão; disparo da skill não testado | Abertura e etiqueta do PR verificadas (PRO-177); skill não testada | fora de uso |
 | Executar casos em ambiente isolado no SHA do PR | `validacao-funcional` | Com shell, verificado no ensaio da própria skill, com npm ci e Vitest. Sem shell, exigir execução externa comprovada | verificar por sessão | fora de uso |
 | Abrir página isolada, medir elementos antes e depois do foco e capturar a tela | `design-interface`, `revisao-editorial`, `validacao-experiencia` | Chromium local com medição e captura verificadas em 2026-12-28. Revalidar na sessão | Chromium local com medição e captura verificadas. Revalidar na sessão | fora de uso |
 | Rodar Python com `openpyxl` | `levantamento-requisitos` | Ambiente da sessão | Verificado (`openpyxl` 3.1.2, local) | fora de uso |
@@ -147,6 +148,9 @@ Para uma IA que não é o Claude consultar e atualizar o Linear seguindo o proce
 cole [`instrucoes/operacao-linear.md`](instrucoes/operacao-linear.md) nas
 instruções do Projeto (ChatGPT), do Gem (Gemini) ou no `AGENTS.md` da pasta de
 trabalho (Codex, Gemini CLI). Até a sondagem, ela trabalha só em leitura.
+
+Para as regras de PR valerem também fora de projeto, cole
+[`instrucoes/pr-seguro.md`](instrucoes/pr-seguro.md) nas instruções da conta.
 
 ## Sondagem de uma plataforma nova
 

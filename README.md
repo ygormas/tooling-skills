@@ -38,7 +38,7 @@ repositório não tem licença de reuso: todos os direitos reservados.
 
 ## Estado atual
 
-Dez skills versionadas e um case.
+Onze skills versionadas e um case.
 
 | Skill | O que faz | Arquivos |
 |---|---|---|
@@ -51,6 +51,7 @@ Dez skills versionadas e um case.
 | `validacao-experiencia` | Percorre jornadas, testa recuperação e identifica efeitos inesperados nos dados e indicadores | 1 |
 | `validacao-funcional` | Aceite por critério Dado/Quando/Então com dados fictícios e registro no Linear antes do merge | 1 |
 | `revisao-segura-codigo` | Revisão completa ou focada no diff do slice com checklist ancorado em ASVS 5.0 nível 2, OWASP Top 10:2025 e CWE Top 25 | 1 |
+| `pr-seguro` | Prepara, abre e confere Pull Requests: diff sem segredo nem dado real, evidência, perigo do merge e revisão por quem não implementou | 1 |
 | `security-alert-triage` | Triagem de alertas de segurança (gitleaks, Semgrep, npm audit, Dependabot): decide o que é real, ajusta a severidade ao contexto e propõe a ação. Em inglês; usa o ferramental do case | 1 |
 
 ## Case: triagem de alertas de segurança com IA
