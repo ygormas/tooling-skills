@@ -5,6 +5,10 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [3.4.0] - 2027-01-02
+
+Instale a `pr-seguro`, que é nova e tem só o `SKILL.md`. As outras dez não mudaram.
+
 ### Adicionado
 
 - Skill `pr-seguro`: prepara, abre e confere Pull Requests em qualquer repositório, com
@@ -17,7 +21,6 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 - Security Evals: modelo de ameaças com travessias e limites de evidência;
   controles C12/C14 separados, referências ASVS 5.0.0 e SAMM rastreáveis e
   registro das verificações da PoC. Sem mudança de código ou dos dados do laboratório.
-
 - `instrucoes/operacao-linear.md` e `PLATAFORMAS.md`: alinhados ao `STANDARDS.md` 3.6
   (PRO-239), com a reserva de ID passo a passo, a precedência da norma e a revisão
   semanal do excesso de frentes. Quem usa as instruções em outra IA precisa colá-las de
