@@ -5,12 +5,19 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- Skill `pr-seguro`: prepara, abre e confere Pull Requests em qualquer repositório, com
+  evidência, perigo do merge e revisão por quem não implementou.
+- `instrucoes/pr-seguro.md`: as regras em versão curta, para as instruções da conta de
+  cada IA.
+
 ### Alterado
 
 - `instrucoes/operacao-linear.md` e `PLATAFORMAS.md`: alinhados ao `STANDARDS.md` 3.6
   (PRO-239), com a reserva de ID passo a passo, a precedência da norma e a revisão
   semanal do excesso de frentes. Quem usa as instruções em outra IA precisa colá-las de
-  novo. Nenhuma skill mudou.
+  novo.
 
 ## [3.3.0] - 2026-12-31
 
